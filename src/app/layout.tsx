@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "docker-compose generator",
     "SaaS bill killer",
   ],
-  authors: [{ name: "Muneer Ali", url: "https://github.com/Muneerali199" }],
+  authors: [{ name: "Muneer Ali" }],
   openGraph: {
     title: "ZeroBill.dev — Kill the Student SaaS Tax",
     description:

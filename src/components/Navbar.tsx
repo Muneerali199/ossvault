@@ -29,6 +29,7 @@ import {
 } from "@/data/resources";
 import { cn, formatInr } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import { GITHUB_URL, SHOW_GITHUB } from "@/lib/site-flags";
 import { useLenisScroll } from "./LenisProvider";
 import { Logo } from "./Logo";
 
@@ -68,7 +69,6 @@ const SECTION_IDS = [
   "projects",
 ];
 
-const GITHUB_URL = "https://github.com/Muneerali199/zerobill";
 
 const MENU_LINKS: Array<{ key: MenuKey; label: string }> = [
   { key: "learn", label: "Learn" },
@@ -1170,16 +1170,18 @@ export function Navbar({
                 Popular roadmaps
               </p>
               <div className="zb-no-scrollbar -mx-1 mt-2 flex gap-2 overflow-x-auto px-1 pb-1">
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex shrink-0 items-center gap-1 rounded-full border border-white bg-white px-3 py-1.5 text-xs font-bold text-[#08080a] transition-colors hover:bg-[#FACC15]"
-                >
-                  Wanna contribute?
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
+                {SHOW_GITHUB && (
+                  <a
+                    href={GITHUB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex shrink-0 items-center gap-1 rounded-full border border-white bg-white px-3 py-1.5 text-xs font-bold text-[#08080a] transition-colors hover:bg-[#FACC15]"
+                  >
+                    Wanna contribute?
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                )}
                 <a
                   href="/learn#free-apis"
                   onClick={() => setMenuOpen(false)}

@@ -13,6 +13,7 @@ import {
 } from "@/data/tools";
 import { cn, formatInr } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import { GITHUB_URL, SHOW_GITHUB } from "@/lib/site-flags";
 import { RollingCounter } from "./RollingCounter";
 
 interface HeroProps {
@@ -129,29 +130,35 @@ export function Hero({
               <span className="hidden lg:inline"> · updated nightly</span>
             </span>
           </span>
-          <a
-            href="https://github.com/Muneerali199/zerobill"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() =>
-              trackEvent("click_contribute_github", { location: "hero" })
-            }
-            aria-label="Wanna contribute? Star or send a PR on GitHub"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#FACC15]/40 bg-[#FACC15]/[0.08] py-1 pr-3 pl-1 font-mono text-[10px] font-bold tracking-[0.1em] text-white uppercase shadow-[0_0_26px_-12px_rgba(250,204,21,0.85)] transition-all duration-300 hover:border-[#FACC15] hover:bg-[#FACC15] hover:text-[#08080a]"
-          >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FACC15] text-[#08080a] transition-colors duration-300 group-hover:bg-[#08080a] group-hover:text-[#FACC15]">
-              <Github className="h-3.5 w-3.5" />
+          {SHOW_GITHUB ? (
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent("click_contribute_github", { location: "hero" })
+              }
+              aria-label="Wanna contribute? Star or send a PR on GitHub"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#FACC15]/40 bg-[#FACC15]/[0.08] py-1 pr-3 pl-1 font-mono text-[10px] font-bold tracking-[0.1em] text-white uppercase shadow-[0_0_26px_-12px_rgba(250,204,21,0.85)] transition-all duration-300 hover:border-[#FACC15] hover:bg-[#FACC15] hover:text-[#08080a]"
+            >
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FACC15] text-[#08080a] transition-colors duration-300 group-hover:bg-[#08080a] group-hover:text-[#FACC15]">
+                <Github className="h-3.5 w-3.5" />
+              </span>
+              <span>Wanna contribute?</span>
+              <span className="hidden text-[#FACC15] transition-colors duration-300 group-hover:text-[#08080a] md:inline">
+                Star or send a PR
+              </span>
+              <span className="relative hidden h-1.5 w-1.5 sm:flex">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ADE80] opacity-70" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#4ADE80]" />
+              </span>
+              <ArrowUpRight className="h-3 w-3 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          ) : (
+            <span className="hidden font-mono text-[10px] tracking-[0.18em] text-[#8F8F98] uppercase md:inline">
+              No trials. No seats. No bills.
             </span>
-            <span>Wanna contribute?</span>
-            <span className="hidden text-[#FACC15] transition-colors duration-300 group-hover:text-[#08080a] md:inline">
-              Star or send a PR
-            </span>
-            <span className="relative hidden h-1.5 w-1.5 sm:flex">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ADE80] opacity-70" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#4ADE80]" />
-            </span>
-            <ArrowUpRight className="h-3 w-3 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
+          )}
         </div>
 
         {/* ---------- Headline ---------- */}

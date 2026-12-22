@@ -8,7 +8,6 @@ export const SEED_PROJECTS: CommunityProject[] = [
     title: "ZeroBill.dev",
     tagline:
       "Finds free open-source swaps for paid developer tools, then exports your whole stack as one docker-compose file.",
-    repoUrl: "https://github.com/Muneerali199",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
     authorName: "Muneer Ali",
     ownerId: "seed",

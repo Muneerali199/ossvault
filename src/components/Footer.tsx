@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { ALL_OSS_TOOLS, CHINA_VAULT_COUNT } from "@/data/tools";
 import { useLenisScroll } from "./LenisProvider";
+import { GITHUB_URL, SHOW_GITHUB } from "@/lib/site-flags";
 import { Logo } from "./Logo";
 
-const GITHUB_URL = "https://github.com/Muneerali199/zerobill";
 
 const TICKER_WORDS = [
   "Zero bills",
@@ -225,11 +225,13 @@ export function Footer() {
                   free-for.dev
                 </LinkAnchor>
               </li>
-              <li>
-                <LinkAnchor href={GITHUB_URL} external>
-                  Nightly GitHub sync
-                </LinkAnchor>
-              </li>
+              {SHOW_GITHUB && (
+                <li>
+                  <LinkAnchor href={GITHUB_URL} external>
+                    Nightly GitHub sync
+                  </LinkAnchor>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -238,11 +240,13 @@ export function Footer() {
               Connect
             </h3>
             <ul className="mt-3 space-y-2">
-              <li>
-                <LinkAnchor href={GITHUB_URL} external>
-                  GitHub · zerobill
-                </LinkAnchor>
-              </li>
+              {SHOW_GITHUB && (
+                <li>
+                  <LinkAnchor href={GITHUB_URL} external>
+                    GitHub · zerobill
+                  </LinkAnchor>
+                </li>
+              )}
               <li>
                 <LinkButton onClick={() => scrollToId("bounty-board")}>
                   Request a swap
