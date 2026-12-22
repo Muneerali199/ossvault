@@ -3,7 +3,7 @@
 > **Stop paying the student SaaS tax.**  
 > License-aware, hardware-matched open-source discovery and China–West OSS vault for student developers.
 
-Built by **Muneer Ali** ([@muneer.exec](https://github.com/Muneerali199) · GitHub: `Muneerali199`)
+Built in the open — contributions welcome.
 
 ---
 

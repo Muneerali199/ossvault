@@ -158,7 +158,7 @@ export function generateStackBundle(
     ),
     ``,
     `---`,
-    `Stop paying the SaaS tax. Built by Muneer Ali (@muneer.exec).`,
+    `Stop paying the SaaS tax. Generated with OssVault — ossvault.xyz.`,
     ``,
   ].join("\n");
 

@@ -22,7 +22,6 @@ export const metadata: Metadata = {
     "docker-compose generator",
     "SaaS bill killer",
   ],
-  authors: [{ name: "Muneer Ali" }],
   openGraph: {
     title: "OssVault — Kill the Student SaaS Tax",
     description:

@@ -1,6 +1,5 @@
 -- =============================================================================
 -- OssVault — PostgreSQL Schema for Supabase Free Tier
--- Author: Muneer Ali (@muneer.exec | github.com/Muneerali199)
 -- =============================================================================
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
