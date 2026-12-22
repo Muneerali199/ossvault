@@ -5,9 +5,11 @@ import {
   ArrowUpRight,
   ChevronDown,
   Cpu,
+  Github,
   HardDrive,
   Menu,
   Search,
+  Star,
   X,
   Zap,
 } from "lucide-react";
@@ -161,6 +163,8 @@ const SWAP_GROUPS: Array<{ title: string; slugs: string[] }> = [
 const CATEGORY_SHORTCUTS: DirectoryFilter[] = [
   "AI",
   "DevTools",
+  "Automation",
+  "Daily Life",
   "Database",
   "Monitoring",
   "Productivity",
@@ -1016,6 +1020,34 @@ export function Navbar({
             </div>
           )}
 
+          {SHOW_GITHUB && (
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Wanna contribute? Star or send a PR on GitHub"
+              title="Wanna contribute? Star or send a PR on GitHub"
+              className="group hidden h-10 items-center gap-2 rounded-full border border-[#FACC15]/40 bg-[#FACC15]/[0.08] px-3.5 text-[13px] font-semibold text-white transition-all duration-300 hover:border-[#FACC15] hover:bg-[#FACC15] hover:text-[#08080a] sm:flex"
+            >
+              <Github className="h-3.5 w-3.5 text-[#FACC15] transition-colors group-hover:text-[#08080a]" />
+              <span className="hidden md:inline">Contribute</span>
+              <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          )}
+          {SHOW_GITHUB && (
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Star OssVault on GitHub"
+              title="Star OssVault on GitHub"
+              className="group hidden h-10 items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 text-[13px] font-semibold text-[#A1A1AA] transition-all duration-300 hover:border-[#FACC15]/60 hover:text-white xl:flex"
+            >
+              <Star className="h-3.5 w-3.5 text-[#FACC15] transition-colors group-hover:fill-[#FACC15]" />
+              <span>Star on GitHub</span>
+            </a>
+          )}
+
           {onOpenCommandPalette && (
             <button
               type="button"
@@ -1176,16 +1208,28 @@ export function Navbar({
               </p>
               <div className="zb-no-scrollbar -mx-1 mt-2 flex gap-2 overflow-x-auto px-1 pb-1">
                 {SHOW_GITHUB && (
-                  <a
-                    href={GITHUB_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex shrink-0 items-center gap-1 rounded-full border border-white bg-white px-3 py-1.5 text-xs font-bold text-[#08080a] transition-colors hover:bg-[#FACC15]"
-                  >
-                    Wanna contribute?
-                    <ArrowUpRight className="h-3 w-3" />
-                  </a>
+                  <>
+                    <a
+                      href={GITHUB_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex shrink-0 items-center gap-1 rounded-full border border-white bg-white px-3 py-1.5 text-xs font-bold text-[#08080a] transition-colors hover:bg-[#FACC15]"
+                    >
+                      Wanna contribute?
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                    <a
+                      href={GITHUB_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex shrink-0 items-center gap-1 rounded-full border border-[#FACC15]/40 bg-[#FACC15]/10 px-3 py-1.5 text-xs font-semibold text-[#FACC15] transition-colors hover:bg-[#FACC15] hover:text-[#08080a]"
+                    >
+                      <Star className="h-3 w-3" />
+                      Star on GitHub
+                    </a>
+                  </>
                 )}
                 <a
                   href="/learn#free-apis"

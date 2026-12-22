@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   applicationName: "OssVault",
   title: "OssVault — Kill the Student SaaS Tax",
   description:
-    "License-aware, hardware-matched open-source discovery and China-West OSS vault for student developers. Calculate your annual savings, check 8GB RAM compatibility, and export a 1-click docker-compose.yml.",
+    "License-aware, hardware-matched open-source discovery for students: 266 tools across dev, AI, automation and daily life — smart home, finance, recipes, media servers, privacy apps and utilities. Calculate savings, check 8GB RAM compatibility, and export a 1-click docker-compose.yml.",
   keywords: [
     "OssVault",
     "open source alternatives",
@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     "student developer tools",
     "docker-compose generator",
     "SaaS bill killer",
+    "open source automation tools",
+    "self-hosted daily life apps",
+    "open source self-hosted apps",
   ],
   openGraph: {
     title: "OssVault — Kill the Student SaaS Tax",

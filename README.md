@@ -18,6 +18,7 @@ Built in the open — contributions welcome.
 7. **1-Click Stack Exporter** — Generates ready-to-run `docker-compose.yml`, `.env.example`, and `README.md` with shared Postgres wiring and estimated RAM readout.
 8. **Community Bounty Board** — Students upvote and submit niche paid SaaS tools they want free OSS swaps for.
 9. **Nightly GitHub Honesty Sync** — `scripts/sync-github.mjs` + `.github/workflows/sync-github.yml` refresh live stars, open issues, commit recency, and SPDX licenses on GitHub Actions free tier.
+10. **Daily Life & Automation Pack (61 new tools)** — Home Assistant, ESPHome, Changedetection.io, Huginn, ntfy, Apprise, Healthchecks, Kestra, Windmill, Maxun, Skyvern, Mealie, Tandoor, Grocy, Firefly III, Wallos, Spliit, Ghostfolio, wger, Frigate, Ente Photos/Auth, Media servers (*arr, Navidrome, Audiobookshelf, Kavita, Calibre-Web, Jellyseerr), dashboards, note apps, password managers, file transfer and desktop/mobile utilities — with verified licenses, GitHub stats and Docker snippets.
 
 ---
 
@@ -44,5 +45,6 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Contributing a Verified Swap (PRs Welcome!)
 
 - China ecosystem gem? Add it to [`src/data/oss-china.ts`](src/data/oss-china.ts).
+- Automation or daily-life self-hosted tool? Add it to [`src/data/oss-daily-life.ts`](src/data/oss-daily-life.ts).
 - Global OSS alternative? Add it to [`src/data/oss-global.ts`](src/data/oss-global.ts).
 - Be honest about licenses (`true-oss` vs `copyleft` vs `source-available`) and test real minimum RAM on student hardware before opening a PR.

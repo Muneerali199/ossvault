@@ -16,7 +16,8 @@ export type ToolCategory =
   | "Video & Audio"
   | "Design & 3D"
   | "Commerce & Billing"
-  | "Backup & Sync";
+  | "Backup & Sync"
+  | "Daily Life";
 
 export type LicenseTier = "true-oss" | "copyleft" | "source-available";
 

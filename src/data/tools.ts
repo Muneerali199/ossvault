@@ -5,6 +5,7 @@ import { APPS_MEDIA_OSS_TOOLS } from "./oss-apps-media";
 import { AI_FREE_TOOLS } from "./oss-ai-free";
 import { OSS_MORE_TOOLS } from "./oss-more";
 import { OSS_EXPANSION_TOOLS } from "./oss-expansion";
+import { DAILY_LIFE_OSS_TOOLS } from "./oss-daily-life";
 import { PAID_SAAS_TOOLS } from "./paid-saas";
 import type { OssTool, PaidSaasTool, ToolCategory } from "@/types/tool";
 
@@ -19,6 +20,7 @@ const RAW_OSS_TOOLS: OssTool[] = [
   ...AI_FREE_TOOLS,
   ...OSS_MORE_TOOLS,
   ...OSS_EXPANSION_TOOLS,
+  ...DAILY_LIFE_OSS_TOOLS,
 ];
 
 export const ALL_OSS_TOOLS: OssTool[] = RAW_OSS_TOOLS.filter(
@@ -44,6 +46,7 @@ export const ALL_CATEGORIES: ToolCategory[] = [
   "Design & 3D",
   "Commerce & Billing",
   "Backup & Sync",
+  "Daily Life",
 ];
 
 export const CHINA_VAULT_COUNT = CHINA_OSS_TOOLS.length;

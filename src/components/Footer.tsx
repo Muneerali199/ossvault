@@ -2,10 +2,18 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Github, Instagram, Star } from "lucide-react";
 import { ALL_OSS_TOOLS, CHINA_VAULT_COUNT } from "@/data/tools";
 import { useLenisScroll } from "./LenisProvider";
-import { GITHUB_URL, SHOW_GITHUB } from "@/lib/site-flags";
+import {
+  CREATOR_GITHUB_URL,
+  CREATOR_INSTAGRAM_HANDLE,
+  CREATOR_INSTAGRAM_URL,
+  CREATOR_NAME,
+  CREATOR_WEBSITE_URL,
+  GITHUB_URL,
+  SHOW_GITHUB,
+} from "@/lib/site-flags";
 import { Logo } from "./Logo";
 
 
@@ -180,6 +188,52 @@ export function Footer() {
               them, checks your laptop, and exports one file you start with a
               single command.
             </p>
+            <p className="mt-4 text-sm text-[#A1A1AA]">
+              Built by{" "}
+              <a
+                href={CREATOR_WEBSITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-white underline decoration-[#FACC15]/50 underline-offset-4 transition-colors hover:text-[#FACC15]"
+              >
+                muneerali.com
+              </a>{" "}
+              <span className="text-[#6B6B74]">({CREATOR_NAME})</span>
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <a
+                href={CREATOR_INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${CREATOR_NAME} on Instagram (${CREATOR_INSTAGRAM_HANDLE})`}
+                className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-[#FACC15]/50 hover:text-white"
+              >
+                <Instagram className="h-3.5 w-3.5 text-[#FACC15]" />
+                {CREATOR_INSTAGRAM_HANDLE}
+              </a>
+              <a
+                href={CREATOR_GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${CREATOR_NAME} on GitHub (Muneerali199)`}
+                className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-[#FACC15]/50 hover:text-white"
+              >
+                <Github className="h-3.5 w-3.5 text-[#FACC15]" />
+                Muneerali199
+              </a>
+              {SHOW_GITHUB && (
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Star OssVault on GitHub"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#FACC15]/40 bg-[#FACC15]/10 px-3 py-1.5 text-xs font-semibold text-[#FACC15] transition-colors hover:bg-[#FACC15] hover:text-[#08080a]"
+                >
+                  <Star className="h-3.5 w-3.5 fill-current" />
+                  Star on GitHub
+                </a>
+              )}
+            </div>
             <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] text-[#A1A1AA] uppercase">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ADE80] opacity-60" />
@@ -261,12 +315,34 @@ export function Footer() {
               Connect
             </h3>
             <ul className="mt-3 space-y-2">
+              <li>
+                <LinkAnchor href={CREATOR_WEBSITE_URL} external>
+                  muneerali.com
+                </LinkAnchor>
+              </li>
+              <li>
+                <LinkAnchor href={CREATOR_INSTAGRAM_URL} external>
+                  Instagram · {CREATOR_INSTAGRAM_HANDLE}
+                </LinkAnchor>
+              </li>
+              <li>
+                <LinkAnchor href={CREATOR_GITHUB_URL} external>
+                  GitHub · Muneerali199
+                </LinkAnchor>
+              </li>
               {SHOW_GITHUB && (
-                <li>
-                  <LinkAnchor href={GITHUB_URL} external>
-                    GitHub · OssVault
-                  </LinkAnchor>
-                </li>
+                <>
+                  <li>
+                    <LinkAnchor href={GITHUB_URL} external>
+                      Star on GitHub
+                    </LinkAnchor>
+                  </li>
+                  <li>
+                    <LinkAnchor href={GITHUB_URL} external>
+                      GitHub · OssVault source
+                    </LinkAnchor>
+                  </li>
+                </>
               )}
               <li>
                 <LinkButton onClick={() => scrollToId("bounty-board")}>
@@ -301,9 +377,35 @@ export function Footer() {
       {/* ---------- Bottom bar ---------- */}
       <div className="relative border-t border-white/[0.08]">
         <div className="mx-auto flex max-w-[1180px] flex-col gap-4 px-4 py-6 font-mono text-[10px] tracking-[0.16em] text-[#8F8F98] uppercase sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <span>© 2026 OssVault · Open source forever</span>
-          <span className="hidden text-[#6B6B74] lg:inline">
-            Built in India for builders with ₹0 to burn
+          <span>
+            © 2026 OssVault · Built by{" "}
+            <a
+              href={CREATOR_WEBSITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#A1A1AA] transition-colors hover:text-[#FACC15]"
+            >
+              muneerali.com
+            </a>
+          </span>
+          <span className="hidden items-center gap-3 text-[#6B6B74] lg:flex">
+            <a
+              href={CREATOR_INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="normal-case tracking-normal text-[#8F8F98] transition-colors hover:text-[#FACC15]"
+            >
+              {CREATOR_INSTAGRAM_HANDLE}
+            </a>
+            <span>·</span>
+            <a
+              href={CREATOR_GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="normal-case tracking-normal text-[#8F8F98] transition-colors hover:text-[#FACC15]"
+            >
+              github.com/Muneerali199
+            </a>
           </span>
           <div className="flex items-center justify-between gap-4 sm:justify-end">
             <button
