@@ -9,8 +9,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
-import { checkClientRateLimit } from "@/lib/rate-limit-client";
 
 export interface AuthUser {
   id: string;
@@ -23,10 +21,12 @@ interface AuthResult {
   needsConfirmation?: boolean;
 }
 
+type AuthMode = "neon" | "local";
+
 interface AuthContextValue {
   user: AuthUser | null;
   loading: boolean;
-  mode: "supabase" | "local";
+  mode: AuthMode;
   signIn: (email: string, password: string) => Promise<AuthResult>;
   signUp: (name: string, email: string, password: string) => Promise<AuthResult>;
   signOut: () => Promise<void>;
@@ -124,76 +124,58 @@ function clearLocalSession() {
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const mode: "supabase" | "local" = isSupabaseConfigured
-    ? "supabase"
-    : "local";
+  const [mode, setMode] = useState<AuthMode>("local");
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (mode === "supabase") {
-      const supabase = getSupabaseClient();
-      if (!supabase) {
-        setLoading(false);
-        return;
-      }
-      let active = true;
+    let active = true;
 
-      supabase.auth.getSession().then(({ data }) => {
-        if (!active) return;
-        const sessionUser = data.session?.user;
-        if (sessionUser) {
-          const metaName =
-            (sessionUser.user_metadata?.full_name as string | undefined) ||
-            (sessionUser.user_metadata?.name as string | undefined);
-          setUser({
-            id: sessionUser.id,
-            email: sessionUser.email ?? "",
-            name: metaName?.trim() || nameFromEmail(sessionUser.email ?? ""),
-          });
-        }
-        setLoading(false);
-      });
-
-      const { data: sub } = supabase.auth.onAuthStateChange(
-        (_event, session) => {
-          const sessionUser = session?.user;
-          if (sessionUser) {
-            const metaName =
-              (sessionUser.user_metadata?.full_name as string | undefined) ||
-              (sessionUser.user_metadata?.name as string | undefined);
-            setUser({
-              id: sessionUser.id,
-              email: sessionUser.email ?? "",
-              name: metaName?.trim() || nameFromEmail(sessionUser.email ?? ""),
-            });
-          } else {
-            setUser(null);
+    const load = async () => {
+      // 1) Neon-backed API (real sessions in Postgres)
+      try {
+        const res = await fetch("/api/auth/me", { cache: "no-store" });
+        if (res.ok) {
+          const data = (await res.json()) as {
+            configured?: boolean;
+            user?: AuthUser | null;
+          };
+          if (data.configured) {
+            if (!active) return;
+            setMode("neon");
+            setUser(data.user ?? null);
+            setLoading(false);
+            return;
           }
-          setLoading(false);
         }
-      );
-
-      return () => {
-        active = false;
-        sub.subscription.unsubscribe();
-      };
-    }
-
-    try {
-      const raw = window.localStorage.getItem(SESSION_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as AuthUser;
-        if (parsed?.id && parsed?.email) {
-          setUser(parsed);
-          writeAuthCookie(true);
-        }
+      } catch {
+        // network/static fallback below
       }
-    } catch {
-      // storage blocked
-    }
-    setLoading(false);
-  }, [mode]);
+
+      if (!active) return;
+      setMode("local");
+
+      // 2) Local demo fallback (browser-only accounts)
+      try {
+        const raw = window.localStorage.getItem(SESSION_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as AuthUser;
+          if (parsed?.id && parsed?.email) {
+            setUser(parsed);
+            writeAuthCookie(true);
+          }
+        }
+      } catch {
+        // storage blocked
+      }
+      setLoading(false);
+    };
+
+    void load();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const signIn = useCallback(
     async (email: string, password: string): Promise<AuthResult> => {
@@ -205,29 +187,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { error: "Password must be at least 6 characters." };
       }
 
-      const limited = await checkClientRateLimit("auth_attempt");
-      if (limited) return { error: limited };
-
-      if (mode === "supabase") {
-        const supabase = getSupabaseClient();
-        if (!supabase) return { error: "Supabase is not configured." };
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: cleanEmail,
-          password,
-        });
-        if (error) return { error: error.message };
-        const sessionUser = data.user;
-        if (sessionUser) {
-          const metaName =
-            (sessionUser.user_metadata?.full_name as string | undefined) ||
-            (sessionUser.user_metadata?.name as string | undefined);
-          setUser({
-            id: sessionUser.id,
-            email: sessionUser.email ?? cleanEmail,
-            name: metaName?.trim() || nameFromEmail(cleanEmail),
+      if (mode === "neon") {
+        try {
+          const res = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: cleanEmail, password }),
           });
+          const data = (await res.json().catch(() => null)) as {
+            user?: AuthUser;
+            error?: string;
+          } | null;
+          if (!res.ok || !data?.user) {
+            return { error: data?.error ?? "Could not sign you in. Try again." };
+          }
+          setUser(data.user);
+          return {};
+        } catch {
+          return { error: "Network error. Check your connection and try again." };
         }
-        return {};
       }
 
       const users = readLocalUsers();
@@ -269,29 +247,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { error: "Password must be at least 6 characters." };
       }
 
-      const limited = await checkClientRateLimit("auth_attempt");
-      if (limited) return { error: limited };
-
-      if (mode === "supabase") {
-        const supabase = getSupabaseClient();
-        if (!supabase) return { error: "Supabase is not configured." };
-        const { data, error } = await supabase.auth.signUp({
-          email: cleanEmail,
-          password,
-          options: { data: { full_name: cleanName } },
-        });
-        if (error) return { error: error.message };
-        if (!data.session) {
-          return { needsConfirmation: true };
-        }
-        if (data.user) {
-          setUser({
-            id: data.user.id,
-            email: data.user.email ?? cleanEmail,
-            name: cleanName,
+      if (mode === "neon") {
+        try {
+          const res = await fetch("/api/auth/signup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: cleanName,
+              email: cleanEmail,
+              password,
+            }),
           });
+          const data = (await res.json().catch(() => null)) as {
+            user?: AuthUser;
+            error?: string;
+          } | null;
+          if (!res.ok || !data?.user) {
+            return {
+              error: data?.error ?? "Could not create your account. Try again.",
+            };
+          }
+          setUser(data.user);
+          return {};
+        } catch {
+          return { error: "Network error. Check your connection and try again." };
         }
-        return {};
       }
 
       const users = readLocalUsers();
@@ -320,9 +300,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const signOut = useCallback(async () => {
-    if (mode === "supabase") {
-      const supabase = getSupabaseClient();
-      await supabase?.auth.signOut();
+    if (mode === "neon") {
+      try {
+        await fetch("/api/auth/logout", { method: "POST" });
+      } catch {
+        // clearing local state below anyway
+      }
     }
     clearLocalSession();
     setUser(null);

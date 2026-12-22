@@ -186,6 +186,25 @@ Vercel or Cloudflare Workers  ──  static Next.js pages + cached HTML
 
 ---
 
+## 4.0 Neon Postgres — implemented
+
+The community showcase and accounts now run on **Neon Postgres** (`neon.ts`,
+branch `production`, region `ap-south-1`), not Supabase:
+
+- Driver: `@neondatabase/serverless` HTTP `neon()` using pooled `DATABASE_URL`
+  (`src/lib/db.ts`) — one-shot queries, serverless friendly, no socket pool.
+- Schema: `db/schema.sql` → `zb_users`, `zb_sessions`, `zb_projects` (+ seed
+  project and indexes, including a GIN index on `stack`). Apply with
+  `npm run db:migrate` (uses the direct `DATABASE_URL_UNPOOLED` connection).
+- Auth: own email/password accounts (scrypt hashes, sha256-hashed session
+  tokens, httpOnly `zb_session` cookie, 30-day expiry) in
+  `src/lib/auth-server.ts` and `/api/auth/*`.
+- Projects: `/api/projects` (public GET, authenticated POST/DELETE with owner
+  checks and server-side rate limiting).
+- Health: `GET /api/db/health` → `{ configured, ok, driver: "neon-http" }`.
+- Supabase is no longer used by the app code (local browser demo mode remains
+  only as fallback when the API/database is unreachable).
+
 ## 4.1 Upstash Redis — implemented
 
 - `src/lib/redis.ts` — server-only `@upstash/redis` client from

@@ -13,7 +13,6 @@ import {
   X,
 } from "lucide-react";
 import type { CommunityProject } from "@/types/project";
-import { getSupabaseClient } from "@/lib/supabase";
 import {
   loadLocalProjects,
   normalizeUrl,
@@ -23,21 +22,8 @@ import {
 } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
-import { checkClientRateLimit } from "@/lib/rate-limit-client";
 import { useAuth } from "./AuthProvider";
 import { useLenisScroll } from "./LenisProvider";
-
-interface ProjectRow {
-  id: string;
-  title: string;
-  tagline: string;
-  repo_url: string | null;
-  live_url: string | null;
-  stack: string[] | null;
-  author_name: string;
-  owner_id: string;
-  created_at: string;
-}
 
 interface ProjectInput {
   title: string;
@@ -49,20 +35,6 @@ interface ProjectInput {
 
 const inputClass =
   "mt-1.5 w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2.5 text-sm text-white placeholder-[#8F8F98] transition-colors focus:border-[#FACC15]/60 focus:outline-none";
-
-function mapRow(row: ProjectRow): CommunityProject {
-  return {
-    id: row.id,
-    title: row.title,
-    tagline: row.tagline,
-    repoUrl: row.repo_url ?? undefined,
-    liveUrl: row.live_url ?? undefined,
-    stack: Array.isArray(row.stack) ? row.stack : [],
-    authorName: row.author_name,
-    ownerId: row.owner_id,
-    createdAt: row.created_at,
-  };
-}
 
 function initials(name: string) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -323,8 +295,8 @@ function AuthModal({
       {mode === "local" && (
         <p className="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-[#8F8F98]">
           <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FACC15]" />
-          Local demo mode: your account is stored only in this browser. Add
-          Supabase keys to switch to real accounts.
+          Demo mode: your account is stored only in this browser. Connect the
+          database to switch to real accounts.
         </p>
       )}
     </ModalShell>
@@ -518,25 +490,30 @@ export function ProjectsShowcase() {
   const [projectOpen, setProjectOpen] = useState(false);
 
   useEffect(() => {
+    if (authLoading) return;
     let active = true;
 
-    if (mode === "supabase") {
-      const supabase = getSupabaseClient();
-      if (!supabase) {
-        setProjectsLoading(false);
-        return;
-      }
-      supabase
-        .from("projects")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .then(({ data, error }) => {
+    if (mode === "neon") {
+      fetch("/api/projects", { cache: "no-store" })
+        .then(async (res) => {
+          if (!res.ok) throw new Error("Failed to load projects");
+          return (await res.json()) as {
+            configured?: boolean;
+            projects?: CommunityProject[];
+          };
+        })
+        .then((data) => {
           if (!active) return;
-          if (!error && Array.isArray(data)) {
-            setProjects((data as ProjectRow[]).map(mapRow));
+          if (data.configured && Array.isArray(data.projects)) {
+            setProjects(data.projects);
           } else {
             setProjects(loadLocalProjects());
           }
+          setProjectsLoading(false);
+        })
+        .catch(() => {
+          if (!active) return;
+          setProjects(loadLocalProjects());
           setProjectsLoading(false);
         });
     } else {
@@ -547,7 +524,7 @@ export function ProjectsShowcase() {
     return () => {
       active = false;
     };
-  }, [mode]);
+  }, [mode, authLoading]);
 
   const handleAddClick = () => {
     if (user) {
@@ -593,29 +570,28 @@ export function ProjectsShowcase() {
     const stack = parseStackInput(input.stack);
     const authorName = user.name || user.email.split("@")[0] || "Builder";
 
-    const limited = await checkClientRateLimit("project_submit");
-    if (limited) return { error: limited };
-
-    if (mode === "supabase") {
-      const supabase = getSupabaseClient();
-      if (!supabase) return { error: "Supabase is not configured." };
-      const { data, error } = await supabase
-        .from("projects")
-        .insert({
-          title,
-          tagline,
-          repo_url: repoUrl,
-          live_url: liveUrl,
-          stack,
-          author_name: authorName,
-          owner_id: user.id,
-        })
-        .select("*")
-        .single();
-      if (error) return { error: error.message };
-      setProjects((prev) => [mapRow(data as ProjectRow), ...prev]);
-      trackEvent("project_published", { stack_tags: stack.length });
-      return {};
+    if (mode === "neon") {
+      try {
+        const res = await fetch("/api/projects", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title, tagline, repoUrl, liveUrl, stack }),
+        });
+        const data = (await res.json().catch(() => null)) as {
+          project?: CommunityProject;
+          error?: string;
+        } | null;
+        if (!res.ok || !data?.project) {
+          return {
+            error: data?.error ?? "Could not publish your project right now.",
+          };
+        }
+        setProjects((prev) => [data.project as CommunityProject, ...prev]);
+        trackEvent("project_published", { stack_tags: stack.length });
+        return {};
+      } catch {
+        return { error: "Network error. Check your connection and try again." };
+      }
     }
 
     const project: CommunityProject = {
@@ -643,15 +619,16 @@ export function ProjectsShowcase() {
     if (!window.confirm(`Remove "${project.title}" from the showcase?`)) {
       return;
     }
-    if (mode === "supabase") {
-      const supabase = getSupabaseClient();
-      if (!supabase) return;
-      const { error } = await supabase
-        .from("projects")
-        .delete()
-        .eq("id", project.id)
-        .eq("owner_id", user.id);
-      if (error) return;
+    if (mode === "neon") {
+      try {
+        const res = await fetch(
+          `/api/projects?id=${encodeURIComponent(project.id)}`,
+          { method: "DELETE" }
+        );
+        if (!res.ok) return;
+      } catch {
+        return;
+      }
     }
     const next = projects.filter((p) => p.id !== project.id);
     setProjects(next);
