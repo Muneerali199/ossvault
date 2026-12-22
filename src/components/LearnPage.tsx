@@ -366,8 +366,9 @@ export function LearnPage() {
 
                       <a
                         href={track.roadmapUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        {...(track.roadmapUrl.startsWith("/")
+                          ? {}
+                          : { target: "_blank", rel: "noopener noreferrer" })}
                         className="mt-4 inline-flex items-center gap-2 self-start rounded-full border border-[#FACC15]/30 bg-[#FACC15]/[0.07] px-3 py-1.5 text-xs font-semibold text-[#FACC15] transition-colors duration-300 hover:bg-[#FACC15] hover:text-[#08080a]"
                       >
                         <Map className="h-3.5 w-3.5" />
@@ -449,8 +450,9 @@ export function LearnPage() {
                 <a
                   key={roadmap.label}
                   href={roadmap.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(roadmap.url.startsWith("/")
+                    ? {}
+                    : { target: "_blank", rel: "noopener noreferrer" })}
                   className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0c0c0f] px-4 py-4 transition-all duration-300 hover:border-[#FACC15]/50 hover:bg-[#FACC15]/[0.05]"
                 >
                   <span className="flex items-baseline gap-2.5">
@@ -460,6 +462,11 @@ export function LearnPage() {
                     <span className="text-[14px] font-semibold text-white transition-colors group-hover:text-[#FACC15]">
                       {roadmap.label}
                     </span>
+                    {roadmap.url.startsWith("/") && (
+                      <span className="rounded-full border border-[#FACC15]/30 bg-[#FACC15]/[0.08] px-1.5 py-0.5 font-mono text-[8.5px] tracking-[0.08em] text-[#FACC15] uppercase">
+                        Guide
+                      </span>
+                    )}
                   </span>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-[#8F8F98] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FACC15]" />
                 </a>

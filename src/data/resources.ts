@@ -118,6 +118,57 @@ export const SKILL_TRACKS: SkillTrack[] = [
     ],
   },
   {
+    slug: "backend",
+    name: "Backend Development",
+    tagline: "APIs, databases, queues aur production scaling — zero se system design tak.",
+    roadmapLabel: "Backend roadmap",
+    roadmapUrl: "/backend",
+    courses: [
+      {
+        title: "Backend from First Principles",
+        by: "Sriniously",
+        url: "https://www.youtube.com/playlist?list=PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1",
+        level: "Beginner",
+      },
+      {
+        title: "Master Backend Development Series: Node.js, MongoDB, Express",
+        by: "Sheryians Coding School",
+        url: "https://www.youtube.com/playlist?list=PLbtI3_MArDOkXRLxdMt1NOMtCS-84ibHH",
+        level: "Beginner",
+      },
+      {
+        title: "Java Backend Developer Full Course 2026",
+        by: "Hum aur Code",
+        url: "https://www.youtube.com/playlist?list=PLq0IPBF63Mw3fI4qcB6OwAJ50viUQoR9y",
+        level: "Intermediate",
+      },
+      {
+        title: "IRCTC Backend: Node.js, PostgreSQL, Kafka, Docker, Redis, Razorpay",
+        by: "designKarle by Shivam Tiwari",
+        url: "https://www.youtube.com/playlist?list=PLhNPruYZ0mVOF-poB1cDcU8ICktc_ehxs",
+        level: "Advanced",
+      },
+      {
+        title: "System Design Full Course",
+        by: "Rohit Negi",
+        url: "https://www.youtube.com/playlist?list=PLd7PleJR_EFf4WljrxcmHZaw2LhMhhuCG",
+        level: "Intermediate",
+      },
+      {
+        title: "System Design Playlist",
+        by: "Gaurav Sen",
+        url: "https://www.youtube.com/playlist?list=PLMCXHnjXnTnvo6alSjVkgxV-VH6EPyvoX",
+        level: "All levels",
+      },
+      {
+        title: "50 Backend Concepts: Interview Preparation",
+        by: "Learn Code With Durgesh",
+        url: "https://www.youtube.com/playlist?list=PL0zysOflRCelEgoXpARFjrMFJD7chtnQY",
+        level: "All levels",
+      },
+    ],
+  },
+  {
     slug: "python",
     name: "Python",
     tagline: "Scripts, automation, backend and data in one language.",
@@ -631,7 +682,7 @@ export const SKILL_TRACKS: SkillTrack[] = [
 
 export const ROADMAPS = [
   { label: "Frontend", url: "https://roadmap.sh/frontend" },
-  { label: "Backend", url: "https://roadmap.sh/backend" },
+  { label: "Backend", url: "/backend" },
   { label: "Full Stack", url: "https://roadmap.sh/full-stack" },
   { label: "DevOps", url: "https://roadmap.sh/devops" },
   { label: "AI Engineer", url: "https://roadmap.sh/ai-engineer" },

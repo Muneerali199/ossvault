@@ -531,8 +531,9 @@ export function Navbar({
               <li key={roadmap.label}>
                 <a
                   href={roadmap.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(roadmap.url.startsWith("/")
+                    ? {}
+                    : { target: "_blank", rel: "noopener noreferrer" })}
                   onClick={closeAll}
                   className="group flex items-center justify-between rounded-lg px-2 py-1.5 text-[13px] text-[#A1A1AA] transition-colors duration-200 hover:bg-white/[0.04] hover:text-white"
                 >
@@ -1206,8 +1207,9 @@ export function Navbar({
                   <a
                     key={roadmap.label}
                     href={roadmap.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...(roadmap.url.startsWith("/")
+                      ? {}
+                      : { target: "_blank", rel: "noopener noreferrer" })}
                     onClick={() => setMenuOpen(false)}
                     className="flex shrink-0 items-center gap-1 rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1.5 text-xs text-[#A1A1AA] transition-colors hover:border-[#FACC15]/60 hover:text-[#FACC15]"
                   >
