@@ -1,7 +1,13 @@
 import { Ratelimit } from "@upstash/ratelimit";
 import { isRedisConfigured, redis } from "./redis";
 
-export type RateLimitAction = "project_submit" | "auth_attempt" | "api";
+export type RateLimitAction =
+  | "project_submit"
+  | "auth_attempt"
+  | "auth_ip"
+  | "signup_attempt"
+  | "signup_ip"
+  | "api";
 
 interface LimitConfig {
   tokens: number;
@@ -12,6 +18,9 @@ interface LimitConfig {
 export const RATE_LIMITS: Record<RateLimitAction, LimitConfig> = {
   project_submit: { tokens: 5, window: "10 m", windowMs: 10 * 60 * 1000 },
   auth_attempt: { tokens: 10, window: "1 m", windowMs: 60 * 1000 },
+  auth_ip: { tokens: 1800, window: "1 m", windowMs: 60 * 1000 },
+  signup_attempt: { tokens: 5, window: "10 m", windowMs: 10 * 60 * 1000 },
+  signup_ip: { tokens: 1200, window: "10 m", windowMs: 10 * 60 * 1000 },
   api: { tokens: 60, window: "1 m", windowMs: 60 * 1000 },
 };
 

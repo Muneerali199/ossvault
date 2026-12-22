@@ -218,7 +218,7 @@ export function Hero({
           {/* Left: copy + controls */}
           <div className="zb-rise zb-d2 lg:col-span-6">
             <p className="max-w-[30rem] text-[16px] leading-relaxed text-[#A1A1AA] sm:text-[17px]">
-              Own the stack you ship on. ZeroBill swaps every paid tool you use
+              Own the stack you ship on. OssVault swaps every paid tool you use
               for an open-source one that runs on your laptop, then exports the
               whole thing as one file you start with a single command.
             </p>
@@ -369,7 +369,7 @@ export function Hero({
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <div className="font-mono text-[11px] font-bold tracking-[0.22em] uppercase">
-                        ZeroBill
+                        OssVault
                       </div>
                       <div className="mt-1 font-mono text-[10px] tracking-[0.14em] text-black/65 uppercase">
                         Savings receipt

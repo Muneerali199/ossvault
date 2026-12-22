@@ -61,7 +61,7 @@ const HARDWARE_LABELS: Record<HardwareProfile, string> = {
   gpu: "Dedicated GPU",
 };
 
-export function ZeroBillApp() {
+export function OssVaultApp() {
   const { scrollToId } = useLenisScroll();
 
   const [hardwareProfile, setHardwareProfile] = useState<HardwareProfile>("8gb");

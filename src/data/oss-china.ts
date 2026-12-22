@@ -97,7 +97,7 @@ export const CHINA_OSS_TOOLS: OssTool[] = [
     ports:
       - "3000:3000"
     environment:
-      - DEFAULT_ROOT_PSW=\${FASTGPT_ROOT_PSW:-zerobill123}
+      - DEFAULT_ROOT_PSW=\${FASTGPT_ROOT_PSW:-ossvault123}
       - TOKEN_KEY=\${FASTGPT_TOKEN_KEY:-replace-with-32-char-secret}
       - CHAT_API_KEY=\${FASTGPT_API_KEY:-sk-your-key}
     volumes:
@@ -229,7 +229,7 @@ export const CHINA_OSS_TOOLS: OssTool[] = [
     ports:
       - "3010:3010"
     environment:
-      - DATABASE_URL=postgres://\${POSTGRES_USER:-zerobill}:\${POSTGRES_PASSWORD:-change-me-in-env}@zerobill-postgres:5432/\${POSTGRES_DB:-zerobill}
+      - DATABASE_URL=postgres://\${POSTGRES_USER:-ossvault}:\${POSTGRES_PASSWORD:-change-me-in-env}@ossvault-postgres:5432/\${POSTGRES_DB:-ossvault}
     volumes:
       - affine_data:/root/.affine/storage`,
     dockerEnvExample: `AFFINE_HOST=http://localhost:3010`,
@@ -294,7 +294,7 @@ export const CHINA_OSS_TOOLS: OssTool[] = [
     hardwareLabel: "4GB OK",
     testedHardware: ["MacBook Air M1 / 8GB", "4GB VPS"],
     selfHostCostNote: "₹0 on localhost or Vercel Hobby",
-    installCommand: "docker run -d -p 3210:3210 -e ACCESS_CODE=zerobill lobehub/lobe-chat",
+    installCommand: "docker run -d -p 3210:3210 -e ACCESS_CODE=ossvault lobehub/lobe-chat",
     englishSetupSteps: [
       "Start the single container with a private ACCESS_CODE.",
       "Open http://localhost:3210 and configure your preferred provider key.",
@@ -309,7 +309,7 @@ export const CHINA_OSS_TOOLS: OssTool[] = [
     ports:
       - "3210:3210"
     environment:
-      - ACCESS_CODE=\${LOBE_ACCESS_CODE:-zerobill}`,
+      - ACCESS_CODE=\${LOBE_ACCESS_CODE:-ossvault}`,
     dockerEnvExample: `LOBE_ACCESS_CODE=change-me`,
   },
   {
@@ -639,7 +639,7 @@ export const CHINA_OSS_TOOLS: OssTool[] = [
     image: b3log/siyuan:latest
     container_name: zb-siyuan
     restart: unless-stopped
-    command: ["--workspace=/siyuan/workspace/", "--accessAuthCode=\${SIYUAN_AUTH_CODE:-zerobill}"]
+    command: ["--workspace=/siyuan/workspace/", "--accessAuthCode=\${SIYUAN_AUTH_CODE:-ossvault}"]
     ports:
       - "6806:6806"
     volumes:

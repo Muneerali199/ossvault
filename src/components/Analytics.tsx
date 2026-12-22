@@ -15,8 +15,8 @@ declare global {
 export function Analytics() {
   const pathname = usePathname();
   const [enabled, setEnabled] = useState(false);
-  const pathRef = useRef(pathname);
-  pathRef.current = pathname;
+  const configuredRef = useRef(false);
+  const lastTrackedRef = useRef("");
 
   useEffect(() => {
     if (!GA_ID) return;
@@ -42,24 +42,25 @@ export function Analytics() {
   }, []);
 
   useEffect(() => {
-    if (!enabled || !GA_ID) return;
-    let cancelled = false;
+    if (!enabled || !GA_ID || configuredRef.current) return;
 
-    const send = () => {
-      if (cancelled) return;
-      trackPageView(pathRef.current);
-    };
-
-    if (window.__zbGaReady) {
-      send();
-    } else {
-      window.addEventListener("zb:ga-ready", send, { once: true });
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== "function") {
+      window.gtag = function gtag() {
+        window.dataLayer?.push(arguments);
+      };
     }
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID, { send_page_view: false });
+    window.__zbGaReady = true;
+    configuredRef.current = true;
+  }, [enabled]);
 
-    return () => {
-      cancelled = true;
-      window.removeEventListener("zb:ga-ready", send);
-    };
+  useEffect(() => {
+    if (!enabled || !GA_ID || !configuredRef.current) return;
+    if (lastTrackedRef.current === pathname) return;
+    lastTrackedRef.current = pathname;
+    trackPageView(pathname);
   }, [enabled, pathname]);
 
   // Catch outbound link clicks (course, GitHub, free API and GPU links).
@@ -83,33 +84,20 @@ export function Analytics() {
         link_url: url.toString(),
         link_domain: url.hostname,
         link_text: (anchor.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 80),
-        page_path: pathRef.current,
+        page_path: pathname,
       });
     };
 
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [enabled]);
+  }, [enabled, pathname]);
 
   if (!GA_ID || !enabled) return null;
 
   return (
-    <>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-        strategy="afterInteractive"
-        onLoad={() => {
-          window.__zbGaReady = true;
-          window.dispatchEvent(new Event("zb:ga-ready"));
-        }}
-      />
-      <Script id="zb-ga-init" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || [];
-function gtag(){window.dataLayer.push(arguments);}
-window.gtag = gtag;
-gtag('js', new Date());
-gtag('config', '${GA_ID}', { send_page_view: false });`}
-      </Script>
-    </>
+    <Script
+      src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+      strategy="afterInteractive"
+    />
   );
 }

@@ -1,5 +1,5 @@
-import { ZeroBillApp } from "@/components/ZeroBillApp";
+import { OssVaultApp } from "@/components/OssVaultApp";
 
 export default function HomePage() {
-  return <ZeroBillApp />;
+  return <OssVaultApp />;
 }

@@ -48,6 +48,19 @@ export function useAuth() {
 const USERS_KEY = "zerobill_local_users_v1";
 const SESSION_KEY = "zerobill_local_session_v1";
 const AUTH_COOKIE = "zb_auth";
+const AUTH_HINT_COOKIE = "zb_authed";
+
+function hasAuthedHint() {
+  if (typeof document === "undefined") return false;
+  return new RegExp(`(?:^|;\\s*)${AUTH_HINT_COOKIE}=1(?:;|$)`).test(
+    document.cookie
+  );
+}
+
+function clearAuthedHint() {
+  if (typeof document === "undefined") return;
+  document.cookie = `${AUTH_HINT_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
+}
 
 interface LocalUser {
   id: string;
@@ -132,30 +145,51 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let active = true;
 
     const load = async () => {
-      // 1) Neon-backed API (real sessions in Postgres)
-      try {
-        const res = await fetch("/api/auth/me", { cache: "no-store" });
-        if (res.ok) {
-          const data = (await res.json()) as {
-            configured?: boolean;
-            user?: AuthUser | null;
-          };
-          if (data.configured) {
-            if (!active) return;
-            setMode("neon");
-            setUser(data.user ?? null);
-            setLoading(false);
-            return;
+      // 1) Only resolve a real session when the sign-in hint cookie is present.
+      if (hasAuthedHint()) {
+        try {
+          const res = await fetch("/api/auth/me", { cache: "no-store" });
+          if (res.ok) {
+            const data = (await res.json()) as {
+              configured?: boolean;
+              user?: AuthUser | null;
+            };
+            if (data.configured) {
+              if (!active) return;
+              setMode("neon");
+              setUser(data.user ?? null);
+              if (!data.user) clearAuthedHint();
+              setLoading(false);
+              return;
+            }
           }
+        } catch {
+          // fall through to config + local fallback below
+        }
+      }
+
+      // 2) Ask the CDN-cached config endpoint whether Neon auth is enabled.
+      let configured = false;
+      try {
+        const res = await fetch("/api/auth/config");
+        if (res.ok) {
+          const data = (await res.json()) as { configured?: boolean };
+          configured = data.configured === true;
         }
       } catch {
-        // network/static fallback below
+        // treat as unconfigured
       }
 
       if (!active) return;
-      setMode("local");
+      setMode(configured ? "neon" : "local");
 
-      // 2) Local demo fallback (browser-only accounts)
+      if (configured) {
+        setUser(null);
+        setLoading(false);
+        return;
+      }
+
+      // 3) Local demo fallback (browser-only accounts)
       try {
         const raw = window.localStorage.getItem(SESSION_KEY);
         if (raw) {
@@ -306,6 +340,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } catch {
         // clearing local state below anyway
       }
+      clearAuthedHint();
     }
     clearLocalSession();
     setUser(null);

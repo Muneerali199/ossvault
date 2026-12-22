@@ -4,11 +4,11 @@ export const PROJECTS_STORAGE_KEY = "zerobill_projects_v1";
 
 export const SEED_PROJECTS: CommunityProject[] = [
   {
-    id: "seed-zerobill",
-    title: "ZeroBill.dev",
+    id: "seed-ossvault",
+    title: "OssVault",
     tagline:
       "Finds free open-source swaps for paid developer tools, then exports your whole stack as one docker-compose file.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Neon Postgres"],
     authorName: "Muneer Ali",
     ownerId: "seed",
     createdAt: "2026-12-21T10:00:00.000Z",

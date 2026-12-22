@@ -82,14 +82,23 @@ async function invalidateProjectsCache() {
   }
 }
 
+const PROJECTS_CDN_CACHE =
+  "public, s-maxage=45, stale-while-revalidate=300";
+
 export async function GET() {
   if (!isDatabaseConfigured || !sql) {
-    return NextResponse.json({ configured: false, projects: [] });
+    return NextResponse.json(
+      { configured: false, projects: [] },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   }
 
   const cached = await readProjectsCache();
   if (cached) {
-    return NextResponse.json({ configured: true, projects: cached });
+    return NextResponse.json(
+      { configured: true, projects: cached },
+      { headers: { "Cache-Control": PROJECTS_CDN_CACHE } }
+    );
   }
 
   try {
@@ -98,12 +107,15 @@ export async function GET() {
     )) as ProjectRow[];
     const projects = rows.map(mapProject);
     await writeProjectsCache(projects);
-    return NextResponse.json({ configured: true, projects });
+    return NextResponse.json(
+      { configured: true, projects },
+      { headers: { "Cache-Control": PROJECTS_CDN_CACHE } }
+    );
   } catch (error) {
     console.error("[projects GET] error:", error);
     return NextResponse.json(
       { configured: false, projects: [], error: "Database unavailable" },
-      { status: 503 }
+      { status: 503, headers: { "Cache-Control": "no-store" } }
     );
   }
 }

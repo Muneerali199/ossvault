@@ -1,4 +1,4 @@
--- ZeroBill.dev — Neon Postgres schema (idempotent)
+-- OssVault — Neon Postgres schema (idempotent)
 -- Users, sessions and the community projects showcase.
 
 CREATE TABLE IF NOT EXISTS zb_users (
@@ -40,7 +40,7 @@ CREATE INDEX IF NOT EXISTS idx_zb_projects_stack_gin ON zb_projects USING GIN (s
 INSERT INTO zb_projects (id, title, tagline, stack, author_name, owner_id, featured, created_at)
 VALUES (
   '00000000-0000-4000-8000-000000000001',
-  'ZeroBill.dev',
+  'OssVault',
   'Finds free open-source swaps for paid developer tools, then exports your whole stack as one docker-compose file.',
   ARRAY['Next.js', 'TypeScript', 'Tailwind CSS', 'Neon Postgres'],
   'Muneer Ali',

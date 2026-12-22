@@ -293,7 +293,7 @@ export const GLOBAL_OSS_TOOLS: OssTool[] = [
     ports:
       - "8001:8000"
     environment:
-      - DATABASE_URL=postgres://\${POSTGRES_USER:-zerobill}:\${POSTGRES_PASSWORD:-change-me-in-env}@zerobill-postgres:5432/\${POSTGRES_DB:-zerobill}
+      - DATABASE_URL=postgres://\${POSTGRES_USER:-ossvault}:\${POSTGRES_PASSWORD:-change-me-in-env}@ossvault-postgres:5432/\${POSTGRES_DB:-ossvault}
       - SECRET_KEY=\${GLITCHTIP_SECRET:-replace-with-random-secret}
       - ENABLE_OPEN_USER_REGISTRATION=true`,
     dockerEnvExample: `GLITCHTIP_SECRET=replace-with-long-random-string`,
@@ -450,7 +450,7 @@ export const GLOBAL_OSS_TOOLS: OssTool[] = [
     selfHostCostNote: "₹0 self-hosted (or free cloud tier: 100k events/mo)",
     installCommand: "docker run -p 3002:3000 -e DATABASE_URL=postgres://... ghcr.io/umami-software/umami:postgresql-latest",
     englishSetupSteps: [
-      "Boot Umami linked to the shared zerobill-postgres container.",
+      "Boot Umami linked to the shared ossvault-postgres container.",
       "Log in (admin / umami — change immediately) and add your site domain.",
       "Drop the tiny 2KB tracking script into your Next.js layout.tsx.",
     ],
@@ -463,7 +463,7 @@ export const GLOBAL_OSS_TOOLS: OssTool[] = [
     ports:
       - "3002:3000"
     environment:
-      - DATABASE_URL=postgres://\${POSTGRES_USER:-zerobill}:\${POSTGRES_PASSWORD:-change-me-in-env}@zerobill-postgres:5432/\${POSTGRES_DB:-zerobill}
+      - DATABASE_URL=postgres://\${POSTGRES_USER:-ossvault}:\${POSTGRES_PASSWORD:-change-me-in-env}@ossvault-postgres:5432/\${POSTGRES_DB:-ossvault}
       - APP_SECRET=\${UMAMI_SECRET:-replace-with-umami-secret}`,
     dockerEnvExample: `UMAMI_SECRET=replace-with-random-secret`,
   },
@@ -687,10 +687,10 @@ export const GLOBAL_OSS_TOOLS: OssTool[] = [
     ports:
       - "9000:9000"
     environment:
-      - LISTMONK_db__host=zerobill-postgres
-      - LISTMONK_db__user=\${POSTGRES_USER:-zerobill}
+      - LISTMONK_db__host=ossvault-postgres
+      - LISTMONK_db__user=\${POSTGRES_USER:-ossvault}
       - LISTMONK_db__password=\${POSTGRES_PASSWORD:-change-me-in-env}
-      - LISTMONK_db__database=\${POSTGRES_DB:-zerobill}`,
+      - LISTMONK_db__database=\${POSTGRES_DB:-ossvault}`,
   },
   {
     slug: "infisical",
@@ -749,7 +749,7 @@ export const GLOBAL_OSS_TOOLS: OssTool[] = [
     hardwareLabel: "4GB OK",
     testedHardware: ["MacBook Air M1 / 8GB", "2GB VPS"],
     selfHostCostNote: "₹0 self-hosted",
-    installCommand: "docker run -d -p 7700:7700 -e MEILI_MASTER_KEY=zerobill-dev getmeili/meilisearch:v1.12",
+    installCommand: "docker run -d -p 7700:7700 -e MEILI_MASTER_KEY=ossvault-dev getmeili/meilisearch:v1.12",
     englishSetupSteps: [
       "Run Meilisearch with a master key.",
       "POST your JSON array to /indexes/items/documents.",

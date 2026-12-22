@@ -1,8 +1,8 @@
 {
-  "name": "zerobill-dev",
+  "name": "ossvault",
   "version": "1.0.0",
   "private": true,
-  "description": "ZeroBill.dev — Democratizing software infrastructure for student developers via license-aware, hardware-matched OSS discovery and China-West ecosystem bridging.",
+  "description": "OssVault — Democratizing software infrastructure for student developers via license-aware, hardware-matched OSS discovery and China-West ecosystem bridging.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

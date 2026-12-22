@@ -8,13 +8,15 @@ import { Analytics } from "@/components/Analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ZeroBill.dev — Kill the Student SaaS Tax",
+  metadataBase: new URL("https://ossvault.xyz"),
+  applicationName: "OssVault",
+  title: "OssVault — Kill the Student SaaS Tax",
   description:
     "License-aware, hardware-matched open-source discovery and China-West OSS vault for student developers. Calculate your annual savings, check 8GB RAM compatibility, and export a 1-click docker-compose.yml.",
   keywords: [
-    "ZeroBill",
-    "OpenJugaad",
+    "OssVault",
     "open source alternatives",
+    "open source vault",
     "China OSS",
     "student developer tools",
     "docker-compose generator",
@@ -22,10 +24,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Muneer Ali" }],
   openGraph: {
-    title: "ZeroBill.dev — Kill the Student SaaS Tax",
+    title: "OssVault — Kill the Student SaaS Tax",
     description:
       "Stop paying ₹4,000–₹10,000/mo for developer SaaS. Discover verified MIT/Apache swaps & China OSS Vault gems matched to your laptop RAM.",
     type: "website",
+    siteName: "OssVault",
   },
 };
 

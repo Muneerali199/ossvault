@@ -1,4 +1,4 @@
-# ZeroBill.dev (`OpenJugaad.dev`)
+# OssVault
 
 > **Stop paying the student SaaS tax.**  
 > License-aware, hardware-matched open-source discovery and China–West OSS vault for student developers.

@@ -1,4 +1,4 @@
-# ZeroBill.dev — Google Analytics + Traffic / Scaling Plan
+# OssVault — Google Analytics + Traffic / Scaling Plan
 
 This is the working plan for analytics, high traffic and the database stack.
 Numbers for prices and free-tier limits are estimates — confirm on each vendor's
@@ -217,7 +217,7 @@ branch `production`, region `ap-south-1`), not Supabase:
   (returns 429 + `Retry-After` when throttled).
 - `GET /api/redis/health` — returns `{ configured, ok, backend }` for uptime
   checks.
-- Database created: `zerobill` (Upstash free plan, primary region
+- Database created: `ossvault` (Upstash free plan, primary region
   `ap-south-1` Mumbai). Credentials live only in `.env` (git-ignored).
 
 ## 5. Database changes already added

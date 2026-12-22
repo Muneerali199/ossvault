@@ -9,6 +9,7 @@ import { cn, matchesHardware } from "@/lib/utils";
 import { ToolCard } from "./ToolCard";
 import { BountyBoard } from "./BountyBoard";
 import { Navbar } from "./Navbar";
+import { Footer } from "./Footer";
 
 const ToolDrawer = dynamic(
   () => import("./ToolDrawer").then((m) => m.ToolDrawer),
@@ -106,6 +107,8 @@ export function AiToolsPage() {
         </div>
       </section>
       </main>
+
+      <Footer />
 
       {activeTool && (
         <ToolDrawer

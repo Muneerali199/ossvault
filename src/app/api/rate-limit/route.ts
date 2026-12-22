@@ -6,7 +6,14 @@ import {
 
 export const runtime = "nodejs";
 
-const ACTIONS: RateLimitAction[] = ["project_submit", "auth_attempt", "api"];
+const ACTIONS: RateLimitAction[] = [
+  "project_submit",
+  "auth_attempt",
+  "auth_ip",
+  "signup_attempt",
+  "signup_ip",
+  "api",
+];
 
 function clientIp(req: Request) {
   const forwarded = req.headers.get("x-forwarded-for");

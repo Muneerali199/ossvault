@@ -10,6 +10,7 @@ import {
   GraduationCap,
   Layers,
   Map,
+  Play,
   Search,
   Sparkles,
   X,
@@ -140,11 +141,14 @@ export function LearnPage() {
         .includes(q);
       const courses = trackHit
         ? track.courses
-        : track.courses.filter((course) =>
-            `${course.title} ${course.by} ${course.level}`
+        : track.courses.filter((course) => {
+            const kind = /youtube\.com|youtu\.be/.test(course.url)
+              ? " youtube video playlist"
+              : "";
+            return `${course.title} ${course.by} ${course.level}${kind}`
               .toLowerCase()
-              .includes(q)
-          );
+              .includes(q);
+          });
       return courses.length ? { ...track, courses } : null;
     }).filter((t): t is SkillTrack => Boolean(t));
   }, [query]);
@@ -281,7 +285,9 @@ export function LearnPage() {
                 </h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-[#A1A1AA]">
                   Each track has a roadmap plus hand-checked free courses from
-                  freeCodeCamp, Harvard, MIT, Kaggle, MDN and friends.
+                  freeCodeCamp, Harvard, MIT, Kaggle, MDN — now with the best
+                  free YouTube playlists from Net Ninja, Chai aur Code,
+                  CodeWithHarry and more.
                 </p>
               </div>
 
@@ -372,8 +378,16 @@ export function LearnPage() {
                                 <span className="block truncate text-[13.5px] font-medium text-[#E4E4E7] transition-colors duration-200 group-hover/course:text-[#FACC15]">
                                   {course.title}
                                 </span>
-                                <span className="mt-0.5 block font-mono text-[10px] tracking-[0.1em] text-[#8F8F98] uppercase">
-                                  {course.by} · {course.level}
+                                <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-[10px] tracking-[0.1em] text-[#8F8F98] uppercase">
+                                  {/youtube\.com|youtu\.be/.test(course.url) && (
+                                    <span className="inline-flex items-center gap-1 rounded-full border border-[#FF0000]/40 bg-[#FF0000]/15 px-1.5 py-px text-[9px] font-semibold tracking-[0.06em] text-[#FF8A8A]">
+                                      <Play className="h-2 w-2 fill-current" />
+                                      YouTube
+                                    </span>
+                                  )}
+                                  <span>
+                                    {course.by} · {course.level}
+                                  </span>
                                 </span>
                               </span>
                               <ArrowUpRight className="h-4 w-4 shrink-0 text-[#8F8F98] transition-all duration-300 group-hover/course:translate-x-0.5 group-hover/course:-translate-y-0.5 group-hover/course:text-[#FACC15]" />
@@ -715,7 +729,7 @@ export function LearnPage() {
                 Every paid tool has a free swap.
               </h2>
               <p className="mt-3 text-[15px] leading-relaxed text-[#A1A1AA]">
-                All {ALL_PAID_SAAS.length} paid tools in the ZeroBill stack,
+                All {ALL_PAID_SAAS.length} paid tools in the OssVault stack,
                 mapped to an open-source replacement you can self-host. Click
                 Details for install steps and RAM needs.
               </p>

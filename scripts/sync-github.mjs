@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * ZeroBill.dev — Nightly GitHub Honesty Sync Script
+ * OssVault — Nightly GitHub Honesty Sync Script
  * Fetches live stars, open_issues, last_commit_at, and SPDX license for every
  * FOSS tool in Supabase so dead repos or sneaky license flips get flagged fast.
  *
@@ -41,7 +41,7 @@ function classifyLicense(spdxId) {
 async function fetchRepoMetadata(repo) {
   const headers = {
     Accept: "application/vnd.github+json",
-    "User-Agent": "ZeroBill-Honesty-Sync/1.0",
+    "User-Agent": "OssVault-Honesty-Sync/1.0",
     "X-GitHub-Api-Version": "2022-11-28",
   };
   if (GITHUB_TOKEN) {
@@ -77,7 +77,7 @@ async function loadLocalFallbackRepos() {
 }
 
 async function main() {
-  console.log(`[zerobill-sync] starting (dryRun=${DRY_RUN})`);
+  console.log(`[ossvault-sync] starting (dryRun=${DRY_RUN})`);
 
   let rows = [];
   if (SUPABASE_URL && SUPABASE_KEY && !DRY_RUN) {
@@ -96,7 +96,7 @@ async function main() {
     rows = await res.json();
   } else {
     rows = await loadLocalFallbackRepos();
-    console.log(`[zerobill-sync] using local dataset fallback (${rows.length} repos)`);
+    console.log(`[ossvault-sync] using local dataset fallback (${rows.length} repos)`);
   }
 
   let synced = 0;
@@ -172,13 +172,13 @@ async function main() {
     );
   }
 
-  console.log(`[zerobill-sync] done — synced=${synced}, flaggedStale=${flagged}, errors=${errors}`);
+  console.log(`[ossvault-sync] done — synced=${synced}, flaggedStale=${flagged}, errors=${errors}`);
   if (errors > 0 && !DRY_RUN) {
     process.exitCode = 1;
   }
 }
 
 main().catch((err) => {
-  console.error("[zerobill-sync] fatal:", err);
+  console.error("[ossvault-sync] fatal:", err);
   process.exit(1);
 });

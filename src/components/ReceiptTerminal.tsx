@@ -94,7 +94,7 @@ export function ReceiptTerminal({
 
       const dataUrl = await toPng(node, options);
       const a = document.createElement("a");
-      a.download = `zerobill-stack-${annualSavings}.png`;
+      a.download = `ossvault-stack-${annualSavings}.png`;
       a.href = dataUrl;
       a.click();
       setPngState("downloaded");
@@ -302,7 +302,7 @@ export function ReceiptTerminal({
 
         {/* Footer mark */}
         <div className="border-t border-white/[0.06] px-5 py-3 text-center text-[11px] text-[#8F8F98]">
-          zerobill.dev · Free tools, zero monthly bills
+          OssVault · Free tools, zero monthly bills
         </div>
       </div>
 

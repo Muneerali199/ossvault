@@ -7,6 +7,7 @@ import {
 } from "node:crypto";
 import { promisify } from "node:util";
 import { sql } from "./db";
+import { redis } from "./redis";
 
 const scrypt = promisify(scryptCallback) as (
   password: string,
@@ -15,12 +16,89 @@ const scrypt = promisify(scryptCallback) as (
 ) => Promise<Buffer>;
 
 export const SESSION_COOKIE = "zb_session";
+export const AUTH_HINT_COOKIE = "zb_authed";
 const SESSION_DAYS = 30;
+const SESSION_MAX_AGE = SESSION_DAYS * 86_400;
+
+const SESSION_CACHE_PREFIX = "zb:cache:session:";
+const SESSION_CACHE_TTL_SECONDS = 60;
+const LOCAL_SESSION_TTL_MS = 15_000;
+const LOCAL_SESSION_MAX = 2000;
 
 export interface DbUser {
   id: string;
   name: string;
   email: string;
+}
+
+const localSessionCache = new Map<
+  string,
+  { user: DbUser; expiresAt: number }
+>();
+
+function readLocalSessionCache(tokenHash: string): DbUser | null {
+  const entry = localSessionCache.get(tokenHash);
+  if (!entry) return null;
+  if (entry.expiresAt <= Date.now()) {
+    localSessionCache.delete(tokenHash);
+    return null;
+  }
+  return entry.user;
+}
+
+function writeLocalSessionCache(tokenHash: string, user: DbUser) {
+  if (localSessionCache.size >= LOCAL_SESSION_MAX) {
+    const oldest = localSessionCache.keys().next().value;
+    if (oldest) localSessionCache.delete(oldest);
+  }
+  localSessionCache.set(tokenHash, {
+    user,
+    expiresAt: Date.now() + LOCAL_SESSION_TTL_MS,
+  });
+}
+
+async function readCachedSession(tokenHash: string): Promise<DbUser | null> {
+  const local = readLocalSessionCache(tokenHash);
+  if (local) return local;
+  if (!redis) return null;
+  try {
+    const cached = await redis.get<DbUser>(
+      `${SESSION_CACHE_PREFIX}${tokenHash}`
+    );
+    if (
+      cached &&
+      typeof cached.id === "string" &&
+      typeof cached.email === "string"
+    ) {
+      writeLocalSessionCache(tokenHash, cached);
+      return cached;
+    }
+  } catch {
+    // cache is best-effort
+  }
+  return null;
+}
+
+async function cacheSession(tokenHash: string, user: DbUser) {
+  writeLocalSessionCache(tokenHash, user);
+  if (!redis) return;
+  try {
+    await redis.set(`${SESSION_CACHE_PREFIX}${tokenHash}`, user, {
+      ex: SESSION_CACHE_TTL_SECONDS,
+    });
+  } catch {
+    // cache is best-effort
+  }
+}
+
+async function dropCachedSession(tokenHash: string) {
+  localSessionCache.delete(tokenHash);
+  if (!redis) return;
+  try {
+    await redis.del(`${SESSION_CACHE_PREFIX}${tokenHash}`);
+  } catch {
+    // cache is best-effort
+  }
 }
 
 export async function hashPassword(password: string): Promise<string> {
@@ -81,19 +159,37 @@ export async function createSession(userId: string): Promise<void> {
     sameSite: "lax",
     secure,
     path: "/",
-    maxAge: SESSION_DAYS * 86_400,
+    maxAge: SESSION_MAX_AGE,
+  });
+  store.set(AUTH_HINT_COOKIE, "1", {
+    httpOnly: false,
+    sameSite: "lax",
+    secure,
+    path: "/",
+    maxAge: SESSION_MAX_AGE,
   });
 }
 
 export async function destroySession(): Promise<void> {
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
-  if (token && sql) {
-    await sql`DELETE FROM zb_sessions WHERE token_hash = ${hashToken(token)}`;
+  if (token) {
+    const tokenHash = hashToken(token);
+    if (sql) {
+      await sql`DELETE FROM zb_sessions WHERE token_hash = ${tokenHash}`;
+    }
+    await dropCachedSession(tokenHash);
   }
   const { secure } = await cookieSecurity();
   store.set(SESSION_COOKIE, "", {
     httpOnly: true,
+    sameSite: "lax",
+    secure,
+    path: "/",
+    maxAge: 0,
+  });
+  store.set(AUTH_HINT_COOKIE, "", {
+    httpOnly: false,
     sameSite: "lax",
     secure,
     path: "/",
@@ -108,6 +204,9 @@ export async function getCurrentUser(): Promise<DbUser | null> {
   if (!token) return null;
 
   const tokenHash = hashToken(token);
+  const cached = await readCachedSession(tokenHash);
+  if (cached) return cached;
+
   const rows = (await sql`
     SELECT u.id, u.name, u.email, s.expires_at
     FROM zb_sessions s
@@ -126,10 +225,13 @@ export async function getCurrentUser(): Promise<DbUser | null> {
 
   if (new Date(row.expires_at).getTime() < Date.now()) {
     await sql`DELETE FROM zb_sessions WHERE token_hash = ${tokenHash}`;
+    await dropCachedSession(tokenHash);
     return null;
   }
 
-  return { id: row.id, name: row.name, email: row.email };
+  const user: DbUser = { id: row.id, name: row.name, email: row.email };
+  await cacheSession(tokenHash, user);
+  return user;
 }
 
 export function tooManyResponse(reset: number) {

@@ -73,11 +73,17 @@ export function LenisProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const scrollToId = useCallback((id: string, offset = 0) => {
+    if (id === "top") {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { duration: 1.15 });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
     const el = document.getElementById(id);
     if (!el) {
-      if (id === "top") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (window.location.pathname !== "/") {
+      if (window.location.pathname !== "/") {
         window.location.href = `/#${id}`;
       }
       return;

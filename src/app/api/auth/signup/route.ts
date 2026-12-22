@@ -20,16 +20,6 @@ export async function POST(req: Request) {
     );
   }
 
-  const ip = getClientIp(req);
-  const rl = await checkRateLimit("auth_attempt", `${ip}:signup`);
-  if (!rl.success) {
-    const { error, retryAfter } = tooManyResponse(rl.reset);
-    return NextResponse.json(
-      { error },
-      { status: 429, headers: { "Retry-After": String(retryAfter) } }
-    );
-  }
-
   let body: { name?: string; email?: string; password?: string } = {};
   try {
     body = await req.json();
@@ -57,6 +47,24 @@ export async function POST(req: Request) {
     return NextResponse.json(
       { error: "Password must be at least 6 characters." },
       { status: 400 }
+    );
+  }
+
+  const ip = getClientIp(req);
+  const [accountLimit, ipLimit] = await Promise.all([
+    checkRateLimit("signup_attempt", `${ip}:${email}`),
+    checkRateLimit("signup_ip", ip),
+  ]);
+  const limited = !accountLimit.success
+    ? accountLimit
+    : !ipLimit.success
+      ? ipLimit
+      : null;
+  if (limited) {
+    const { error, retryAfter } = tooManyResponse(limited.reset);
+    return NextResponse.json(
+      { error },
+      { status: 429, headers: { "Retry-After": String(retryAfter) } }
     );
   }
 

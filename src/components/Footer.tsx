@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { ALL_OSS_TOOLS, CHINA_VAULT_COUNT } from "@/data/tools";
 import { useLenisScroll } from "./LenisProvider";
@@ -44,16 +45,30 @@ function LinkAnchor({
   href: string;
   external?: boolean;
 }) {
+  const cls =
+    "group inline-flex items-center gap-1.5 py-1 text-sm text-[#A1A1AA] transition-colors duration-200 hover:text-white";
+  const inner = (
+    <>
+      <span className="zb-link">{children}</span>
+      <ArrowUpRight className="h-3 w-3 -translate-x-1 text-[#FACC15] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+    </>
+  );
+  if (!external && href.startsWith("/")) {
+    return (
+      <Link href={href} className={cls}>
+        {inner}
+      </Link>
+    );
+  }
   return (
     <a
       href={href}
       {...(external
         ? { target: "_blank", rel: "noopener noreferrer" }
         : {})}
-      className="group inline-flex items-center gap-1.5 py-1 text-sm text-[#A1A1AA] transition-colors duration-200 hover:text-white"
+      className={cls}
     >
-      <span className="zb-link">{children}</span>
-      <ArrowUpRight className="h-3 w-3 -translate-x-1 text-[#FACC15] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+      {inner}
     </a>
   );
 }
@@ -161,7 +176,7 @@ export function Footer() {
           <div className="col-span-2 md:col-span-5">
             <Logo />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#8F8F98]">
-              Every paid tool you use has an open-source swap. ZeroBill finds
+              Every paid tool you use has an open-source swap. OssVault finds
               them, checks your laptop, and exports one file you start with a
               single command.
             </p>
@@ -208,6 +223,9 @@ export function Footer() {
             </h3>
             <ul className="mt-3 space-y-2">
               <li>
+                <LinkAnchor href="/learn">Free courses</LinkAnchor>
+              </li>
+              <li>
                 <LinkAnchor href="/ai-tools">Free AI tools</LinkAnchor>
               </li>
               <li>
@@ -243,7 +261,7 @@ export function Footer() {
               {SHOW_GITHUB && (
                 <li>
                   <LinkAnchor href={GITHUB_URL} external>
-                    GitHub · zerobill
+                    GitHub · OssVault
                   </LinkAnchor>
                 </li>
               )}
@@ -272,7 +290,7 @@ export function Footer() {
           aria-hidden="true"
           className="zb-display bg-gradient-to-b from-white/[0.18] via-white/[0.07] to-transparent bg-clip-text pt-[0.06em] pb-1 text-center text-[19vw] leading-[0.8] tracking-[-0.06em] text-transparent"
         >
-          ZeroBill
+          OssVault
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#060607] to-transparent" />
       </div>
@@ -280,7 +298,7 @@ export function Footer() {
       {/* ---------- Bottom bar ---------- */}
       <div className="relative border-t border-white/[0.08]">
         <div className="mx-auto flex max-w-[1180px] flex-col gap-4 px-4 py-6 font-mono text-[10px] tracking-[0.16em] text-[#8F8F98] uppercase sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <span>© 2026 ZeroBill · Open source forever</span>
+          <span>© 2026 OssVault · Open source forever</span>
           <span className="hidden text-[#6B6B74] lg:inline">
             Built in India for builders with ₹0 to burn
           </span>
