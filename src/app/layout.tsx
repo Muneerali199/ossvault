@@ -30,9 +30,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "OssVault — Kill the Student SaaS Tax",
     description:
-      "Stop paying ₹4,000–₹10,000/mo for developer SaaS. Discover verified MIT/Apache swaps & China OSS Vault gems matched to your laptop RAM.",
+      "Stop paying ₹4,000–₹10,000/mo for developer SaaS. Discover 309 verified open-source swaps for dev, AI, automation & daily life — matched to your laptop RAM.",
     type: "website",
     siteName: "OssVault",
+    url: "https://ossvault.xyz",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "OssVault — Kill the Student SaaS Tax",
+    description:
+      "309 verified open-source tools, 70 Docker snippets, hardware match and 1-click stack export. Free forever.",
   },
 };
 
