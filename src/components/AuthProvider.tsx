@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import { checkClientRateLimit } from "@/lib/rate-limit-client";
 
 export interface AuthUser {
   id: string;
@@ -204,6 +205,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { error: "Password must be at least 6 characters." };
       }
 
+      const limited = await checkClientRateLimit("auth_attempt");
+      if (limited) return { error: limited };
+
       if (mode === "supabase") {
         const supabase = getSupabaseClient();
         if (!supabase) return { error: "Supabase is not configured." };
@@ -264,6 +268,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (password.length < 6) {
         return { error: "Password must be at least 6 characters." };
       }
+
+      const limited = await checkClientRateLimit("auth_attempt");
+      if (limited) return { error: limited };
 
       if (mode === "supabase") {
         const supabase = getSupabaseClient();

@@ -186,6 +186,21 @@ Vercel or Cloudflare Workers  ──  static Next.js pages + cached HTML
 
 ---
 
+## 4.1 Upstash Redis — implemented
+
+- `src/lib/redis.ts` — server-only `@upstash/redis` client from
+  `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` (null when unset, so
+  local dev still runs).
+- `src/lib/ratelimit.ts` — `@upstash/ratelimit` sliding windows:
+  `project_submit` 5 / 10 min, `auth_attempt` 10 / min, `api` 60 / min.
+  Falls back to an in-memory limiter if Upstash is unreachable.
+- `POST /api/rate-limit` — used by project publishing and login/signup
+  (returns 429 + `Retry-After` when throttled).
+- `GET /api/redis/health` — returns `{ configured, ok, backend }` for uptime
+  checks.
+- Database created: `zerobill` (Upstash free plan, primary region
+  `ap-south-1` Mumbai). Credentials live only in `.env` (git-ignored).
+
 ## 5. Database changes already added
 
 `supabase/schema.sql` now has:

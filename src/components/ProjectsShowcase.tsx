@@ -23,6 +23,7 @@ import {
 } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import { checkClientRateLimit } from "@/lib/rate-limit-client";
 import { useAuth } from "./AuthProvider";
 import { useLenisScroll } from "./LenisProvider";
 
@@ -591,6 +592,9 @@ export function ProjectsShowcase() {
 
     const stack = parseStackInput(input.stack);
     const authorName = user.name || user.email.split("@")[0] || "Builder";
+
+    const limited = await checkClientRateLimit("project_submit");
+    if (limited) return { error: limited };
 
     if (mode === "supabase") {
       const supabase = getSupabaseClient();
