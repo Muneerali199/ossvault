@@ -1,0 +1,519 @@
+@import "tailwindcss";
+
+:root {
+  --zb-bg: #08080a;
+  --zb-surface: #101013;
+  --zb-surface-hover: #15151a;
+  --zb-border: rgba(255, 255, 255, 0.08);
+  --zb-border-strong: rgba(255, 255, 255, 0.16);
+  --zb-text: #fafafa;
+  --zb-muted: #8f8f98;
+  --zb-accent: #facc15;
+  --zb-green: #4ade80;
+  --zb-red: #f87171;
+}
+
+@theme inline {
+  --color-background: var(--zb-bg);
+  --color-foreground: var(--zb-text);
+  --color-surface: var(--zb-surface);
+  --color-border-hairline: var(--zb-border);
+  --color-accent: var(--zb-accent);
+  --color-status-ok: var(--zb-green);
+  --color-status-warn: var(--zb-red);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  background-color: var(--zb-bg);
+  color: var(--zb-text);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--zb-bg);
+  color: var(--zb-text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Lenis smooth scroll ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ---------- Hero backdrop ---------- */
+.zb-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.zb-grid-fade {
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 35%, transparent 100%);
+}
+
+@keyframes zb-glow-drift {
+  0%,
+  100% {
+    transform: translate3d(-50%, -8%, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(-44%, 2%, 0) scale(1.15);
+    opacity: 1;
+  }
+}
+.zb-hero-glow {
+  animation: zb-glow-drift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* ---------- 3D tilt cards ---------- */
+.zb-tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.zb-tilt-card:hover {
+  transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
+}
+
+/* ---------- Animated noise overlay ---------- */
+@keyframes zb-noise-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-2%, -2%, 0) scale(1.02); }
+}
+.zb-noise-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  pointer-events: none;
+  will-change: transform;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  animation: zb-noise-drift 20s ease-in-out infinite;
+}
+.zb-noise-intense {
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+}
+
+/* ---------- Gradient shift for hero text ---------- */
+@keyframes zb-gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.zb-gradient-shift {
+  background-size: 200% 200%;
+  animation: zb-gradient-shift 6s ease-in-out infinite;
+}
+
+/* ---------- Hero mesh blobs ---------- */
+@keyframes zb-blob-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(40px, -30px, 0) scale(1.12); }
+}
+@keyframes zb-blob-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-50px, 40px, 0) scale(1.18); }
+}
+@keyframes zb-blob-drift-3 {
+  0%, 100% { transform: translate3d(-50%, 0, 0) scale(1); }
+  50% { transform: translate3d(-46%, -20px, 0) scale(1.08); }
+}
+.zb-blob-1 { animation: zb-blob-drift-1 16s ease-in-out infinite; will-change: transform; }
+.zb-blob-2 { animation: zb-blob-drift-2 20s ease-in-out infinite; will-change: transform; }
+.zb-blob-3 { animation: zb-blob-drift-3 24s ease-in-out infinite; will-change: transform; }
+.zb-blob-4 { animation: zb-blob-drift-2 18s ease-in-out infinite reverse; will-change: transform; }
+
+.zb-gradient-text {
+  background: linear-gradient(100deg, #fde047 0%, #facc15 45%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Entrance motion (CSS-only, zero JS) ---------- */
+@keyframes zb-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.zb-rise {
+  animation: zb-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.zb-d1 {
+  animation-delay: 0.06s;
+}
+.zb-d2 {
+  animation-delay: 0.14s;
+}
+.zb-d3 {
+  animation-delay: 0.22s;
+}
+.zb-d4 {
+  animation-delay: 0.32s;
+}
+
+/* ---------- Marquee ---------- */
+@keyframes zb-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.zb-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.zb-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: zb-marquee 46s linear infinite;
+  will-change: transform;
+}
+.zb-marquee:hover .zb-marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---------- Overlay animations (replaces framer-motion) ---------- */
+@keyframes zb-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes zb-pop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes zb-slide-in-right {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes zb-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.zb-backdrop-in {
+  animation: zb-fade-in 0.18s ease-out backwards;
+}
+.zb-dialog-in {
+  animation: zb-pop-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.zb-drawer-in {
+  animation: zb-slide-in-right 0.28s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.zb-item-in {
+  animation: zb-slide-up 0.22s ease-out backwards;
+}
+
+/* ---------- Misc ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+:focus-visible {
+  outline: 1.5px solid #facc15;
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep offscreen cards cheap to paint */
+.zb-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 222px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .zb-marquee-track {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   HERO / NAV / FOOTER — editorial poster layer
+   ============================================================ */
+.zb-display {
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.zb-serif {
+  font-family: "New York", ui-serif, Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-transform: none;
+}
+
+/* Headline line mask reveal */
+.zb-line {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.06em;
+  margin-top: -0.06em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  padding-right: 0.08em;
+  margin-right: -0.08em;
+}
+.zb-line > span {
+  display: block;
+  animation: zb-line-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  will-change: transform;
+}
+@keyframes zb-line-up {
+  from {
+    transform: translate3d(0, 112%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Rotating seal */
+@keyframes zb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.zb-spin-slow {
+  animation: zb-spin 24s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+/* Receipt float */
+@keyframes zb-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(1.2deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(0.2deg);
+  }
+}
+.zb-float {
+  animation: zb-float 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Receipt zigzag edges */
+.zb-zigzag {
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M0 10L8 0l8 10z' fill='%23f3efe2'/%3E%3C/svg%3E");
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+}
+.zb-zigzag-b {
+  transform: rotate(180deg);
+}
+
+/* Stamp thump */
+@keyframes zb-stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.zb-stamp {
+  animation: zb-stamp-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 1.05s backwards;
+}
+
+/* Marquee variants */
+.zb-marquee-fast .zb-marquee-track {
+  animation-duration: 30s;
+}
+.zb-marquee-slow .zb-marquee-track {
+  animation-duration: 64s;
+}
+.zb-marquee-rev .zb-marquee-track {
+  animation-direction: reverse;
+}
+.zb-marquee-flat {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+/* Nav / footer link roll + underline */
+.zb-roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  height: 1.2em;
+  line-height: 1.2;
+}
+.zb-roll > span {
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.zb-roll > span:last-child {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: #facc15;
+}
+.group:hover .zb-roll > span {
+  transform: translateY(-100%);
+}
+
+.zb-link {
+  position: relative;
+}
+.zb-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.zb-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Footer grid fade */
+.zb-mask-b {
+  mask-image: linear-gradient(to bottom, #000, transparent 65%);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 65%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zb-line > span,
+  .zb-float,
+  .zb-stamp,
+  .zb-spin-slow {
+    animation: none !important;
+  }
+  .zb-marquee-track {
+    animation: none !important;
+  }
+}
+
+/* Mega menu reveal */
+@keyframes zb-mega-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.zb-mega-in {
+  animation: zb-mega-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  transform-origin: top center;
+}
+
+.zb-no-scrollbar {
+  scrollbar-width: none;
+}
+.zb-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zb-mega-in {
+    animation: none !important;
+  }
+}
+
+/* Cookie banner slide-up */
+@keyframes zb-cookie-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.zb-cookie-in {
+  animation: zb-cookie-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zb-cookie-in {
+    animation: none !important;
+  }
+}
