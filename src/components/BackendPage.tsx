@@ -22,7 +22,6 @@ import {
   BACKEND_PILLARS,
   BACKEND_RULES,
 } from "@/data/backend-roadmap";
-import { cn } from "@/lib/utils";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 
@@ -350,28 +349,47 @@ export function BackendPage() {
                   </div>
 
                   <div className="mt-5 flex flex-1 flex-col justify-end">
-                    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3.5">
-                      <p className="font-mono text-[9.5px] tracking-[0.14em] text-[#8F8F98] uppercase">
-                        Playlist
-                      </p>
-                      <p className="mt-1 text-[13.5px] font-semibold leading-snug text-white">
-                        {pillar.playlistTitle}
-                      </p>
-                      <p className="mt-1 text-[12px] text-[#8F8F98]">
-                        {pillar.channel}
-                      </p>
-                    </div>
                     <a
                       href={pillar.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={cn(
-                        "mt-3 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#FF0000]/90 px-4 text-[13px] font-bold text-white transition-colors hover:bg-[#FF0000]"
-                      )}
+                      aria-label={`Watch ${pillar.playlistTitle} on YouTube`}
+                      className="group/yt block overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0a0d] transition-all duration-300 hover:border-[#FF0000]/60 hover:shadow-[0_18px_50px_-20px_rgba(255,0,0,0.55)]"
                     >
-                      <Play className="h-3.5 w-3.5 fill-current" />
-                      Watch playlist on YouTube
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <div className="relative flex items-center gap-3.5 overflow-hidden px-4 pt-4 pb-3.5">
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -top-16 -right-10 h-36 w-36 rounded-full bg-[#FF0000]/25 opacity-70 blur-3xl transition-opacity duration-300 group-hover/yt:opacity-100"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-[#FF0000]/[0.14] to-transparent"
+                        />
+                        <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FF0000] shadow-[0_10px_28px_-8px_rgba(255,0,0,0.85)] transition-transform duration-300 group-hover/yt:scale-110">
+                          <Play className="h-5 w-5 translate-x-px fill-white text-white" />
+                        </span>
+                        <span className="relative min-w-0">
+                          <span className="flex items-center gap-1.5 font-mono text-[9px] tracking-[0.14em] text-[#FF8A8A] uppercase">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#FF0000]" />
+                            YouTube playlist
+                          </span>
+                          <span className="mt-1 line-clamp-2 block text-[13.5px] font-semibold leading-snug text-white transition-colors duration-200 group-hover/yt:text-[#FFB3B3]">
+                            {pillar.playlistTitle}
+                          </span>
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-3 border-t border-white/[0.07] bg-white/[0.02] px-4 py-2.5">
+                        <span className="flex min-w-0 items-center gap-2 text-[12px] text-[#A1A1AA]">
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FF0000] to-[#8B0000] text-[9px] font-bold text-white uppercase">
+                            {pillar.channel.charAt(0)}
+                          </span>
+                          <span className="truncate">{pillar.channel}</span>
+                        </span>
+                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FF0000] px-3 py-1.5 text-[11px] font-bold text-white transition-colors duration-300 group-hover/yt:bg-white group-hover/yt:text-[#FF0000]">
+                          Watch
+                          <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover/yt:translate-x-0.5 group-hover/yt:-translate-y-0.5" />
+                        </span>
+                      </div>
                     </a>
                   </div>
                 </article>
