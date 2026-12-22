@@ -215,24 +215,11 @@ export const CHINA_OSS_TOOLS: OssTool[] = [
     selfHostCostNote: "₹0 desktop local-first (sync optional)",
     installCommand: "brew install --cask affine",
     englishSetupSteps: [
-      "Install the native desktop app (or run the Docker image for team sync).",
+      "Install the native desktop app with brew install --cask affine (or see the self-host guide at docs.affine.pro).",
       "Work 100% offline with local CRDT storage — zero lock-in.",
       "Press Shift+S to switch any Notion-style doc into an infinite canvas.",
       "Export cleanly to Markdown, PDF, or HTML anytime.",
     ],
-    dockerServiceName: "affine",
-    dockerPort: 3010,
-    dockerServiceSnippet: `  affine:
-    image: ghcr.io/toeverything/affine-graphql:stable
-    container_name: zb-affine
-    restart: unless-stopped
-    ports:
-      - "3010:3010"
-    environment:
-      - DATABASE_URL=postgres://\${POSTGRES_USER:-ossvault}:\${POSTGRES_PASSWORD:-change-me-in-env}@ossvault-postgres:5432/\${POSTGRES_DB:-ossvault}
-    volumes:
-      - affine_data:/root/.affine/storage`,
-    dockerEnvExample: `AFFINE_HOST=http://localhost:3010`,
   },
   {
     slug: "dify",

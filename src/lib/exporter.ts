@@ -18,31 +18,92 @@ export function generateStackBundle(
   const dockerTools = selectedTools.filter((t) => Boolean(t.dockerServiceSnippet));
   const skippedCliOnly = selectedTools.filter((t) => !t.dockerServiceSnippet);
 
+  // ---------------------------------------------------------------------------
+  // Host-port conflict resolver
+  // Every exported service must get a unique host port, otherwise
+  // `docker compose up -d` fails with "port is already allocated" when a user
+  // picks two tools that both default to 8080 / 3000 / 5000. Container ports
+  // stay untouched — only the host side and localhost URLs in that snippet
+  // are rewritten.
+  // ---------------------------------------------------------------------------
+  const usedHostPorts = new Set<number>();
+  const rewrittenSnippets = new Map<string, string>();
+  const effectivePort = new Map<string, number>();
+  const remapLog: string[] = [];
+
+  const pickHostPort = (preferred: number): number => {
+    let candidate = preferred;
+    while (candidate <= 65535 && usedHostPorts.has(candidate)) candidate += 1;
+    if (candidate > 65535) {
+      throw new Error("No free host ports left in the 1–65535 range");
+    }
+    usedHostPorts.add(candidate);
+    return candidate;
+  };
+
+  for (const t of dockerTools) {
+    let snippet = (t.dockerServiceSnippet || "").trimEnd();
+    const localMap = new Map<number, number>();
+
+    // Host-side ports are the first number on lines like `- "8080:80"`.
+    for (const m of snippet.matchAll(/^[ \t]*-[ \t]*"?(\d+):\d+(?:\/[a-z]+)?"?[ \t]*$/gm)) {
+      const oldHost = Number(m[1]);
+      if (!localMap.has(oldHost)) {
+        const next = pickHostPort(oldHost);
+        localMap.set(oldHost, next);
+        if (next !== oldHost) {
+          remapLog.push(`${t.name}: host port ${oldHost} → ${next}`);
+        }
+      }
+    }
+
+    if (localMap.size > 0) {
+      snippet = snippet.replace(
+        /^([ \t]*-[ \t]*"?)(\d+)(:\d+(?:\/[a-z]+)?"?[ \t]*)$/gm,
+        (full, pre: string, host: string, rest: string) => {
+          const next = localMap.get(Number(host)) ?? Number(host);
+          return `${pre}${next}${rest}`;
+        }
+      );
+      for (const [oldHost, next] of localMap) {
+        if (oldHost === next) continue;
+        snippet = snippet
+          .replaceAll(`localhost:${oldHost}`, `localhost:${next}`)
+          .replaceAll(`127.0.0.1:${oldHost}`, `127.0.0.1:${next}`);
+      }
+    }
+
+    rewrittenSnippets.set(t.slug, snippet);
+    if (t.dockerPort) {
+      effectivePort.set(t.slug, localMap.get(t.dockerPort) ?? pickHostPort(t.dockerPort));
+    }
+  }
+
   const serviceBlocks = dockerTools.map((t) => {
     const header = `  # ── ${t.name} (${t.licenseType}${t.isChinaOss ? " · China OSS Vault" : ""}) — replaces ${t.replacesDisplay}`;
-    const snippet = (t.dockerServiceSnippet || "").trimEnd();
+    const snippet = rewrittenSnippets.get(t.slug) ?? "";
     return `${header}\n${snippet}`;
   });
 
-  const needsPostgres = dockerTools.some((t) => {
-    const snippet = t.dockerServiceSnippet || "";
-    return (
-      snippet.includes("postgres:") ||
-      snippet.includes("DATABASE_URL") ||
-      snippet.includes("ossvault-postgres")
-    );
-  });
-  const needsVolume = dockerTools.some((t) =>
-    (t.dockerServiceSnippet || "").includes("_data:")
+  // Only add the shared Postgres service when a snippet explicitly points at
+  // `ossvault-postgres`. Tools that bundle their own DB (Healthchecks, Tandoor,
+  // Open Notebook) must not get a second unused Postgres container.
+  const needsPostgres = dockerTools.some((t) =>
+    (t.dockerServiceSnippet || "").includes("ossvault-postgres")
   );
-
+  // Collect every named volume mount (e.g. "foo_config:/config") so the
+  // generated compose file declares a top-level volume for each one.
+  // Bind mounts ("./data:/data", "/etc/localtime:/etc/localtime") are skipped.
   const namedVolumes = new Set<string>();
   for (const t of dockerTools) {
-    const matches = (t.dockerServiceSnippet || "").matchAll(/^\s*-\s*([a-z0-9_-]+_data):/gm);
+    const matches = (t.dockerServiceSnippet || "").matchAll(
+      /^[ \t]*-[ \t]*([A-Za-z0-9_][A-Za-z0-9_.-]*):\/[^\s:]+(?::[^\s]+)?[ \t]*$/gm
+    );
     for (const m of matches) {
       namedVolumes.add(m[1]);
     }
   }
+  const needsVolume = namedVolumes.size > 0;
 
   const dockerCompose =
     dockerTools.length === 0
@@ -113,7 +174,11 @@ export function generateStackBundle(
 
   const portRows = dockerTools
     .filter((t) => t.dockerPort)
-    .map((t) => `| ${t.name} | \`http://localhost:${t.dockerPort}\` | \`${t.licenseType}\` | ${t.hardwareLabel} |`)
+    .map((t) => {
+      const port = effectivePort.get(t.slug) ?? t.dockerPort;
+      const note = port !== t.dockerPort ? ` *(remapped from ${t.dockerPort})*` : "";
+      return `| ${t.name} | \`http://localhost:${port}\`${note} | \`${t.licenseType}\` | ${t.hardwareLabel} |`;
+    })
     .join("\n");
 
   const cliRows = skippedCliOnly
@@ -150,6 +215,16 @@ export function generateStackBundle(
     ``,
     `- Recommended RAM when running all selected containers simultaneously: **~${Math.ceil(estTotalRam)}GB**`,
     `- Tip for 8GB laptops: run only the services you need with \`docker compose up -d <service>\`.`,
+    ...(remapLog.length > 0
+      ? [
+          ``,
+          `## Port Remaps`,
+          ``,
+          `Two or more selected services wanted the same host port, so OssVault moved one of them. The compose file is already updated — these are informational:`,
+          ``,
+          ...remapLog.map((line) => `- ${line}`),
+        ]
+      : []),
     ``,
     `## License Honesty Check`,
     ``,

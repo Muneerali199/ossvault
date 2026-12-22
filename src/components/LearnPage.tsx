@@ -74,6 +74,7 @@ const JUMP_LINKS = [
 ];
 
 const SHELF_ORDER = [
+  "agent-skills",
   "free-ai-apis",
   "free-hosting",
   "free-dev-tools",
@@ -699,8 +700,8 @@ export function LearnPage() {
                 Everything else that should be free.
               </h2>
               <p className="mt-3 text-[15px] leading-relaxed text-[#A1A1AA]">
-                Free AI APIs, hosting, student perks, interview prep, design
-                assets, datasets and books. {RESOURCE_COUNT - FREE_COURSE_COUNT}{" "}
+                Agent skills, free AI APIs, hosting, student perks, interview prep,
+                design assets, datasets and books. {RESOURCE_COUNT - FREE_COURSE_COUNT}{" "}
                 hand-picked links across {OTHER_SHELVES.length} shelves.
               </p>
             </div>

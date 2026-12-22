@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   applicationName: "OssVault",
   title: "OssVault — Kill the Student SaaS Tax",
   description:
-    "License-aware, hardware-matched open-source discovery for students: 266 tools across dev, AI, automation and daily life — smart home, finance, recipes, media servers, privacy apps and utilities. Calculate savings, check 8GB RAM compatibility, and export a 1-click docker-compose.yml.",
+    "License-aware, hardware-matched open-source discovery for students: 309 tools across dev, AI, agents, automation and daily life — smart home, finance, recipes, media servers, privacy apps and utilities. Calculate savings, check 8GB RAM compatibility, and export a 1-click docker-compose.yml.",
   keywords: [
     "OssVault",
     "open source alternatives",
@@ -24,6 +24,8 @@ export const metadata: Metadata = {
     "open source automation tools",
     "self-hosted daily life apps",
     "open source self-hosted apps",
+    "agent skills",
+    "trending open source tools",
   ],
   openGraph: {
     title: "OssVault — Kill the Student SaaS Tax",
@@ -46,9 +48,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistMono.variable} dark`}
     >
       <body
+        suppressHydrationWarning
         className="min-h-screen bg-[#0A0A0A] text-white antialiased selection:bg-[#FACC15] selection:text-[#0A0A0A]"
         style={
           {

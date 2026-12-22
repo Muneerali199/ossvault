@@ -83,7 +83,7 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     selfHostCostNote: "₹0 + ₹200 ESP32 board",
     installCommand: "pipx install esphome && esphome dashboard .",
     englishSetupSteps: [
-      "Install with pipx (or run the Docker image) and start the dashboard.",
+      "Install with pipx (or run the Docker image; use host networking on Linux if mDNS device discovery is blocked) and start the dashboard.",
       "Click New Device and pick your ESP32 / ESP8266 board.",
       "Paste the generated YAML, add Wi-Fi + a sensor or relay block, and click Install over USB.",
       "The device appears in Home Assistant via the ESPHome integration within a minute.",
@@ -94,7 +94,8 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     image: ghcr.io/esphome/esphome:latest
     container_name: zb-esphome
     restart: unless-stopped
-    network_mode: host
+    ports:
+      - "6052:6052"
     volumes:
       - esphome_config:/config
       - /etc/localtime:/etc/localtime:ro`,
@@ -140,9 +141,7 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     ports:
       - "5000:5000"
     volumes:
-      - changedetection_data:/datastore
-    environment:
-      - PLAYWRIGHT_DRIVER_URL=""`,
+      - changedetection_data:/datastore`,
   },
   {
     slug: "huginn",
@@ -169,28 +168,29 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     hardwareLabel: "4GB OK (Docker)",
     testedHardware: ["MacBook Air M1 / 8GB","VPS 2GB"],
     selfHostCostNote: "₹0 self-hosted + VPS",
-    installCommand: "docker run -d --name huginn -p 3000:3000 huginn/huginn",
+    installCommand: "docker run -d --name huginn -p 3000:3000 -e SEED_USERNAME=admin -e SEED_PASSWORD=change-me ghcr.io/huginn/huginn:latest",
     englishSetupSteps: [
-      "Run the Docker container and open http://localhost:3000 (default login admin / password).",
-      "Change the password immediately in Settings.",
+      "Run the Docker container and open http://localhost:3000 (login admin with SEED_PASSWORD, or the random password printed in the container logs).",
+      "Change the password immediately after first login.",
       "Create an Agent: WebsiteAgent for scraping, RSSAgent for feeds, or TriggerAgent for alerts.",
       "Chain agents with Event sources like each other to monitor → transform → notify.",
     ],
     dockerServiceName: "huginn",
     dockerPort: 3000,
     dockerServiceSnippet: `  huginn:
-    image: huginn/huginn:latest
+    image: ghcr.io/huginn/huginn:latest
     container_name: zb-huginn
     restart: unless-stopped
     ports:
       - "3000:3000"
     environment:
+      - SEED_USERNAME=admin
+      - SEED_PASSWORD=change-me
       - APP_SECRET_TOKEN=change-me-to-a-long-random-string
-      - INVITATION_CODE=change-me
       - TIMEZONE=Asia/Kolkata
     volumes:
       - huginn_data:/var/lib/mysql`,
-    dockerEnvExample: "# Default login is admin / password — change it right after first boot\nAPP_SECRET_TOKEN=replace-with-a-long-random-secret\nINVITATION_CODE=your-private-invite-code",
+    dockerEnvExample: "# Huginn first boot creates the admin user from these values\nSEED_USERNAME=admin\nSEED_PASSWORD=replace-with-a-strong-password\nAPP_SECRET_TOKEN=replace-with-a-long-random-secret",
   },
   {
     slug: "ntfy",
@@ -295,10 +295,10 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     hardwareLabel: "4GB OK (Docker)",
     testedHardware: ["MacBook Air M1 / 8GB","VPS 2GB"],
     selfHostCostNote: "₹0 self-hosted, or free hosted tier",
-    installCommand: "docker run -d --name healthchecks -p 8000:8000 -e SECRET_KEY=change-me -e DATABASE_URL=postgres://healthchecks:healthchecks@healthchecks-db:5432/healthchecks healthchecks/healthchecks:latest",
+    installCommand: "docker compose up -d  # Healthchecks needs Postgres + app — use the Docker snippet below",
     englishSetupSteps: [
-      "Deploy with the Docker Compose snippet (Postgres + Healthchecks) and open http://localhost:8000.",
-      "Create a project and a check with your expected schedule (e.g. daily backup 3am).",
+      "Deploy with the Docker Compose snippet (Postgres + Healthchecks), then create your login: docker compose exec healthchecks /opt/healthchecks/manage.py createsuperuser.",
+      "Open http://localhost:8000, sign in, create a project and a check with your expected schedule (e.g. daily backup 3am).",
       "Add curl -fsS -m 10 <ping-url> to the end of your script or cron job.",
       "Missing pings trigger email / ntfy / Apprise alerts after the grace period.",
     ],
@@ -325,6 +325,7 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
       - SECRET_KEY=change-me-to-a-long-random-string
       - DEBUG=False
       - ALLOWED_HOSTS=*
+      - DEFAULT_FROM_EMAIL=healthchecks@localhost
       - SITE_ROOT=http://localhost:8000
     depends_on:
       - healthchecks-db`,
@@ -355,7 +356,7 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     hardwareLabel: "8GB OK (Docker)",
     testedHardware: ["MacBook Pro M2 / 16GB","VPS 8GB"],
     selfHostCostNote: "₹0 self-hosted + VPS",
-    installCommand: "docker run -d --name kestra -p 8080:8080 -v kestra_data:/app/storage kestra/kestra:latest server local",
+    installCommand: "docker run -d --name kestra -p 8080:8080 --user root -v /var/run/docker.sock:/var/run/docker.sock -v kestra_data:/app/storage -v kestra_tmp:/tmp/kestra-wd kestra/kestra:latest server local",
     englishSetupSteps: [
       "Start the container and open http://localhost:8080.",
       "Create a flow in the UI with triggers (schedule, webhook, file watch) and tasks (HTTP, Shell, Python).",
@@ -369,13 +370,14 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     container_name: zb-kestra
     restart: unless-stopped
     command: server local
+    user: "root"
     ports:
       - "8080:8080"
     volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
       - kestra_data:/app/storage
       - kestra_tmp:/tmp/kestra-wd
     environment:
-      - KESTRA_CONFIGURATION=""
       - TZ=Asia/Kolkata`,
   },
   {
@@ -410,19 +412,6 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
       "Create a script in Python/TS/Bash — Windmill auto-generates a form, API endpoint and schedules.",
       "Chain scripts into flows and trigger them from cron, webhooks or a tiny internal dashboard.",
     ],
-    dockerServiceName: "windmill",
-    dockerPort: 8000,
-    dockerServiceSnippet: `  windmill:
-    image: ghcr.io/windmill-labs/windmill:main
-    container_name: zb-windmill
-    restart: unless-stopped
-    ports:
-      - "8000:8000"
-    environment:
-      - DATABASE_URL=postgres://ossvault:change-me@ossvault-postgres:5432/ossvault?sslmode=disable
-      - MODE=server
-    volumes:
-      - windmill_data:/tmp/windmill`,
   },
   {
     slug: "automa",
@@ -598,13 +587,47 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     hardwareLabel: "4GB OK (Docker)",
     testedHardware: ["MacBook Air M1 / 8GB","VPS 4GB"],
     selfHostCostNote: "₹0 self-hosted + VPS",
-    installCommand: "git clone https://github.com/TandoorRecipes/recipes.git && cd recipes && docker compose up -d",
+    installCommand: "wget -qO docker-compose.yml https://raw.githubusercontent.com/vabene1111/recipes/develop/docs/install/docker/plain/docker-compose.yml && wget -qO .env https://raw.githubusercontent.com/vabene1111/recipes/develop/.env.template",
     englishSetupSteps: [
-      "Clone the repo and start the official docker compose stack (Postgres + app).",
-      "Open http://localhost:8080 and complete the first-run wizard.",
-      "Import recipes from a URL or paste text; organize with spaces, tags and meal types.",
-      "Drag recipes into the meal plan and share the auto-generated shopping list.",
+      "Download the official docker-compose.yml and .env template (or export the Tandoor snippet from OssVault).",
+      "Edit .env: set SECRET_KEY to a long random string, ALLOWED_HOSTS=localhost and POSTGRES_PASSWORD=change-me.",
+      "Run docker compose up -d and open http://localhost:8080 (container serves on port 80).",
+      "Import recipes from a URL or paste text, then drag them into the meal plan and share the shopping list.",
     ],
+    dockerServiceName: "tandoor",
+    dockerPort: 8080,
+    dockerServiceSnippet: `  tandoor-db:
+    image: postgres:16-alpine
+    container_name: zb-tandoor-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=djangodb
+      - POSTGRES_USER=djangouser
+      - POSTGRES_PASSWORD=change-me
+    volumes:
+      - tandoor_db_data:/var/lib/postgresql/data
+  tandoor:
+    image: vabene1111/recipes:latest
+    container_name: zb-tandoor
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      - SECRET_KEY=change-me-to-a-long-random-string
+      - TZ=Asia/Kolkata
+      - ALLOWED_HOSTS=localhost
+      - DB_ENGINE=django.db.backends.postgresql
+      - POSTGRES_HOST=tandoor-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=djangouser
+      - POSTGRES_PASSWORD=change-me
+      - POSTGRES_DB=djangodb
+    volumes:
+      - tandoor_static_data:/opt/recipes/staticfiles
+      - ./mediafiles:/opt/recipes/mediafiles
+    depends_on:
+      - tandoor-db`,
+    dockerEnvExample: "TANDOOR_SECRET_KEY=replace-me\nTANDOOR_DB_PASSWORD=replace-me",
   },
   {
     slug: "grocy",
@@ -621,7 +644,7 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     lastCommitAt: "2026-12-20T12:43:15Z",
     licenseType: "MIT",
     licenseTier: "true-oss",
-    licenseNote: "MIT. Single PHP app + SQLite; runs happily on a Raspberry Pi.",
+    licenseNote: "MIT. Single PHP app + SQLite; runs happily on a Raspberry Pi. The Docker image is community-maintained (LinuxServer) and flagged deprecated upstream — it still serves the app on container port 80; Grocy Desktop is an alternative.",
     isChinaOss: false,
     originRegion: "Global OSS · Germany",
     minRamGb: 4,
@@ -631,7 +654,7 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     hardwareLabel: "4GB OK (Docker)",
     testedHardware: ["Raspberry Pi 4 / 4GB","MacBook Air M1 / 8GB"],
     selfHostCostNote: "₹0 self-hosted on a Pi",
-    installCommand: "docker run -d --name grocy -p 9283:9000 -v grocy_config:/config -e PUID=1000 -e PGID=1000 -e TZ=Asia/Kolkata lscr.io/linuxserver/grocy:latest",
+    installCommand: "docker run -d --name grocy -p 9283:80 -v grocy_config:/config -e PUID=1000 -e PGID=1000 -e TZ=Asia/Kolkata lscr.io/linuxserver/grocy:latest",
     englishSetupSteps: [
       "Start the container and open http://localhost:9283.",
       "Log in with default admin / admin and change the password immediately.",
@@ -645,7 +668,7 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     container_name: zb-grocy
     restart: unless-stopped
     ports:
-      - "9283:9000"
+      - "9283:80"
     environment:
       - PUID=1000
       - PGID=1000
@@ -678,12 +701,12 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     hardwareLabel: "4GB OK (Docker)",
     testedHardware: ["MacBook Air M1 / 8GB","VPS 2GB"],
     selfHostCostNote: "₹0 self-hosted + VPS",
-    installCommand: "docker run -d --name firefly -p 8080:8080 -e APP_KEY=base64:replace-me -e DB_CONNECTION=sqlite fireflyiii/core:latest",
+    installCommand: "git clone https://github.com/firefly-iii/docker.git && cd docker && curl -fsSL https://raw.githubusercontent.com/firefly-iii/firefly-iii/main/.env.example -o .env && cp database.env .db.env && docker compose up -d",
     englishSetupSteps: [
-      "Deploy with the official Docker Compose (Postgres/MySQL recommended) and set a 32-char APP_KEY.",
-      "Open http://localhost:8080 and register the first user.",
-      "Create accounts and import your bank CSV or add expenses manually.",
-      "Set monthly budgets and category rules; check the dashboard for where money leaks.",
+      "Clone firefly-iii/docker, download the official .env.example as .env and copy database.env to .db.env.",
+      "Set a 32-character APP_KEY in .env (optional: 32-char STATIC_CRON_TOKEN for the cron container; DB defaults point at the bundled MariaDB service).",
+      "Run docker compose up -d and open http://localhost — register the first user.",
+      "Create accounts, import bank CSV or add expenses, then set monthly budgets.",
     ],
   },
   {
@@ -860,11 +883,11 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     englishSetupSteps: [
       "Create a config/config.yml with your camera RTSP URL and a detect role.",
       "Run the container (add /dev/dri or USB Coral device for hardware acceleration).",
-      "Open http://localhost:5000 to see live view, events and recordings.",
+      "Open http://localhost:8971 (authenticated UI) to see live view, events and recordings; port 5000 is the internal API.",
       "Connect the Frigate integration in Home Assistant for automations and notifications.",
     ],
     dockerServiceName: "frigate",
-    dockerPort: 5000,
+    dockerPort: 8971,
     dockerServiceSnippet: `  frigate:
     image: ghcr.io/blakeblackshear/frigate:stable
     container_name: zb-frigate
@@ -1171,7 +1194,7 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     hardwareLabel: "4GB OK (Desktop + Android)",
     testedHardware: ["MacBook Air M1 / 8GB","Any Android phone"],
     selfHostCostNote: "₹0 — no cloud relay needed",
-    installCommand: "brew install --cask kdeconnect  # Linux: sudo apt install kdeconnect (install the Android app too)",
+    installCommand: "brew install --cask kde-connect  # Linux: sudo apt install kdeconnect (install the Android app too)",
     englishSetupSteps: [
       "Install KDE Connect on your laptop and the KDE Connect app on Android from F-Droid/Play.",
       "Make sure both are on the same Wi-Fi and pair using the 6-digit code.",
@@ -1270,7 +1293,7 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     hardwareLabel: "4GB OK (Desktop / CLI)",
     testedHardware: ["MacBook Air M1 / 8GB","Windows i5 / 4GB"],
     selfHostCostNote: "₹0 — runs offline",
-    installCommand: "brew install --cask czkawka",
+    installCommand: "brew install czkawka",
     englishSetupSteps: [
       "Run Czkawka and pick a folder or drive to scan.",
       "Choose Duplicate Files, Similar Images or Big Files and press Search.",
@@ -1930,12 +1953,12 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     hardwareLabel: "8GB OK (Docker)",
     testedHardware: ["MacBook Air M1 / 8GB","VPS 4GB"],
     selfHostCostNote: "₹0 self-hosted + VPS",
-    installCommand: "git clone https://github.com/linkwarden/linkwarden.git && cd linkwarden && cp .env.example .env 2>/dev/null; docker compose up -d",
+    installCommand: "git clone https://github.com/linkwarden/linkwarden.git && cd linkwarden && cp .env.sample .env",
     englishSetupSteps: [
-      "Clone the repo and run the official docker compose stack (Postgres + app).",
-      "Open http://localhost:3000 and create the admin account.",
-      "Install the browser extension to save pages with one click.",
-      "Linkwarden archives each page as HTML/PDF/screenshot so dead links still work.",
+      "Clone the repo and copy .env.sample to .env.",
+      "Set AUTH_URL=http://localhost:3000, long random AUTH_SECRET + POSTGRES_PASSWORD, MEILI_HOST=http://meilisearch:7700 and MEILI_MASTER_KEY in .env.",
+      "Run docker compose up -d (starts Postgres, Meilisearch and Linkwarden), then open http://localhost:3000.",
+      "Create the admin account and install the browser extension to save pages with one click.",
     ],
   },
   {
@@ -2342,7 +2365,7 @@ export const DAILY_LIFE_OSS_TOOLS: OssTool[] = [
     hardwareLabel: "4GB OK (Desktop)",
     testedHardware: ["MacBook Air M1 / 8GB","Windows i5 / 8GB"],
     selfHostCostNote: "₹0 — runs offline",
-    installCommand: "brew install --cask handbrake",
+    installCommand: "brew install --cask handbrake-app",
     englishSetupSteps: [
       "Install HandBrake and drag in a video file or folder.",
       "Pick a preset (Fast 1080p30, Android, Web) or adjust quality, codec and audio.",
