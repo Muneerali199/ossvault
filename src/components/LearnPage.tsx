@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import {
   ArrowRight,
   ArrowUpRight,
+  Award,
   BookOpen,
   Cpu,
   GraduationCap,
@@ -147,7 +148,7 @@ export function LearnPage() {
             const kind = /youtube\.com|youtu\.be/.test(course.url)
               ? " youtube video playlist"
               : "";
-            return `${course.title} ${course.by} ${course.level}${kind}`
+            return `${course.title} ${course.by} ${course.level}${course.cert ? ` ${course.cert}` : ""}${kind}`
               .toLowerCase()
               .includes(q);
           });
@@ -341,6 +342,7 @@ export function LearnPage() {
                     ? track.courses
                     : track.courses.slice(0, TRACK_COURSE_PREVIEW);
                   const hiddenCourses = track.courses.length - visibleCourses.length;
+                  const certCount = track.courses.filter((course) => course.cert).length;
                   return (
                     <article
                       key={track.slug}
@@ -359,9 +361,17 @@ export function LearnPage() {
                             {track.tagline}
                           </p>
                         </div>
-                        <span className="shrink-0 rounded-full border border-white/[0.08] px-2.5 py-1 font-mono text-[10px] text-[#A1A1AA] tabular-nums">
-                          {track.courses.length} courses
-                        </span>
+                        <div className="flex shrink-0 flex-col items-end gap-1.5">
+                          <span className="rounded-full border border-white/[0.08] px-2.5 py-1 font-mono text-[10px] text-[#A1A1AA] tabular-nums">
+                            {track.courses.length} courses
+                          </span>
+                          {certCount > 0 && (
+                            <span className="inline-flex items-center gap-1 rounded-full border border-[#4ADE80]/40 bg-[#4ADE80]/15 px-2.5 py-1 font-mono text-[10px] text-[#86EFAC] tabular-nums">
+                              <Award className="h-3 w-3" />
+                              {certCount} free cert{certCount > 1 ? "s" : ""}
+                            </span>
+                          )}
+                        </div>
                       </div>
 
                       <a
@@ -394,6 +404,12 @@ export function LearnPage() {
                                     <span className="inline-flex items-center gap-1 rounded-full border border-[#FF0000]/40 bg-[#FF0000]/15 px-1.5 py-px text-[9px] font-semibold tracking-[0.06em] text-[#FF8A8A]">
                                       <Play className="h-2 w-2 fill-current" />
                                       YouTube
+                                    </span>
+                                  )}
+                                  {course.cert && (
+                                    <span className="inline-flex items-center gap-1 rounded-full border border-[#4ADE80]/40 bg-[#4ADE80]/15 px-1.5 py-px text-[9px] font-semibold tracking-[0.06em] text-[#86EFAC]">
+                                      <Award className="h-2 w-2" />
+                                      {course.cert}
                                     </span>
                                   )}
                                   <span>
