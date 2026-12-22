@@ -28,6 +28,9 @@ export function setConsent(choice: ConsentChoice) {
   } catch {
     // storage blocked
   }
+  window.dispatchEvent(
+    new CustomEvent<ConsentChoice>("zb:consent-change", { detail: choice })
+  );
 }
 
 export function canStorePreferences(): boolean {

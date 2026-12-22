@@ -5,6 +5,7 @@ import { Check, Copy, Download, FileCode2, Info, X } from "lucide-react";
 import type { OssTool } from "@/types/tool";
 import { downloadTextFile, generateStackBundle } from "@/lib/exporter";
 import { cn, formatInr } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 
 interface StackExporterModalProps {
   open: boolean;
@@ -62,6 +63,7 @@ export function StackExporterModal({
     try {
       await navigator.clipboard.writeText(activeContent);
       setCopied(true);
+      trackEvent("export_copy", { file: activeFilename, tool_count: tools.length });
       setTimeout(() => setCopied(false), 1600);
     } catch {
       // ignore
@@ -69,6 +71,11 @@ export function StackExporterModal({
   };
 
   const handleDownloadAll = () => {
+    trackEvent("stack_export", {
+      files: 3,
+      tool_count: tools.length,
+      annual_savings_inr: annualSavingsInr,
+    });
     downloadTextFile("docker-compose.yml", bundle.dockerCompose, "text/yaml");
     setTimeout(
       () => downloadTextFile(".env.example", bundle.envExample, "text/plain"),
@@ -194,7 +201,13 @@ export function StackExporterModal({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => downloadTextFile(activeFilename, activeContent)}
+                onClick={() => {
+                  trackEvent("export_download", {
+                    file: activeFilename,
+                    tool_count: tools.length,
+                  });
+                  downloadTextFile(activeFilename, activeContent);
+                }}
                 className="flex h-9 items-center gap-1.5 rounded-xl border border-white/[0.1] bg-white/[0.03] px-3.5 text-xs text-white transition-colors hover:bg-white/[0.07]"
               >
                 <Download className="h-3.5 w-3.5" />

@@ -185,3 +185,7 @@ DROP POLICY IF EXISTS "Users delete own projects" ON projects;
 CREATE POLICY "Users delete own projects"
   ON projects FOR DELETE
   USING (auth.uid() = owner_id);
+
+-- 8. Indexes for high-traffic project feed + tag filtering
+CREATE INDEX IF NOT EXISTS idx_projects_owner_id ON projects (owner_id);
+CREATE INDEX IF NOT EXISTS idx_projects_stack_gin ON projects USING GIN (stack);

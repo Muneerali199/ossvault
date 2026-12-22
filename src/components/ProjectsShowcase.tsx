@@ -22,6 +22,7 @@ import {
   SEED_PROJECTS,
 } from "@/lib/projects";
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 import { useAuth } from "./AuthProvider";
 import { useLenisScroll } from "./LenisProvider";
 
@@ -194,6 +195,7 @@ function AuthModal({
       setTab("signin");
       return;
     }
+    trackEvent(tab === "signup" ? "sign_up" : "login", { method: "email" });
     onAuthed();
   };
 
@@ -551,6 +553,7 @@ export function ProjectsShowcase() {
       setProjectOpen(true);
       return;
     }
+    trackEvent("auth_prompt_open", { intent: "add_project" });
     setAuthMode("signup");
     setAuthOpen(true);
   };
@@ -607,6 +610,7 @@ export function ProjectsShowcase() {
         .single();
       if (error) return { error: error.message };
       setProjects((prev) => [mapRow(data as ProjectRow), ...prev]);
+      trackEvent("project_published", { stack_tags: stack.length });
       return {};
     }
 
@@ -624,6 +628,7 @@ export function ProjectsShowcase() {
     const next = [project, ...projects];
     setProjects(next);
     saveLocalProjects(next);
+    trackEvent("project_published", { stack_tags: stack.length });
     return {};
   };
 
@@ -647,6 +652,7 @@ export function ProjectsShowcase() {
     const next = projects.filter((p) => p.id !== project.id);
     setProjects(next);
     if (mode === "local") saveLocalProjects(next);
+    trackEvent("project_deleted");
   };
 
   return (

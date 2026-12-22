@@ -28,6 +28,7 @@ import {
   SKILL_TRACKS,
 } from "@/data/resources";
 import { cn, formatInr } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 import { useLenisScroll } from "./LenisProvider";
 import { Logo } from "./Logo";
 
@@ -343,10 +344,12 @@ export function Navbar({
 
   const openPalette = () => {
     closeAll();
+    trackEvent("open_search", { location: "navbar" });
     onOpenCommandPalette?.();
   };
 
   const openStack = () => {
+    trackEvent("cta_click", { label: "my_stack", location: "navbar" });
     if (!onJumpToReceipt) {
       window.location.href = "/#stack-builder";
       return;

@@ -48,8 +48,10 @@ export function CookieConsent() {
                 Cookies, but only the useful kind.
               </p>
               <p className="mt-1 text-[13px] leading-relaxed text-[#A1A1AA]">
-                We store a sign-in cookie and remember your stack, requests and
-                cookie choice on this device. No ads, no third-party trackers.
+                We use an essential sign-in cookie and remember your stack,
+                requests and cookie choice on this device. With your permission
+                we also load Google Analytics to see which pages and free
+                resources help students. No ads, no data selling.
               </p>
             </div>
           </div>
@@ -91,18 +93,18 @@ export function CookieConsent() {
             </li>
             <li>
               <span className="font-mono text-[10px] tracking-[0.14em] text-[#FACC15] uppercase">
-                Preferences
+                Analytics
               </span>
               <br />
-              Your saved stack, requests and votes in this browser. Only with
-              Accept all.
+              Google Analytics 4 page views and anonymous click events. Only
+              loads after you click Accept all.
             </li>
             <li>
               <span className="font-mono text-[10px] tracking-[0.14em] text-[#FACC15] uppercase">
                 Never
               </span>
               <br />
-              No ads, no analytics scripts, no third-party trackers.
+              No ads, no cross-site ad tracking, no selling your data.
             </li>
           </ul>
         )}

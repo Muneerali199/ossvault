@@ -12,6 +12,7 @@ import {
   getDefaultSwapForPaid,
 } from "@/data/tools";
 import { cn, formatInr } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 import { RollingCounter } from "./RollingCounter";
 
 interface HeroProps {
@@ -132,6 +133,9 @@ export function Hero({
             href="https://github.com/Muneerali199/zerobill"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackEvent("click_contribute_github", { location: "hero" })
+            }
             aria-label="Wanna contribute? Star or send a PR on GitHub"
             className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-[#FACC15]/40 bg-[#FACC15]/[0.08] py-1 pr-3 pl-1 font-mono text-[10px] font-bold tracking-[0.1em] text-white uppercase shadow-[0_0_26px_-12px_rgba(250,204,21,0.85)] transition-all duration-300 hover:border-[#FACC15] hover:bg-[#FACC15] hover:text-[#08080a]"
           >
@@ -215,7 +219,13 @@ export function Hero({
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={onJumpToStackBuilder}
+                onClick={() => {
+                  trackEvent("cta_click", {
+                    label: "build_my_stack",
+                    location: "hero",
+                  });
+                  onJumpToStackBuilder();
+                }}
                 className="group inline-flex h-14 items-center gap-3 rounded-full bg-[#FACC15] pr-2 pl-6 text-sm font-bold text-[#08080a] shadow-[0_14px_40px_-14px_rgba(250,204,21,0.7)] transition-all duration-300 hover:bg-white active:scale-[0.98]"
               >
                 <span>Build my stack</span>
@@ -225,7 +235,13 @@ export function Hero({
               </button>
               <button
                 type="button"
-                onClick={onJumpToDirectory}
+                onClick={() => {
+                  trackEvent("cta_click", {
+                    label: "browse_tools",
+                    location: "hero",
+                  });
+                  onJumpToDirectory();
+                }}
                 className="group inline-flex h-14 items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.02] px-6 text-sm font-medium text-white transition-all duration-300 hover:border-[#FACC15]/60 hover:bg-[#FACC15]/[0.06] hover:text-[#FACC15]"
               >
                 Browse {ALL_OSS_TOOLS.length} tools
@@ -259,7 +275,14 @@ export function Hero({
                     <button
                       key={paid.slug}
                       type="button"
-                      onClick={() => onTogglePaid(paid.slug)}
+                      onClick={() => {
+                        trackEvent("toggle_paid_tool", {
+                          tool: paid.slug,
+                          active: !active,
+                          location: "hero",
+                        });
+                        onTogglePaid(paid.slug);
+                      }}
                       aria-pressed={active}
                       className={cn(
                         "group flex items-center gap-2 rounded-full border px-3.5 py-2 text-[13px] font-medium transition-all duration-300 active:scale-95",

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Plus } from "lucide-react";
 import type { HardwareProfile, OssTool } from "@/types/tool";
 import { cn, getHardwareStatus, getLicenseMeta } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 
 interface ToolCardProps {
   tool: OssTool;
@@ -24,11 +25,20 @@ export function ToolCard({
   const lic = getLicenseMeta(tool.licenseTier);
   const hw = getHardwareStatus(tool, hardwareProfile);
 
+  const trackOpen = (source: string) => {
+    trackEvent("tool_open", {
+      tool: tool.slug,
+      category: tool.category,
+      source,
+    });
+  };
+
   const handleCopy = async (e: React.MouseEvent) => {
     e.stopPropagation();
     try {
       await navigator.clipboard.writeText(tool.installCommand);
       setCopied(true);
+      trackEvent("copy_install_command", { tool: tool.slug });
       setTimeout(() => setCopied(false), 1600);
     } catch {
       setCopied(false);
@@ -37,7 +47,10 @@ export function ToolCard({
 
   return (
     <article
-      onClick={() => onOpen(tool)}
+      onClick={() => {
+        trackOpen("card");
+        onOpen(tool);
+      }}
       className={cn(
         "group relative flex cursor-pointer flex-col overflow-hidden rounded-3xl border bg-[#0c0c0f] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FACC15]/40 hover:bg-[#101014]",
         inStack
@@ -72,6 +85,7 @@ export function ToolCard({
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
+                trackOpen("title");
                 onOpen(tool);
               }}
               className="text-left transition-colors duration-200 group-hover:text-[#FACC15] focus-visible:text-[#FACC15] focus-visible:outline-none"
@@ -88,6 +102,10 @@ export function ToolCard({
           type="button"
           onClick={(e) => {
             e.stopPropagation();
+            trackEvent("toggle_stack_tool", {
+              tool: tool.slug,
+              added: !inStack,
+            });
             onToggleStack(tool);
           }}
           aria-label={

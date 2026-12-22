@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import { LenisProvider } from "@/components/LenisProvider";
 import { AuthProvider } from "@/components/AuthProvider";
 import { CookieConsent } from "@/components/CookieConsent";
+import { Analytics } from "@/components/Analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -54,6 +55,7 @@ export default function RootLayout({
           <AuthProvider>
             {children}
             <CookieConsent />
+            <Analytics />
           </AuthProvider>
         </LenisProvider>
       </body>
