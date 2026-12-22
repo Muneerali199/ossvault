@@ -43,7 +43,7 @@ VALUES (
   'OssVault',
   'Finds free open-source swaps for paid developer tools, then exports your whole stack as one docker-compose file.',
   ARRAY['Next.js', 'TypeScript', 'Tailwind CSS', 'Neon Postgres'],
-  'Muneer Ali',
+  'OssVault',
   NULL,
   TRUE,
   '2026-12-21T10:00:00Z'

@@ -235,7 +235,7 @@ function AuthModal({
               ref={tab === "signup" ? firstFieldRef : undefined}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Muneer Ali"
+              placeholder="Your name"
               autoComplete="name"
               className={inputClass}
             />

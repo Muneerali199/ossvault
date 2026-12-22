@@ -9,7 +9,7 @@ export const SEED_PROJECTS: CommunityProject[] = [
     tagline:
       "Finds free open-source swaps for paid developer tools, then exports your whole stack as one docker-compose file.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Neon Postgres"],
-    authorName: "Muneer Ali",
+    authorName: "OssVault",
     ownerId: "seed",
     createdAt: "2026-12-21T10:00:00.000Z",
     featured: true,
