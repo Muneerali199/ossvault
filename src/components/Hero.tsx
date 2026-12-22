@@ -116,7 +116,7 @@ export function Hero({
 
       <div className="relative mx-auto max-w-[1180px] px-4 pt-28 sm:px-6 sm:pt-32 lg:pt-36">
         {/* ---------- Meta strip ---------- */}
-        <div className="zb-rise flex items-center justify-between gap-3 border-b border-white/[0.08] pb-4 font-mono text-[10px] tracking-[0.16em] text-[#8F8F98] uppercase sm:gap-4 sm:tracking-[0.18em]">
+        <div className="zb-rise-quick flex items-center justify-between gap-3 border-b border-white/[0.08] pb-4 font-mono text-[10px] tracking-[0.16em] text-[#8F8F98] uppercase sm:gap-4 sm:tracking-[0.18em]">
           <span className="flex min-w-0 items-center gap-2">
             <span className="relative flex h-1.5 w-1.5 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ADE80] opacity-60" />
@@ -186,7 +186,7 @@ export function Hero({
           {/* Rotating seal */}
           <div
             aria-hidden="true"
-            className="zb-rise zb-d4 absolute right-0 bottom-1 hidden h-[118px] w-[118px] items-center justify-center md:flex xl:h-[148px] xl:w-[148px]"
+            className="zb-rise-quick zb-d4 absolute right-0 bottom-1 hidden h-[118px] w-[118px] items-center justify-center md:flex xl:h-[148px] xl:w-[148px]"
           >
             <svg
               viewBox="0 0 100 100"
@@ -216,7 +216,7 @@ export function Hero({
         {/* ---------- Main grid ---------- */}
         <div className="mt-10 grid grid-cols-1 items-start gap-12 sm:mt-14 lg:grid-cols-12 lg:gap-8">
           {/* Left: copy + controls */}
-          <div className="zb-rise zb-d2 lg:col-span-6">
+          <div className="zb-rise-quick zb-d2 lg:col-span-6">
             <p className="max-w-[30rem] text-[16px] leading-relaxed text-[#A1A1AA] sm:text-[17px]">
               Own the stack you ship on. OssVault swaps every paid tool you use
               for an open-source one that runs on your laptop, then exports the
@@ -346,7 +346,7 @@ export function Hero({
           </div>
 
           {/* Right: paper receipt */}
-          <div className="zb-rise zb-d3 relative lg:col-span-5 lg:col-start-8">
+          <div className="zb-rise-quick zb-d3 relative lg:col-span-5 lg:col-start-8">
             <div className="relative mx-auto w-full max-w-[430px]">
               <div
                 aria-hidden="true"

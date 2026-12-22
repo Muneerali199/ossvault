@@ -8,9 +8,12 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const configured = isRedisConfigured;
   const ok = configured ? await redisPing() : false;
-  return NextResponse.json({
-    configured,
-    ok,
-    backend: rateLimitBackend(),
-  });
+  return NextResponse.json(
+    {
+      configured,
+      ok,
+      backend: rateLimitBackend(),
+    },
+    { headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=60" } }
+  );
 }

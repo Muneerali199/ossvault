@@ -166,6 +166,17 @@ html.lenis body {
 .zb-rise {
   animation: zb-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
+@keyframes zb-rise-quick {
+  from {
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.zb-rise-quick {
+  animation: zb-rise-quick 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
 .zb-d1 {
   animation-delay: 0.06s;
 }

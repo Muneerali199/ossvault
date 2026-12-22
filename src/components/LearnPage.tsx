@@ -128,6 +128,8 @@ export function LearnPage() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeShelf, setActiveShelf] = useState("free-ai-apis");
+  const [showAllSwaps, setShowAllSwaps] = useState(false);
+  const [expandedTracks, setExpandedTracks] = useState<Record<string, boolean>>({});
   const { scrollToId } = useLenisScroll();
   const currentShelf =
     OTHER_SHELVES.find((shelf) => shelf.slug === activeShelf) ?? OTHER_SHELVES[0];
@@ -152,6 +154,9 @@ export function LearnPage() {
       return courses.length ? { ...track, courses } : null;
     }).filter((t): t is SkillTrack => Boolean(t));
   }, [query]);
+
+  const visibleSwaps = showAllSwaps ? ALL_PAID_SAAS : ALL_PAID_SAAS.slice(0, 18);
+  const TRACK_COURSE_PREVIEW = 5;
 
   const jumpTo = (id: string) => {
     scrollToId(id);
@@ -186,7 +191,7 @@ export function LearnPage() {
           </div>
 
           <div className="relative mx-auto max-w-[1180px] px-4 pt-28 pb-16 sm:px-6 sm:pt-32 lg:pt-36 lg:pb-20">
-            <div className="zb-rise flex items-center justify-between gap-4 border-b border-white/[0.08] pb-4 font-mono text-[10px] tracking-[0.18em] text-[#8F8F98] uppercase">
+            <div className="zb-rise-quick flex items-center justify-between gap-4 border-b border-white/[0.08] pb-4 font-mono text-[10px] tracking-[0.18em] text-[#8F8F98] uppercase">
               <span className="flex items-center gap-2">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ADE80] opacity-60" />
@@ -221,7 +226,7 @@ export function LearnPage() {
             </h1>
 
             <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-              <div className="zb-rise zb-d2 lg:col-span-7">
+              <div className="zb-rise-quick zb-d2 lg:col-span-7">
                 <p className="max-w-xl text-[16px] leading-relaxed text-[#A1A1AA] sm:text-[17px]">
                   Free courses for every skill, complete roadmaps, free AI tools,
                   free APIs of every kind, free GPU compute and the open-source
@@ -244,7 +249,7 @@ export function LearnPage() {
                 </div>
               </div>
 
-              <div className="zb-rise zb-d3 lg:col-span-5">
+              <div className="zb-rise-quick zb-d3 lg:col-span-5">
                 <dl className="grid grid-cols-4 gap-3 rounded-3xl border border-white/[0.08] bg-[#0c0c0f]/80 p-5 backdrop-blur">
                   {[
                     { value: FREE_COURSE_COUNT, label: "Free courses" },
@@ -331,6 +336,11 @@ export function LearnPage() {
                   const index = SKILL_TRACKS.findIndex(
                     (t) => t.slug === track.slug
                   );
+                  const expanded = Boolean(expandedTracks[track.slug]) || Boolean(query.trim());
+                  const visibleCourses = expanded
+                    ? track.courses
+                    : track.courses.slice(0, TRACK_COURSE_PREVIEW);
+                  const hiddenCourses = track.courses.length - visibleCourses.length;
                   return (
                     <article
                       key={track.slug}
@@ -366,7 +376,7 @@ export function LearnPage() {
                       </a>
 
                       <ul className="mt-4 flex-1 divide-y divide-white/[0.06] border-t border-white/[0.06]">
-                        {track.courses.map((course) => (
+                        {visibleCourses.map((course) => (
                           <li key={course.url}>
                             <a
                               href={course.url}
@@ -395,6 +405,17 @@ export function LearnPage() {
                           </li>
                         ))}
                       </ul>
+                      {hiddenCourses > 0 && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedTracks((prev) => ({ ...prev, [track.slug]: true }))
+                          }
+                          className="mt-3 inline-flex items-center justify-center rounded-full border border-white/[0.1] px-3 py-1.5 font-mono text-[10px] tracking-[0.08em] text-[#A1A1AA] uppercase transition-colors hover:border-[#FACC15]/40 hover:text-[#FACC15]"
+                        >
+                          + {hiddenCourses} more courses
+                        </button>
+                      )}
                     </article>
                   );
                 })}
@@ -736,7 +757,7 @@ export function LearnPage() {
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-              {ALL_PAID_SAAS.map((paid) => {
+              {visibleSwaps.map((paid) => {
                 const swap = getDefaultSwapForPaid(paid);
                 if (!swap) return null;
                 return (
@@ -798,6 +819,19 @@ export function LearnPage() {
                 );
               })}
             </div>
+            {ALL_PAID_SAAS.length > 18 && (
+              <div className="mt-6 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllSwaps((v) => !v)}
+                  className="inline-flex h-10 items-center rounded-full border border-white/[0.12] px-5 text-xs font-semibold text-white transition-colors hover:border-[#FACC15]/50 hover:text-[#FACC15]"
+                >
+                  {showAllSwaps
+                    ? "Show fewer swaps"
+                    : `Show all ${ALL_PAID_SAAS.length} swaps`}
+                </button>
+              </div>
+            )}
           </div>
         </section>
       </main>

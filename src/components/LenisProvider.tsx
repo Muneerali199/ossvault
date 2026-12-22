@@ -65,7 +65,18 @@ export function LenisProvider({ children }: { children: ReactNode }) {
     };
     rafId = requestAnimationFrame(raf);
 
+    const onVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!rafId) {
+        rafId = requestAnimationFrame(raf);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
       cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
