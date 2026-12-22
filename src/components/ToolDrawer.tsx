@@ -92,7 +92,7 @@ export function ToolDrawer({
         className="zb-drawer-in fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col border-l border-white/[0.08] bg-[#0C0C0F]"
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-white/[0.07] px-6 py-5">
+        <div className="flex items-start justify-between gap-3 border-b border-white/[0.07] px-5 py-4 sm:gap-4 sm:px-6 sm:py-5">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-medium text-[#8F8F98]">
@@ -114,14 +114,14 @@ export function ToolDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] text-[#A1A1AA] transition-colors hover:text-white"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] text-[#A1A1AA] transition-colors hover:text-white sm:h-9 sm:w-9"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="flex-1 space-y-5 overflow-y-auto px-6 py-6" data-lenis-prevent>
+        <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-6 sm:py-6" data-lenis-prevent>
           <div className="grid grid-cols-3 gap-2">
             <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
               <span className="text-[11px] text-[#8F8F98]">GitHub stars</span>
@@ -134,7 +134,7 @@ export function ToolDrawer({
               <span className="text-[11px] text-[#8F8F98]">Last update</span>
               <div
                 className={cn(
-                  "mt-1 flex items-center gap-1 text-sm font-semibold",
+                  "mt-1 flex items-center gap-1 text-[13px] font-semibold sm:text-sm",
                   commit.isStale ? "text-[#FACC15]" : "text-[#4ADE80]"
                 )}
               >
@@ -254,7 +254,7 @@ export function ToolDrawer({
               <button
                 type="button"
                 onClick={() => copyText(tool.installCommand, "cmd")}
-                className="inline-flex items-center gap-1 text-xs text-[#8F8F98] transition-colors hover:text-white"
+                className="-m-2 inline-flex items-center gap-1 p-2 text-xs text-[#8F8F98] transition-colors hover:text-white"
               >
                 {copiedCmd ? (
                   <Check className="h-3 w-3 text-[#4ADE80]" />
@@ -295,7 +295,7 @@ export function ToolDrawer({
                 <button
                   type="button"
                   onClick={() => copyText(tool.dockerServiceSnippet!, "docker")}
-                  className="inline-flex items-center gap-1 text-xs text-[#8F8F98] transition-colors hover:text-white"
+                  className="-m-2 inline-flex items-center gap-1 p-2 text-xs text-[#8F8F98] transition-colors hover:text-white"
                 >
                   {copiedDocker ? (
                     <Check className="h-3 w-3 text-[#4ADE80]" />
@@ -313,12 +313,12 @@ export function ToolDrawer({
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.07] bg-[#0C0C0F] px-6 py-4">
+        <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.07] bg-[#0C0C0F] px-5 py-4 sm:px-6">
           <button
             type="button"
             onClick={() => onToggleStack(tool)}
             className={cn(
-              "flex h-10 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors",
+              "flex h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors sm:h-10",
               inStack
                 ? "border border-[#FACC15]/40 bg-[#FACC15]/10 text-[#FACC15] hover:bg-[#FACC15]/15"
                 : "bg-[#FACC15] text-[#08080a] hover:bg-[#FDE047]"
@@ -332,7 +332,7 @@ export function ToolDrawer({
             href={tool.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 text-sm text-white transition-colors hover:bg-white/[0.07]"
+            className="flex h-11 items-center justify-center gap-1.5 rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 text-sm text-white transition-colors hover:bg-white/[0.07] sm:h-10"
           >
             <span>GitHub</span>
             <ExternalLink className="h-3.5 w-3.5 text-[#8F8F98]" />

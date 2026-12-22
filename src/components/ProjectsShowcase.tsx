@@ -193,7 +193,7 @@ function AuthModal({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.1] text-[#A1A1AA] transition-colors hover:border-white/25 hover:text-white"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.1] text-[#A1A1AA] transition-colors hover:border-white/25 hover:text-white sm:h-9 sm:w-9"
         >
           <X className="h-4 w-4" />
         </button>
@@ -216,7 +216,7 @@ function AuthModal({
               setNotice(null);
             }}
             className={cn(
-              "h-9 rounded-full text-[13px] font-semibold transition-colors duration-200",
+              "h-10 rounded-full text-[13px] font-semibold transition-colors duration-200 sm:h-9",
               tab === t
                 ? "bg-white text-[#08080a]"
                 : "text-[#A1A1AA] hover:text-white"
@@ -639,7 +639,7 @@ export function ProjectsShowcase() {
   return (
     <section
       id="projects"
-      className="relative scroll-mt-24 border-b border-white/[0.06] py-20 sm:py-24"
+      className="relative scroll-mt-24 border-b border-white/[0.06] py-14 sm:py-24"
     >
       <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

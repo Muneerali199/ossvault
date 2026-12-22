@@ -269,9 +269,11 @@ html.lenis body {
   background: rgba(255, 255, 255, 0.26);
 }
 
-:focus-visible {
-  outline: 1.5px solid #facc15;
-  outline-offset: 2px;
+@layer base {
+  :focus-visible {
+    outline: 1.5px solid #facc15;
+    outline-offset: 2px;
+  }
 }
 
 .tabular-nums {

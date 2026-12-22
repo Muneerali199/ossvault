@@ -911,6 +911,10 @@ export function Navbar({
       className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
     >
       <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[92px] bg-gradient-to-b from-[#08080a] via-[#08080a]/80 to-transparent"
+      />
+      <div
         className={cn(
           "relative z-50 mx-auto flex max-w-[1180px] items-center justify-between gap-2 rounded-full border bg-[#0b0b0e]/80 pr-2 pl-4 backdrop-blur-2xl transition-[height,background-color,border-color,box-shadow] duration-500 sm:gap-3 sm:pl-5 sm:pr-2.5",
           scrolled
@@ -1084,11 +1088,11 @@ export function Navbar({
             onClick={() => setMenuOpen(false)}
             className="zb-backdrop-in absolute inset-0 h-full w-full cursor-default bg-black/70 backdrop-blur-md"
           />
-          <div className="zb-dialog-in zb-no-scrollbar absolute inset-x-3 top-[78px] bottom-3 flex flex-col overflow-y-auto rounded-[28px] border border-white/[0.1] bg-[#0b0b0f] p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] sm:top-[86px]">
-            <p className="font-mono text-[10px] tracking-[0.2em] text-[#8F8F98] uppercase">
+          <div className="zb-dialog-in zb-no-scrollbar absolute inset-x-3 top-[78px] bottom-3 flex flex-col overflow-y-auto rounded-[28px] border border-white/[0.1] bg-[#0b0b0f] p-5 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] sm:top-[86px] sm:p-6">
+            <p className="shrink-0 font-mono text-[10px] tracking-[0.2em] text-[#8F8F98] uppercase">
               Menu
             </p>
-            <nav aria-label="Mobile" className="mt-3 flex flex-col">
+            <nav aria-label="Mobile" className="mt-3 flex shrink-0 flex-col">
               {[
                 {
                   label: "Learning hub",
@@ -1140,7 +1144,7 @@ export function Navbar({
                   </>
                 );
                 const cls =
-                  "zb-item-in group flex items-center justify-between border-b border-white/[0.07] py-3.5 text-left";
+                  "zb-item-in group flex items-center justify-between border-b border-white/[0.07] py-3 text-left sm:py-3.5";
                 return link.href ? (
                   <a
                     key={link.label}
@@ -1165,7 +1169,7 @@ export function Navbar({
               })}
             </nav>
 
-            <div className="mt-5">
+            <div className="mt-4 shrink-0 sm:mt-5">
               <p className="font-mono text-[10px] tracking-[0.2em] text-[#8F8F98] uppercase">
                 Popular roadmaps
               </p>
@@ -1215,7 +1219,7 @@ export function Navbar({
             </div>
 
             {onHardwareChange && hardwareProfile && (
-              <div className="mt-5">
+              <div className="mt-4 shrink-0 sm:mt-5">
                 <p className="font-mono text-[10px] tracking-[0.2em] text-[#8F8F98] uppercase">
                   My laptop
                 </p>
@@ -1249,12 +1253,12 @@ export function Navbar({
               </div>
             )}
 
-            <div className="mt-auto flex flex-col gap-2 pt-6 sm:flex-row">
+            <div className="mt-auto flex shrink-0 flex-col gap-2 pt-4 sm:flex-row sm:pt-6">
               {onOpenCommandPalette && (
                 <button
                   type="button"
                   onClick={openPalette}
-                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.03] text-sm font-medium text-white transition-colors hover:border-white/25"
+                  className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.03] text-sm font-medium text-white transition-colors hover:border-white/25 sm:flex-1"
                 >
                   <Search className="h-4 w-4" />
                   Search tools
@@ -1263,7 +1267,7 @@ export function Navbar({
               <button
                 type="button"
                 onClick={openStack}
-                className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#FACC15] text-sm font-bold text-[#08080a] transition-colors hover:bg-white"
+                className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#FACC15] text-sm font-bold text-[#08080a] transition-colors hover:bg-white sm:flex-1"
               >
                 My stack
                 {typeof selectedCount === "number" && (

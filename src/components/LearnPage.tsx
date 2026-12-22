@@ -271,7 +271,7 @@ export function LearnPage() {
         {/* ---------- Skill tracks ---------- */}
         <section
           id="tracks"
-          className="scroll-mt-28 border-t border-white/[0.08] py-20 sm:py-24"
+          className="scroll-mt-28 border-t border-white/[0.08] py-14 sm:py-24"
         >
           <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -299,14 +299,14 @@ export function LearnPage() {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search skills or courses..."
                   aria-label="Search skills or courses"
-                  className="h-11 w-full rounded-full border border-white/[0.1] bg-white/[0.03] pr-9 pl-9 text-sm text-white placeholder-[#8F8F98] transition-colors focus:border-[#FACC15]/60 focus:outline-none"
+                  className="h-11 w-full rounded-full border border-white/[0.1] bg-white/[0.03] pr-10 pl-9 text-sm text-white placeholder-[#8F8F98] transition-colors focus:border-[#FACC15]/60 focus:outline-none"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear search"
-                    className="absolute top-1/2 right-3 -translate-y-1/2 text-[#8F8F98] transition-colors hover:text-white"
+                    className="absolute top-1/2 right-1.5 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-[#8F8F98] transition-colors hover:bg-white/[0.06] hover:text-white"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -406,7 +406,7 @@ export function LearnPage() {
         {/* ---------- Roadmaps ---------- */}
         <section
           id="roadmaps"
-          className="scroll-mt-28 border-t border-white/[0.08] py-20 sm:py-24"
+          className="scroll-mt-28 border-t border-white/[0.08] py-14 sm:py-24"
         >
           <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
             <div className="max-w-2xl">
@@ -450,7 +450,7 @@ export function LearnPage() {
         {/* ---------- Free AI tools ---------- */}
         <section
           id="ai"
-          className="scroll-mt-28 border-t border-white/[0.08] py-20 sm:py-24"
+          className="scroll-mt-28 border-t border-white/[0.08] py-14 sm:py-24"
         >
           <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -558,7 +558,7 @@ export function LearnPage() {
         {/* ---------- Free APIs ---------- */}
         <section
           id="free-apis"
-          className="scroll-mt-28 border-t border-white/[0.08] py-20 sm:py-24"
+          className="scroll-mt-28 border-t border-white/[0.08] py-14 sm:py-24"
         >
           <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -605,7 +605,7 @@ export function LearnPage() {
         {/* ---------- Free GPU & AI compute ---------- */}
         <section
           id="free-gpu"
-          className="scroll-mt-28 border-t border-white/[0.08] py-20 sm:py-24"
+          className="scroll-mt-28 border-t border-white/[0.08] py-14 sm:py-24"
         >
           <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -643,7 +643,7 @@ export function LearnPage() {
         {/* ---------- More free shelves ---------- */}
         <section
           id="shelves"
-          className="scroll-mt-28 border-t border-white/[0.08] py-20 sm:py-24"
+          className="scroll-mt-28 border-t border-white/[0.08] py-14 sm:py-24"
         >
           <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
             <div className="max-w-2xl">
@@ -717,7 +717,7 @@ export function LearnPage() {
         {/* ---------- Open-source swaps ---------- */}
         <section
           id="swaps"
-          className="scroll-mt-28 border-t border-white/[0.08] py-20 sm:py-24"
+          className="scroll-mt-28 border-t border-white/[0.08] py-14 sm:py-24"
         >
           <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
             <div className="max-w-2xl">

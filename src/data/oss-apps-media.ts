@@ -768,7 +768,7 @@ export const APPS_MEDIA_OSS_TOOLS: OssTool[] = [
     name: "Inkscape",
     tagline: "Professional SVG vector graphics editor replacing Adobe Illustrator.",
     category: "Design & 3D",
-    replacesSlugs: ["figma-pro", "canva-pro"],
+    replacesSlugs: ["adobe-illustrator", "figma-pro", "canva-pro"],
     replacesDisplay: "Adobe Illustrator",
     estimatedSavingsInr: 1700,
     githubUrl: "https://gitlab.com/inkscape/inkscape",

@@ -88,7 +88,7 @@ export function CommandPalette({
         onClick={onClose}
       />
 
-      <div className="fixed inset-x-0 top-[12vh] z-50 mx-auto w-full max-w-2xl px-4">
+      <div className="fixed inset-x-0 top-[10vh] z-50 mx-auto w-full max-w-2xl px-3 sm:top-[12vh] sm:px-4">
         <div
           role="dialog"
           aria-modal="true"
@@ -96,7 +96,7 @@ export function CommandPalette({
           className="zb-dialog-in overflow-hidden rounded-2xl border border-white/[0.1] bg-[#101013] shadow-2xl shadow-black/60"
         >
           {/* Input */}
-          <div className="flex items-center gap-3 border-b border-white/[0.07] px-4 py-3.5">
+          <div className="flex items-center gap-3 border-b border-white/[0.07] px-4 py-3">
             <Search className="h-4 w-4 shrink-0 text-[#FACC15]" />
             <input
               ref={inputRef}
@@ -104,13 +104,13 @@ export function CommandPalette({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search tools, licenses, or paid apps..."
-              className="w-full bg-transparent text-sm text-white placeholder-[#6B6B74] focus:outline-none"
+              className="w-full min-w-0 bg-transparent text-sm text-white placeholder-[#6B6B74] focus:outline-none focus-visible:outline-none"
             />
             <button
               type="button"
               onClick={onClose}
               aria-label="Close search"
-              className="rounded-full border border-white/[0.08] p-1 text-[#8F8F98] hover:text-white"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/[0.08] text-[#8F8F98] transition-colors hover:border-white/20 hover:text-white sm:h-7 sm:w-7"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -124,7 +124,7 @@ export function CommandPalette({
                 key={hint}
                 type="button"
                 onClick={() => setQuery(hint)}
-                className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[#A1A1AA] transition-colors hover:border-[#FACC15]/40 hover:text-[#FACC15]"
+                className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[#A1A1AA] transition-colors hover:border-[#FACC15]/40 hover:text-[#FACC15] sm:py-0.5"
               >
                 {hint}
               </button>
@@ -132,7 +132,7 @@ export function CommandPalette({
           </div>
 
           {/* Results */}
-          <div className="max-h-[52vh] overflow-y-auto p-2" data-lenis-prevent>
+          <div className="max-h-[55dvh] overflow-y-auto p-2 sm:max-h-[52vh]" data-lenis-prevent>
             {results.length === 0 ? (
               <div className="py-12 text-center text-sm text-[#8F8F98]">
                 No tool matched &ldquo;{query}&rdquo;. Request it below.
@@ -153,20 +153,20 @@ export function CommandPalette({
                           onClose();
                         }}
                         className={cn(
-                          "flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors",
+                          "flex w-full items-center justify-between gap-3 rounded-xl px-3 py-3 text-left transition-colors sm:py-2.5",
                           active ? "bg-white/[0.06]" : "hover:bg-white/[0.04]"
                         )}
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium text-white">
+                            <span className="shrink-0 text-sm font-medium whitespace-nowrap text-white">
                               {tool.name}
                             </span>
-                            <span className="truncate text-xs text-[#8F8F98]">
+                            <span className="min-w-0 truncate text-xs text-[#8F8F98]">
                               for {tool.replacesDisplay}
                             </span>
                             {tool.isChinaOss && (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-[#FACC15]/25 bg-[#FACC15]/10 px-1.5 py-px text-[10px] font-medium text-[#FACC15]">
+                              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#FACC15]/25 bg-[#FACC15]/10 px-1.5 py-px text-[10px] font-medium text-[#FACC15]">
                                 <Globe2 className="h-2.5 w-2.5" />
                                 China
                               </span>
@@ -177,7 +177,7 @@ export function CommandPalette({
                           </p>
                         </div>
 
-                        <div className="flex shrink-0 items-center gap-1.5 text-[11px]">
+                        <div className="hidden shrink-0 items-center gap-1.5 text-[11px] sm:flex">
                           <span
                             className={cn(
                               "rounded-full border px-2 py-px font-medium",
@@ -210,7 +210,7 @@ export function CommandPalette({
 
           {/* Footer */}
           <div className="flex items-center justify-between border-t border-white/[0.07] bg-white/[0.02] px-4 py-2 text-[11px] text-[#6B6B74]">
-            <div className="flex items-center gap-3">
+            <div className="hidden items-center gap-3 sm:flex">
               <span>↑↓ to move</span>
               <span className="flex items-center gap-1">
                 <CornerDownLeft className="h-2.5 w-2.5" /> Open

@@ -4,6 +4,7 @@ import { AI_INFRA_OSS_TOOLS } from "./oss-ai-infra";
 import { APPS_MEDIA_OSS_TOOLS } from "./oss-apps-media";
 import { AI_FREE_TOOLS } from "./oss-ai-free";
 import { OSS_MORE_TOOLS } from "./oss-more";
+import { OSS_EXPANSION_TOOLS } from "./oss-expansion";
 import { PAID_SAAS_TOOLS } from "./paid-saas";
 import type { OssTool, PaidSaasTool, ToolCategory } from "@/types/tool";
 
@@ -17,6 +18,7 @@ const RAW_OSS_TOOLS: OssTool[] = [
   ...APPS_MEDIA_OSS_TOOLS,
   ...AI_FREE_TOOLS,
   ...OSS_MORE_TOOLS,
+  ...OSS_EXPANSION_TOOLS,
 ];
 
 export const ALL_OSS_TOOLS: OssTool[] = RAW_OSS_TOOLS.filter(

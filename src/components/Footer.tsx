@@ -104,8 +104,8 @@ export function Footer() {
       </div>
 
       {/* ---------- Big CTA ---------- */}
-      <div className="relative mx-auto max-w-[1180px] px-4 pt-24 pb-16 sm:px-6 sm:pt-32 sm:pb-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
+      <div className="relative mx-auto max-w-[1180px] px-4 pt-16 pb-14 sm:px-6 sm:pt-32 sm:pb-20">
+        <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.22em] text-[#FACC15] uppercase">
               <span className="h-px w-8 bg-[#FACC15]" />
@@ -171,8 +171,8 @@ export function Footer() {
       </div>
 
       {/* ---------- Link grid ---------- */}
-      <div className="relative mx-auto max-w-[1180px] px-4 py-16 sm:px-6 sm:py-20">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-12">
+      <div className="relative mx-auto max-w-[1180px] px-4 py-12 sm:px-6 sm:py-20">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 md:grid-cols-12">
           <div className="col-span-2 md:col-span-5">
             <Logo />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#8F8F98]">
@@ -308,7 +308,7 @@ export function Footer() {
               onClick={() =>
                 window.dispatchEvent(new Event("zb:open-cookie-settings"))
               }
-              className="text-[#A1A1AA] transition-colors hover:text-white"
+              className="py-2 text-[#A1A1AA] transition-colors hover:text-white"
             >
               Cookies
             </button>
@@ -319,7 +319,7 @@ export function Footer() {
               type="button"
               onClick={() => scrollToId("top", 0)}
               aria-label="Back to top"
-              className="group flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] text-white transition-all duration-300 hover:border-[#FACC15] hover:bg-[#FACC15] hover:text-black"
+              className="group flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.1] text-white transition-all duration-300 hover:border-[#FACC15] hover:bg-[#FACC15] hover:text-black"
             >
               <ArrowUp className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
             </button>

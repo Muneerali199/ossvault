@@ -258,7 +258,7 @@ export function OssVaultApp() {
         {/* ================= STACK BUILDER ================= */}
         <section
           id="stack-builder"
-          className="relative scroll-mt-24 overflow-hidden border-b border-white/[0.08] py-20 sm:py-24"
+          className="relative scroll-mt-24 overflow-hidden border-b border-white/[0.08] py-14 sm:py-24"
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <div className="zb-grid-bg zb-mask-b absolute inset-0 opacity-40" />
@@ -410,7 +410,7 @@ export function OssVaultApp() {
           {/* ================= DIRECTORY ================= */}
         <section
           id="oss-directory"
-          className="relative scroll-mt-24 overflow-hidden border-b border-white/[0.08] py-20 sm:py-24"
+          className="relative scroll-mt-24 overflow-hidden border-b border-white/[0.08] py-14 sm:py-24"
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <div className="absolute top-0 right-[-12%] h-[460px] w-[460px] rounded-full bg-[#FACC15]/[0.05] blur-[130px]" />
@@ -605,7 +605,7 @@ export function OssVaultApp() {
         </section>
 
         {/* ================= FREE ECOSYSTEM ================= */}
-        <section className="relative py-16 sm:py-20">
+        <section className="relative py-12 sm:py-20">
           <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
               {/* China OSS */}

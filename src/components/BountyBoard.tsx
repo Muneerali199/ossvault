@@ -100,7 +100,7 @@ export function BountyBoard({ onOpenToolBySlug }: BountyBoardProps) {
     "mt-1.5 w-full rounded-xl border border-white/[0.1] bg-white/[0.03] px-3.5 py-2.5 text-sm text-white placeholder-[#8F8F98] transition-colors focus:border-[#FACC15]/60 focus:bg-white/[0.05] focus:outline-none";
 
   return (
-    <section id="bounty-board" className="scroll-mt-24 py-20 sm:py-24">
+    <section id="bounty-board" className="scroll-mt-24 py-14 sm:py-24">
       <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <div className="max-w-2xl">
           <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-[#FACC15] uppercase">
@@ -134,7 +134,7 @@ export function BountyBoard({ onOpenToolBySlug }: BountyBoardProps) {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="zb-item-in mt-8 grid grid-cols-1 gap-4 rounded-3xl border border-white/[0.08] bg-[#0c0c0f] p-6 sm:grid-cols-2 sm:p-7"
+          className="zb-item-in mt-8 grid grid-cols-1 gap-4 rounded-3xl border border-white/[0.08] bg-[#0c0c0f] p-5 sm:grid-cols-2 sm:p-7"
         >
           <div>
             <label className="block text-xs font-medium text-[#A1A1AA]">
@@ -225,10 +225,10 @@ export function BountyBoard({ onOpenToolBySlug }: BountyBoardProps) {
             />
           </div>
 
-          <div className="flex justify-end sm:col-span-2">
+          <div className="flex sm:col-span-2 sm:justify-end">
             <button
               type="submit"
-              className="h-11 rounded-full bg-[#FACC15] px-6 text-sm font-bold text-[#08080a] transition-colors hover:bg-white"
+              className="h-11 w-full rounded-full bg-[#FACC15] px-6 text-sm font-bold text-[#08080a] transition-colors hover:bg-white sm:w-auto"
             >
               Post request
             </button>
@@ -242,7 +242,7 @@ export function BountyBoard({ onOpenToolBySlug }: BountyBoardProps) {
           return (
             <div
               key={b.id}
-              className="group flex items-start gap-4 rounded-3xl border border-white/[0.08] bg-[#0c0c0f] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FACC15]/35 hover:bg-[#101014]"
+              className="group flex items-start gap-3 rounded-3xl border border-white/[0.08] bg-[#0c0c0f] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FACC15]/35 hover:bg-[#101014] sm:gap-4 sm:p-5"
             >
               <button
                 type="button"

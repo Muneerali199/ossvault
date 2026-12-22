@@ -113,7 +113,7 @@ export function ToolCard({
           }
           title={inStack ? "In your stack" : "Add to stack"}
           className={cn(
-            "flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 active:scale-95",
+            "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 active:scale-95 sm:h-9 sm:w-9",
             inStack
               ? "border-[#FACC15] bg-[#FACC15] text-[#08080a]"
               : "border-white/[0.1] bg-white/[0.03] text-[#A1A1AA] hover:border-[#FACC15]/60 hover:text-white"
@@ -164,7 +164,7 @@ export function ToolCard({
             onClick={handleCopy}
             aria-label={`Copy install command for ${tool.name}`}
             className={cn(
-              "flex h-6 items-center gap-1 rounded-md border px-1.5 text-[10px] transition-colors",
+              "flex h-8 items-center gap-1 rounded-md border px-2 text-[11px] transition-colors sm:h-6 sm:px-1.5 sm:text-[10px]",
               copied
                 ? "border-[#4ADE80]/40 bg-[#4ADE80]/10 text-[#4ADE80]"
                 : "border-white/[0.08] bg-white/[0.03] text-[#A1A1AA] hover:border-white/[0.2] hover:text-white"
@@ -173,7 +173,7 @@ export function ToolCard({
             {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
             <span>{copied ? "Copied" : "Copy"}</span>
           </button>
-          <span className="flex h-6 w-6 items-center justify-center rounded-md border border-white/[0.08] text-[#8F8F98] transition-colors duration-300 group-hover:border-[#FACC15]/40 group-hover:text-[#FACC15]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-md border border-white/[0.08] text-[#8F8F98] transition-colors duration-300 group-hover:border-[#FACC15]/40 group-hover:text-[#FACC15] sm:h-6 sm:w-6">
             <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         </div>
