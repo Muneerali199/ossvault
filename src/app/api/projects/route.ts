@@ -7,6 +7,7 @@ import {
 } from "@/lib/auth-server";
 import { checkRateLimit } from "@/lib/ratelimit";
 import { normalizeUrl } from "@/lib/projects";
+import { redis } from "@/lib/redis";
 import type { CommunityProject } from "@/types/project";
 
 export const runtime = "nodejs";
@@ -45,18 +46,59 @@ function mapProject(row: ProjectRow): CommunityProject {
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+// Cache the public project feed in Upstash Redis so bursts of visitors do not
+// hit Neon on every page load. Invalidated on publish/delete; if Neon is down
+// the last cached feed is still served.
+const PROJECTS_CACHE_KEY = "zb:cache:projects:v1";
+const PROJECTS_CACHE_TTL_SECONDS = 45;
+
+async function readProjectsCache(): Promise<CommunityProject[] | null> {
+  if (!redis) return null;
+  try {
+    const cached = await redis.get<CommunityProject[]>(PROJECTS_CACHE_KEY);
+    return Array.isArray(cached) ? cached : null;
+  } catch {
+    return null;
+  }
+}
+
+async function writeProjectsCache(projects: CommunityProject[]) {
+  if (!redis) return;
+  try {
+    await redis.set(PROJECTS_CACHE_KEY, projects, {
+      ex: PROJECTS_CACHE_TTL_SECONDS,
+    });
+  } catch {
+    // cache is best-effort
+  }
+}
+
+async function invalidateProjectsCache() {
+  if (!redis) return;
+  try {
+    await redis.del(PROJECTS_CACHE_KEY);
+  } catch {
+    // cache is best-effort
+  }
+}
+
 export async function GET() {
   if (!isDatabaseConfigured || !sql) {
     return NextResponse.json({ configured: false, projects: [] });
   }
+
+  const cached = await readProjectsCache();
+  if (cached) {
+    return NextResponse.json({ configured: true, projects: cached });
+  }
+
   try {
     const rows = (await sql.query(
       `SELECT ${SELECT_COLUMNS} FROM zb_projects ORDER BY featured DESC NULLS LAST, created_at DESC LIMIT 100`
     )) as ProjectRow[];
-    return NextResponse.json({
-      configured: true,
-      projects: rows.map(mapProject),
-    });
+    const projects = rows.map(mapProject);
+    await writeProjectsCache(projects);
+    return NextResponse.json({ configured: true, projects });
   } catch (error) {
     console.error("[projects GET] error:", error);
     return NextResponse.json(
@@ -169,6 +211,7 @@ export async function POST(req: Request) {
       VALUES (${title}, ${tagline}, ${repoUrl}, ${liveUrl}, ${stack}, ${user.name}, ${user.id})
       RETURNING id, title, tagline, repo_url, live_url, stack, author_name, owner_id, featured, created_at
     `) as ProjectRow[];
+    await invalidateProjectsCache();
     return NextResponse.json({ project: mapProject(rows[0]) }, { status: 201 });
   } catch (error) {
     console.error("[projects POST] error:", error);
@@ -215,6 +258,7 @@ export async function DELETE(req: Request) {
         { status: 404 }
       );
     }
+    await invalidateProjectsCache();
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("[projects DELETE] error:", error);
