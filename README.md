@@ -124,6 +124,7 @@ OssVault is the anti-subscription starter pack for students and indie developers
 | **Git & GitHub Guide** | Top 7 zero-overlap playlists, 5-phase roadmap, 12 daily-driver Git commands, 2 free certificates and free references | [ossvault.xyz/git](https://ossvault.xyz/git) |
 | **Networking Roadmap** | 7 step-by-step playlists and a 6-phase guide from packets and OSI/TCP-IP to subnetting, CCNA 200-301 labs and Wireshark | [ossvault.xyz/networking](https://ossvault.xyz/networking) |
 | **AI Automation Roadmap** | 7 playlists and a 7-phase guide from triggers, webhooks and Make.com/n8n workflows to MCP tools, LangGraph agents and production agentic architecture | [ossvault.xyz/ai-automation](https://ossvault.xyz/ai-automation) |
+| **AI/ML Roadmap** | 7 playlists and a 7-phase guide from Pandas data pipelines and linear algebra for ML to classical ML, PyTorch, transformers, computer vision and MLOps deployment | [ossvault.xyz/ai-ml](https://ossvault.xyz/ai-ml) |
 | **Free AI Tools** | Local LLMs, coding agents, image/voice/RAG tools with hardware match and setup steps | [ossvault.xyz/ai-tools](https://ossvault.xyz/ai-tools) |
 | **About + Methodology** | How listings are verified, license tiers explained and who builds OssVault | [ossvault.xyz/about](https://ossvault.xyz/about) |
 | **For AI assistants** | `/llms.txt` concise index + citation guidance, `/llms-full.txt` complete dataset | [llms.txt](https://ossvault.xyz/llms.txt) · [llms-full.txt](https://ossvault.xyz/llms-full.txt) |
@@ -351,6 +352,7 @@ No signup, no paywall, no upsell. Every track is a curated sequence of free reso
 | **Git & GitHub Guide** | Git internals, rebase/cherry-pick/stash/reflog, GitHub Actions CI/CD, first open-source PR, maintainer mindset, hackathons and GSoC 2026 | 7 playlists · 5 phases · 2 free certificates · 12 commands | [Git Guide](https://ossvault.xyz/git) |
 | **Networking Roadmap** | Packets, switches, routers, OSI/TCP-IP, subnetting and CIDR, TCP/UDP, HTTP/DNS/TLS, CCNA 200-301 routing/switching/VLANs, Wireshark packet analysis | 7 playlists · 6 phases | [Networking](https://ossvault.xyz/networking) |
 | **AI Automation Roadmap** | Triggers, webhooks and JSON mapping, Make.com scenarios, self-hosted n8n, client-ready automation workflows, MCP tool connections, LangGraph agents, guardrails, evals and latency | 7 playlists · 7 phases | [AI Automation](https://ossvault.xyz/ai-automation) |
+| **AI/ML Roadmap** | Pandas and NumPy data pipelines, linear algebra for ML, classical ML and evaluation, PyTorch deep learning, Hugging Face transformers and fine-tuning, OpenCV and YOLO computer vision, MLOps deployment | 7 playlists · 7 phases | [AI/ML](https://ossvault.xyz/ai-ml) |
 | **Free AI Tools** | Local LLMs, coding agents, image, voice and RAG tools with hardware match | AI tool shelf | [AI Tools](https://ossvault.xyz/ai-tools) |
 | **Free APIs and GPU shelves** | Free API tiers, GPU credits and developer freebies | Resource shelves | [Learn](https://ossvault.xyz/learn) |
 
@@ -446,7 +448,7 @@ ossvault/
 │   │   ├── alternatives/         # /alternatives + 103 paid-swap pages
 │   │   ├── categories/           # /categories + 19 category hubs
 │   │   ├── learn/                # 14 tracks, 207 free courses
-│   │   ├── frontend/ backend/ ui-ux/ git/ networking/ ai-automation/
+│   │   ├── frontend/ backend/ ui-ux/ git/ networking/ ai-automation/ ai-ml/
 │   │   ├── ai-tools/ about/
 │   │   ├── og/                   # Dynamic Open Graph images
 │   │   ├── llms.txt/ llms-full.txt/
@@ -513,11 +515,11 @@ Describe what you added or fixed, link the upstream project and mention which ha
 
 OssVault is built to be read by search engines and cited by AI assistants, not just ranked:
 
-- **444 static HTML pages** — 309 tool pages, 103 paid-swap pages, 19 category hubs, `/tools`, `/alternatives`, `/categories`, `/git`, `/networking`, `/ai-automation` and `/about`.
+- **445 static HTML pages** — 309 tool pages, 103 paid-swap pages, 19 category hubs, `/tools`, `/alternatives`, `/categories`, `/git`, `/networking`, `/ai-automation`, `/ai-ml` and `/about`.
 - **Structured data** — Organization, WebSite, WebApplication, WebPage, SoftwareApplication, ItemList, FAQPage, BreadcrumbList and LearningResource JSON-LD.
 - **LLM-readable index** — [`/llms.txt`](https://ossvault.xyz/llms.txt) for a concise index and citation guidance, [`/llms-full.txt`](https://ossvault.xyz/llms-full.txt) for the complete dataset.
 - **Explicit AI crawler allowlist** — `robots.txt` allows GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended, Applebot-Extended and other search/assistant crawlers.
-- **Fresh visuals and discovery** — dynamic `/og` images, a 443-URL `sitemap.xml` and an IndexNow submission script.
+- **Fresh visuals and discovery** — dynamic `/og` images, a 444-URL `sitemap.xml` and an IndexNow submission script.
 
 After deploying a change, submit the sitemap in Google Search Console and Bing Webmaster Tools, then run `npm run seo:indexnow`.
 

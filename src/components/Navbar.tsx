@@ -534,7 +534,7 @@ export function Navbar({
             Roadmaps
           </p>
           <ul className="mt-3 space-y-0.5">
-            {NAV_ROADMAPS.slice(0, 10).map((roadmap) => (
+            {NAV_ROADMAPS.slice(0, 11).map((roadmap) => (
               <li key={roadmap.label}>
                 <a
                   href={roadmap.url}
@@ -1250,7 +1250,7 @@ export function Navbar({
                   <Zap className="h-3 w-3" />
                   Free GPU
                 </a>
-                {NAV_ROADMAPS.slice(0, 9).map((roadmap) => (
+                {NAV_ROADMAPS.slice(0, 10).map((roadmap) => (
                   <a
                     key={roadmap.label}
                     href={roadmap.url}

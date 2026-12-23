@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
       { source: "/networking-roadmap", destination: "/networking", permanent: true },
       { source: "/ai-automation-roadmap", destination: "/ai-automation", permanent: true },
       { source: "/automation", destination: "/ai-automation", permanent: true },
+      { source: "/aiml", destination: "/ai-ml", permanent: true },
+      { source: "/ai-ml-roadmap", destination: "/ai-ml", permanent: true },
+      { source: "/machine-learning", destination: "/ai-ml", permanent: true },
     ];
   },
 };

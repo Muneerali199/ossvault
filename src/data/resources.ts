@@ -1426,6 +1426,7 @@ export const ROADMAPS = [
   { label: "Backend", url: "/backend" },
   { label: "Networking", url: "/networking" },
   { label: "AI Automation", url: "/ai-automation" },
+  { label: "AI / ML", url: "/ai-ml" },
   { label: "Full Stack", url: "https://roadmap.sh/full-stack" },
   { label: "DevOps", url: "https://roadmap.sh/devops" },
   { label: "AI Engineer", url: "https://roadmap.sh/ai-engineer" },

@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/backend`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/networking`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/ai-automation`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/ai-ml`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/ui-ux`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/git`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/ai-tools`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
