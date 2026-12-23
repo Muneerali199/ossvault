@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
       { source: "/git-github", destination: "/git", permanent: true },
       { source: "/computer-networking", destination: "/networking", permanent: true },
       { source: "/networking-roadmap", destination: "/networking", permanent: true },
+      { source: "/ai-automation-roadmap", destination: "/ai-automation", permanent: true },
+      { source: "/automation", destination: "/ai-automation", permanent: true },
     ];
   },
 };

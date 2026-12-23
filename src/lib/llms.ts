@@ -58,6 +58,7 @@ function buildCoreSections(): string[] {
     `- ${mdLink("UI/UX design roadmap", absoluteUrl("/ui-ux"))}: 9 free playlists from design theory to portfolio.`,
     `- ${mdLink("Git & GitHub guide", absoluteUrl("/git"))}: 7 zero-overlap playlists, 5-phase roadmap, daily-driver Git commands cheat sheet, 2 free certificates and free references.`,
     `- ${mdLink("Networking roadmap", absoluteUrl("/networking"))}: 7 step-by-step playlists and a 6-phase guide from packets, OSI/TCP-IP and subnetting to CCNA 200-301 labs and Wireshark packet analysis.`,
+    `- ${mdLink("AI automation roadmap", absoluteUrl("/ai-automation"))}: 7 playlists and a 7-phase guide from triggers, webhooks and Make.com/n8n workflows to MCP tool connections, LangGraph agents and production agentic architecture.`,
     "",
     "## Categories",
     ...categories.map(({ category, tools }) => {

@@ -123,6 +123,7 @@ OssVault is the anti-subscription starter pack for students and indie developers
 | **UI/UX Roadmap** | 9 playlists, 5 phases and 23 free resources from design theory to portfolio case studies | [ossvault.xyz/ui-ux](https://ossvault.xyz/ui-ux) |
 | **Git & GitHub Guide** | Top 7 zero-overlap playlists, 5-phase roadmap, 12 daily-driver Git commands, 2 free certificates and free references | [ossvault.xyz/git](https://ossvault.xyz/git) |
 | **Networking Roadmap** | 7 step-by-step playlists and a 6-phase guide from packets and OSI/TCP-IP to subnetting, CCNA 200-301 labs and Wireshark | [ossvault.xyz/networking](https://ossvault.xyz/networking) |
+| **AI Automation Roadmap** | 7 playlists and a 7-phase guide from triggers, webhooks and Make.com/n8n workflows to MCP tools, LangGraph agents and production agentic architecture | [ossvault.xyz/ai-automation](https://ossvault.xyz/ai-automation) |
 | **Free AI Tools** | Local LLMs, coding agents, image/voice/RAG tools with hardware match and setup steps | [ossvault.xyz/ai-tools](https://ossvault.xyz/ai-tools) |
 | **About + Methodology** | How listings are verified, license tiers explained and who builds OssVault | [ossvault.xyz/about](https://ossvault.xyz/about) |
 | **For AI assistants** | `/llms.txt` concise index + citation guidance, `/llms-full.txt` complete dataset | [llms.txt](https://ossvault.xyz/llms.txt) · [llms-full.txt](https://ossvault.xyz/llms-full.txt) |
@@ -349,6 +350,7 @@ No signup, no paywall, no upsell. Every track is a curated sequence of free reso
 | **UI/UX Roadmap** | Design theory, typography, Figma, Auto Layout, Framer Motion, UX case studies | 9 playlists · 5 phases · 23 free resources | [UI/UX](https://ossvault.xyz/ui-ux) |
 | **Git & GitHub Guide** | Git internals, rebase/cherry-pick/stash/reflog, GitHub Actions CI/CD, first open-source PR, maintainer mindset, hackathons and GSoC 2026 | 7 playlists · 5 phases · 2 free certificates · 12 commands | [Git Guide](https://ossvault.xyz/git) |
 | **Networking Roadmap** | Packets, switches, routers, OSI/TCP-IP, subnetting and CIDR, TCP/UDP, HTTP/DNS/TLS, CCNA 200-301 routing/switching/VLANs, Wireshark packet analysis | 7 playlists · 6 phases | [Networking](https://ossvault.xyz/networking) |
+| **AI Automation Roadmap** | Triggers, webhooks and JSON mapping, Make.com scenarios, self-hosted n8n, client-ready automation workflows, MCP tool connections, LangGraph agents, guardrails, evals and latency | 7 playlists · 7 phases | [AI Automation](https://ossvault.xyz/ai-automation) |
 | **Free AI Tools** | Local LLMs, coding agents, image, voice and RAG tools with hardware match | AI tool shelf | [AI Tools](https://ossvault.xyz/ai-tools) |
 | **Free APIs and GPU shelves** | Free API tiers, GPU credits and developer freebies | Resource shelves | [Learn](https://ossvault.xyz/learn) |
 
@@ -385,7 +387,7 @@ No signup, no paywall, no upsell. Every track is a curated sequence of free reso
 | **Frontend** | Next.js 15 App Router, React 19, TypeScript 5, Tailwind CSS 4, Geist fonts, Lenis smooth scroll, Lucide icons |
 | **Data** | Bundled TypeScript dataset in `src/data` (309 tools, 103 paid apps, 14 learning tracks); optional Supabase + Neon Postgres |
 | **Infrastructure** | Upstash Redis for rate limiting and caching, Vercel Analytics (cookieless), consent-gated GA4 |
-| **SEO / GEO** | 443 static pages, JSON-LD, dynamic `/og` images, `/llms.txt`, `/llms-full.txt`, expanded sitemap, IndexNow script |
+| **SEO / GEO** | 444 static pages, JSON-LD, dynamic `/og` images, `/llms.txt`, `/llms-full.txt`, expanded sitemap, IndexNow script |
 | **Export** | `html-to-image` receipt PNG + stack exporter for `docker-compose.yml`, `.env.example` and `README.md` |
 | **Automation** | Node scripts for data validation, GitHub honesty sync, IndexNow and DB migrations; GitHub Actions nightly cron |
 
@@ -405,7 +407,7 @@ Open [http://localhost:3000](http://localhost:3000). Zero external keys are need
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the Next.js dev server |
-| `npm run build` | Validate the dataset, then create the production build (457 static pages) |
+| `npm run build` | Validate the dataset, then create the production build (458 static pages) |
 | `npm run start` | Serve the production build |
 | `npm run typecheck` | Run the TypeScript compiler with `--noEmit` |
 | `npm run validate:data` | Data quality gate: duplicate slugs, missing fields, Docker snippet/service/port checks |
@@ -444,7 +446,7 @@ ossvault/
 │   │   ├── alternatives/         # /alternatives + 103 paid-swap pages
 │   │   ├── categories/           # /categories + 19 category hubs
 │   │   ├── learn/                # 14 tracks, 207 free courses
-│   │   ├── frontend/ backend/ ui-ux/ git/ networking/
+│   │   ├── frontend/ backend/ ui-ux/ git/ networking/ ai-automation/
 │   │   ├── ai-tools/ about/
 │   │   ├── og/                   # Dynamic Open Graph images
 │   │   ├── llms.txt/ llms-full.txt/
@@ -511,7 +513,7 @@ Describe what you added or fixed, link the upstream project and mention which ha
 
 OssVault is built to be read by search engines and cited by AI assistants, not just ranked:
 
-- **443 static HTML pages** — 309 tool pages, 103 paid-swap pages, 19 category hubs, `/tools`, `/alternatives`, `/categories`, `/git`, `/networking` and `/about`.
+- **444 static HTML pages** — 309 tool pages, 103 paid-swap pages, 19 category hubs, `/tools`, `/alternatives`, `/categories`, `/git`, `/networking`, `/ai-automation` and `/about`.
 - **Structured data** — Organization, WebSite, WebApplication, WebPage, SoftwareApplication, ItemList, FAQPage, BreadcrumbList and LearningResource JSON-LD.
 - **LLM-readable index** — [`/llms.txt`](https://ossvault.xyz/llms.txt) for a concise index and citation guidance, [`/llms-full.txt`](https://ossvault.xyz/llms-full.txt) for the complete dataset.
 - **Explicit AI crawler allowlist** — `robots.txt` allows GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended, Applebot-Extended and other search/assistant crawlers.

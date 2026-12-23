@@ -301,6 +301,9 @@ export function Footer() {
                 <LinkAnchor href="/networking">Networking roadmap</LinkAnchor>
               </li>
               <li>
+                <LinkAnchor href="/ai-automation">AI automation roadmap</LinkAnchor>
+              </li>
+              <li>
                 <LinkAnchor href="/ui-ux">UI/UX roadmap</LinkAnchor>
               </li>
               <li>
