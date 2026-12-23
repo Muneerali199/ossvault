@@ -963,8 +963,8 @@ export const SKILL_TRACKS: SkillTrack[] = [
     slug: "design",
     name: "UI/UX & Design",
     tagline: "Interfaces, systems and taste that ships.",
-    roadmapLabel: "UX Design roadmap",
-    roadmapUrl: "https://roadmap.sh/ux-design",
+    roadmapLabel: "UI/UX roadmap & playlists",
+    roadmapUrl: "/ui-ux",
     courses: [
       {
         title: "Figma Learn",

@@ -503,7 +503,7 @@ export function Navbar({
             {SKILL_TRACKS.map((track, i) => (
               <a
                 key={track.slug}
-                href={`/learn#${track.slug}`}
+                href={track.slug === "design" ? "/ui-ux" : `/learn#${track.slug}`}
                 onClick={closeAll}
                 className="group flex items-center justify-between gap-2 rounded-xl border border-transparent px-2.5 py-2 transition-colors duration-200 hover:border-white/[0.08] hover:bg-white/[0.04]"
               >

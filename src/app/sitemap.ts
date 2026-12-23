@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/`, lastModified, changeFrequency: "weekly", priority: 1 },
     { url: `${BASE}/learn`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/backend`, lastModified, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/ui-ux`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/ai-tools`, lastModified, changeFrequency: "weekly", priority: 0.8 },
   ];
 }
