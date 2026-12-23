@@ -107,11 +107,134 @@ export const SKILL_TRACKS: SkillTrack[] = [
     ],
   },
   {
+    slug: "frontend",
+    name: "Frontend Development",
+    tagline: "HTML, CSS aur JavaScript se React, Next.js aur production ship tak.",
+    roadmapLabel: "Frontend roadmap & playlists",
+    roadmapUrl: "/frontend",
+    courses: [
+      {
+        title: "HTML, CSS, JavaScript, Project, Git & GitHub",
+        by: "Apna College",
+        url: "https://www.youtube.com/playlist?list=PLfqMhTWNBTe0PY9xunOzsP5kmYIz2Hu7i",
+        level: "Beginner",
+      },
+      {
+        title: "Complete FrontEnd/Web Development in 45 Hours with 13 Projects",
+        by: "Complete Coding by Prashant Sir",
+        url: "https://www.youtube.com/playlist?list=PL78RhpUUKSwfYr_bKHq7SWfTCBGad_xxP",
+        level: "Beginner",
+      },
+      {
+        title: "Sigma Web Development Course",
+        by: "CodeWithHarry",
+        url: "https://www.youtube.com/playlist?list=PLu0W_9lII9agq5TrH9XLIKQvv0iaF2X3w",
+        level: "Beginner",
+      },
+      {
+        title: "React Js Tutorials in Hindi",
+        by: "CodeWithHarry",
+        url: "https://www.youtube.com/playlist?list=PLu0W_9lII9agx66oZnT6IyhcMIbUMNMdt",
+        level: "Intermediate",
+      },
+      {
+        title: "Next.js 15 Tutorial - Beginner to Advanced",
+        by: "Codevolution",
+        url: "https://www.youtube.com/playlist?list=PLC3y8-rFHvwhIEc4I4YsRz5C7GOBnxSJY",
+        level: "Intermediate",
+      },
+      {
+        title: "Next.js Full Course 2026 (App Router, SEO & Deployment)",
+        by: "Mohit Decodes",
+        url: "https://www.youtube.com/playlist?list=PLsjpRo2EZP1IThXeCNj_QBG8hWQu7YpSK",
+        level: "Intermediate",
+      },
+      {
+        title: "Web Development Full Course 2026",
+        by: "Coder Army",
+        url: "https://www.youtube.com/playlist?list=PLQEaRBV9gAFsistSzOgnD4cWgFGRVda4X",
+        level: "All levels",
+      },
+      {
+        title: "Learn Web Development",
+        by: "MDN",
+        url: "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+        level: "All levels",
+      },
+      {
+        title: "Learn HTML",
+        by: "web.dev (Google)",
+        url: "https://web.dev/learn/html",
+        level: "Beginner",
+      },
+      {
+        title: "Learn CSS",
+        by: "web.dev (Google)",
+        url: "https://web.dev/learn/css",
+        level: "Beginner",
+      },
+      {
+        title: "Learn Responsive Design",
+        by: "web.dev (Google)",
+        url: "https://web.dev/learn/design",
+        level: "Intermediate",
+      },
+      {
+        title: "Learn Accessibility",
+        by: "web.dev (Google)",
+        url: "https://web.dev/learn/accessibility",
+        level: "Intermediate",
+      },
+      {
+        title: "The Modern JavaScript Tutorial",
+        by: "javascript.info",
+        url: "https://javascript.info/",
+        level: "Beginner",
+      },
+      {
+        title: "Learn React",
+        by: "React docs",
+        url: "https://react.dev/learn",
+        level: "Intermediate",
+      },
+      {
+        title: "TypeScript Handbook",
+        by: "TypeScript",
+        url: "https://www.typescriptlang.org/docs/handbook/intro.html",
+        level: "Intermediate",
+      },
+      {
+        title: "Frontend Practice Challenges",
+        by: "Frontend Mentor",
+        url: "https://www.frontendmentor.io/challenges",
+        level: "All levels",
+      },
+      {
+        title: "JavaScript30",
+        by: "Wes Bos",
+        url: "https://javascript30.com/",
+        level: "Beginner",
+      },
+      {
+        title: "You Don't Know JS Yet",
+        by: "Kyle Simpson",
+        url: "https://github.com/getify/You-Dont-Know-JS",
+        level: "Intermediate",
+      },
+      {
+        title: "Eloquent JavaScript",
+        by: "Marijn Haverbeke",
+        url: "https://eloquentjavascript.net/",
+        level: "Beginner",
+      },
+    ],
+  },
+  {
     slug: "javascript",
     name: "JavaScript & React",
     tagline: "The language of the web, up to modern React.",
     roadmapLabel: "Frontend roadmap",
-    roadmapUrl: "https://roadmap.sh/frontend",
+    roadmapUrl: "/frontend",
     courses: [
       {
         title: "The Modern JavaScript Tutorial",
@@ -1299,7 +1422,7 @@ export const SKILL_TRACKS: SkillTrack[] = [
 ];
 
 export const ROADMAPS = [
-  { label: "Frontend", url: "https://roadmap.sh/frontend" },
+  { label: "Frontend", url: "/frontend" },
   { label: "Backend", url: "/backend" },
   { label: "Full Stack", url: "https://roadmap.sh/full-stack" },
   { label: "DevOps", url: "https://roadmap.sh/devops" },
