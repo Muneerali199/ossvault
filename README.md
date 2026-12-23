@@ -5,17 +5,17 @@
 <h1>OssVault</h1>
 
 <p><strong>Stop renting your developer stack. Start owning it.</strong><br />
-A free, license-aware, hardware-matched directory of <strong>309 open-source tools</strong> that replace <strong>103 paid SaaS apps</strong>.</p>
+A free, license-aware, hardware-matched directory of <strong>323 open-source tools</strong> that replace <strong>103 paid SaaS apps</strong>.</p>
 
 <p>
   <a href="https://ossvault.xyz"><img src="https://img.shields.io/badge/LIVE-ossvault.xyz-FACC15?style=for-the-badge&amp;labelColor=08080A" alt="Live site" /></a>
-  <a href="https://ossvault.xyz/tools"><img src="https://img.shields.io/badge/TOOLS-309-FACC15?style=for-the-badge&amp;labelColor=08080A" alt="309 tools" /></a>
+  <a href="https://ossvault.xyz/tools"><img src="https://img.shields.io/badge/TOOLS-323-FACC15?style=for-the-badge&amp;labelColor=08080A" alt="323 tools" /></a>
   <a href="https://ossvault.xyz/alternatives"><img src="https://img.shields.io/badge/PAID_SWAPS-103-FACC15?style=for-the-badge&amp;labelColor=08080A" alt="103 paid swaps" /></a>
   <a href="https://ossvault.xyz/categories"><img src="https://img.shields.io/badge/CATEGORIES-19-FACC15?style=for-the-badge&amp;labelColor=08080A" alt="19 categories" /></a>
 </p>
 
 <p>
-  <a href="https://ossvault.xyz/tools"><img src="https://img.shields.io/badge/DOCKER_SNIPPETS-70-4ADE80?style=for-the-badge&amp;labelColor=08080A" alt="70 Docker snippets" /></a>
+  <a href="https://ossvault.xyz/tools"><img src="https://img.shields.io/badge/DOCKER_SNIPPETS-71-4ADE80?style=for-the-badge&amp;labelColor=08080A" alt="71 Docker snippets" /></a>
   <a href="https://ossvault.xyz/llms.txt"><img src="https://img.shields.io/badge/AI_READY-llms.txt-4ADE80?style=for-the-badge&amp;labelColor=08080A" alt="llms.txt" /></a>
   <a href="https://github.com/Muneerali199/ossvault/stargazers"><img src="https://img.shields.io/github/stars/Muneerali199/ossvault?style=for-the-badge&amp;logo=github&amp;labelColor=08080A&amp;color=FACC15" alt="GitHub stars" /></a>
   <a href="https://www.producthunt.com/posts/ossvault"><img src="https://img.shields.io/badge/PRODUCT_HUNT-LIVE-FACC15?style=for-the-badge&amp;logo=producthunt&amp;logoColor=08080A&amp;labelColor=08080A" alt="Product Hunt" /></a>
@@ -37,17 +37,17 @@ A free, license-aware, hardware-matched directory of <strong>309 open-source too
 
 ## What is OssVault?
 
-OssVault is the anti-subscription starter pack for students and indie developers. It maps **103 paid SaaS apps** to **309 verified open-source replacements** and tells you the truth before you install anything:
+OssVault is the anti-subscription starter pack for students and indie developers. It maps **103 paid SaaS apps** to **323 verified open-source replacements** and tells you the truth before you install anything:
 
 - **License honesty first** — every tool is labeled **True OSS**, **Copyleft**, or **Source-available**. No open-washing.
-- **Hardware match** — minimum RAM, GPU need, Apple Silicon support and tested devices. **298 tools fit an 8GB RAM laptop with no GPU.**
-- **Setup that actually works** — install command, plain-English steps and **70 ready Docker Compose snippets**.
+- **Hardware match** — minimum RAM, GPU need, Apple Silicon support and tested devices. **311 tools fit an 8GB RAM laptop with no GPU.**
+- **Setup that actually works** — install command, plain-English steps and **71 ready Docker Compose snippets**.
 - **Money math** — paid cost in INR and USD, estimated monthly/yearly savings and honest self-host cost notes.
 - **Built to be cited** — static pages, JSON-LD, dynamic OG images, `/llms.txt` and `/llms-full.txt` for AI search.
 
 | Tools | Paid apps swapped | Categories | Docker snippets | 8GB-ready | True OSS | China OSS gems |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **309** | **103** | **19** | **70** | **298** | **165** | **25** |
+| **323** | **103** | **19** | **71** | **311** | **174** | **25** |
 
 ---
 
@@ -70,7 +70,7 @@ OssVault is the anti-subscription starter pack for students and indie developers
     <td width="50%" align="center" valign="top">
       <a href="https://ossvault.xyz/#oss-directory"><img src="launch/product-hunt/03-directory.png" alt="OssVault open-source tools directory" width="100%" /></a>
       <br />
-      <sub><strong>03 / The Vault</strong> — 309 tools, license tiers and 8GB RAM filtering</sub>
+      <sub><strong>03 / The Vault</strong> — 323 tools, license tiers and 8GB RAM filtering</sub>
     </td>
     <td width="50%" align="center" valign="top">
       <a href="https://ossvault.xyz/learn"><img src="launch/product-hunt/04-learn.png" alt="OssVault Learn — free courses and roadmaps" width="100%" /></a>
@@ -114,7 +114,7 @@ OssVault is the anti-subscription starter pack for students and indie developers
 | Door | What you will find | Open |
 | --- | --- | --- |
 | **Home + Stack Builder** | Pick paid apps, swap in open-source tools, check laptop RAM, estimate savings and export `docker-compose.yml`, `.env.example` and `README.md` | [ossvault.xyz](https://ossvault.xyz) |
-| **All 309 tools** | Crawlable directory grouped by category with license tier, RAM, GitHub stats, setup steps and Docker snippets | [ossvault.xyz/tools](https://ossvault.xyz/tools) |
+| **All 323 tools** | Crawlable directory grouped by category with license tier, RAM, GitHub stats, setup steps and Docker snippets | [ossvault.xyz/tools](https://ossvault.xyz/tools) |
 | **103 paid-app swaps** | Every paid app mapped to its free open-source replacements, ranked with yearly savings | [ossvault.xyz/alternatives](https://ossvault.xyz/alternatives) |
 | **19 category hubs** | "Best open-source X tools" landing pages for AI, developer tools, databases, design, video, productivity and more | [ossvault.xyz/categories](https://ossvault.xyz/categories) |
 | **OssVault Learn** | 14 learning tracks, 207 free courses, roadmaps and free AI/API/GPU shelves | [ossvault.xyz/learn](https://ossvault.xyz/learn) |
@@ -136,25 +136,25 @@ OssVault is the anti-subscription starter pack for students and indie developers
 
 | Category | Tools | Paid swaps | Top picks by GitHub stars | Hub |
 | --- | ---: | ---: | --- | --- |
-| **AI** | 38 | 8 | [Hermes Agent](https://ossvault.xyz/tools/hermes-agent) · [Claude Agent Skills](https://ossvault.xyz/tools/claude-skills) · [Langflow](https://ossvault.xyz/tools/langflow) | [Browse](https://ossvault.xyz/categories/ai) |
-| **Agents & Code** | 21 | 3 | [Matt Pocock Skills](https://ossvault.xyz/tools/mattpocock-skills) · [Superpowers](https://ossvault.xyz/tools/superpowers) · [Orca](https://ossvault.xyz/tools/orca) | [Browse](https://ossvault.xyz/categories/agents-and-code) |
+| **AI** | 41 | 8 | [Hermes Agent](https://ossvault.xyz/tools/hermes-agent) · [Claude Agent Skills](https://ossvault.xyz/tools/claude-skills) · [Langflow](https://ossvault.xyz/tools/langflow) | [Browse](https://ossvault.xyz/categories/ai) |
+| **Agents & Code** | 23 | 3 | [Matt Pocock Skills](https://ossvault.xyz/tools/mattpocock-skills) · [Superpowers](https://ossvault.xyz/tools/superpowers) · [Orca](https://ossvault.xyz/tools/orca) | [Browse](https://ossvault.xyz/categories/agents-and-code) |
 | **DevTools** | 15 | 8 | [Hoppscotch](https://ossvault.xyz/tools/hoppscotch) · [code-server](https://ossvault.xyz/tools/code-server) · [Context7](https://ossvault.xyz/tools/context7) | [Browse](https://ossvault.xyz/categories/devtools) |
 | **Database** | 13 | 4 | [Supabase](https://ossvault.xyz/tools/supabase) · [NocoDB](https://ossvault.xyz/tools/nocodb) · [Meilisearch](https://ossvault.xyz/tools/meilisearch) | [Browse](https://ossvault.xyz/categories/database) |
-| **Cloud** | 8 | 2 | [Caddy](https://ossvault.xyz/tools/caddy) · [MinIO](https://ossvault.xyz/tools/minio) · [Coolify](https://ossvault.xyz/tools/coolify) | [Browse](https://ossvault.xyz/categories/cloud) |
+| **Cloud** | 9 | 2 | [Caddy](https://ossvault.xyz/tools/caddy) · [MinIO](https://ossvault.xyz/tools/minio) · [Coolify](https://ossvault.xyz/tools/coolify) | [Browse](https://ossvault.xyz/categories/cloud) |
 | **Monitoring** | 8 | 2 | [Netdata](https://ossvault.xyz/tools/netdata) · [Uptime Kuma](https://ossvault.xyz/tools/uptime-kuma) · [Grafana](https://ossvault.xyz/tools/grafana) | [Browse](https://ossvault.xyz/categories/monitoring) |
 | **CI/CD & Git** | 5 | 1 | [nektos/act](https://ossvault.xyz/tools/act-cli) · [Gitea](https://ossvault.xyz/tools/gitea) · [GitLab CE](https://ossvault.xyz/tools/gitlab) | [Browse](https://ossvault.xyz/categories/ci-cd-and-git) |
 | **Security & VPN** | 16 | 4 | [Shannon](https://ossvault.xyz/tools/shannon) · [ARTEX](https://ossvault.xyz/tools/artex) · [Vaultwarden](https://ossvault.xyz/tools/vaultwarden) | [Browse](https://ossvault.xyz/categories/security-and-vpn) |
 | **Automation** | 17 | 1 | [n8n](https://ossvault.xyz/tools/n8n) · [Home Assistant](https://ossvault.xyz/tools/home-assistant) · [Huginn](https://ossvault.xyz/tools/huginn) | [Browse](https://ossvault.xyz/categories/automation) |
 | **Testing** | 6 | 3 | [Playwright](https://ossvault.xyz/tools/playwright) · [Locust](https://ossvault.xyz/tools/locust) · [Grafana k6](https://ossvault.xyz/tools/k6) | [Browse](https://ossvault.xyz/categories/testing) |
 | **Analytics** | 10 | 4 | [Metabase](https://ossvault.xyz/tools/metabase) · [PostHog](https://ossvault.xyz/tools/posthog) · [Umami](https://ossvault.xyz/tools/umami) | [Browse](https://ossvault.xyz/categories/analytics) |
-| **Productivity** | 42 | 26 | [Stirling PDF](https://ossvault.xyz/tools/stirling-pdf) · [Excalidraw](https://ossvault.xyz/tools/excalidraw) · [Memos](https://ossvault.xyz/tools/memos) | [Browse](https://ossvault.xyz/categories/productivity) |
+| **Productivity** | 43 | 26 | [Stirling PDF](https://ossvault.xyz/tools/stirling-pdf) · [Excalidraw](https://ossvault.xyz/tools/excalidraw) · [Memos](https://ossvault.xyz/tools/memos) | [Browse](https://ossvault.xyz/categories/productivity) |
 | **CMS & Docs** | 12 | 5 | [Docusaurus](https://ossvault.xyz/tools/docusaurus) · [Strapi](https://ossvault.xyz/tools/strapi) · [Ghost](https://ossvault.xyz/tools/ghost) | [Browse](https://ossvault.xyz/categories/cms-and-docs) |
-| **Email & Comms** | 9 | 7 | [Novu](https://ossvault.xyz/tools/novu) · [Mattermost](https://ossvault.xyz/tools/mattermost) · [Chatwoot](https://ossvault.xyz/tools/chatwoot) | [Browse](https://ossvault.xyz/categories/email-and-comms) |
-| **Video & Audio** | 27 | 7 | [yt-dlp](https://ossvault.xyz/tools/yt-dlp) · [HyperFrames](https://ossvault.xyz/tools/hyperframes) · [OpenCut](https://ossvault.xyz/tools/opencut) | [Browse](https://ossvault.xyz/categories/video-and-audio) |
-| **Design & 3D** | 15 | 11 | [UI UX Pro Max Skill](https://ossvault.xyz/tools/ui-ux-pro-max-skill) · [Awesome DESIGN.md](https://ossvault.xyz/tools/awesome-design-md) · [Godot Engine](https://ossvault.xyz/tools/godot) | [Browse](https://ossvault.xyz/categories/design-and-3d) |
+| **Email & Comms** | 11 | 7 | [Novu](https://ossvault.xyz/tools/novu) · [Mattermost](https://ossvault.xyz/tools/mattermost) · [Chatwoot](https://ossvault.xyz/tools/chatwoot) | [Browse](https://ossvault.xyz/categories/email-and-comms) |
+| **Video & Audio** | 30 | 7 | [yt-dlp](https://ossvault.xyz/tools/yt-dlp) · [HyperFrames](https://ossvault.xyz/tools/hyperframes) · [OpenCut](https://ossvault.xyz/tools/opencut) | [Browse](https://ossvault.xyz/categories/video-and-audio) |
+| **Design & 3D** | 16 | 11 | [UI UX Pro Max Skill](https://ossvault.xyz/tools/ui-ux-pro-max-skill) · [Awesome DESIGN.md](https://ossvault.xyz/tools/awesome-design-md) · [Godot Engine](https://ossvault.xyz/tools/godot) | [Browse](https://ossvault.xyz/categories/design-and-3d) |
 | **Commerce & Billing** | 4 | 3 | [Medusa](https://ossvault.xyz/tools/medusa) · [Invoice Ninja](https://ossvault.xyz/tools/invoice-ninja) · [Akaunting](https://ossvault.xyz/tools/akaunting) | [Browse](https://ossvault.xyz/categories/commerce-and-billing) |
 | **Backup & Sync** | 12 | 4 | [LocalSend](https://ossvault.xyz/tools/localsend) · [Syncthing](https://ossvault.xyz/tools/syncthing) · [Immich](https://ossvault.xyz/tools/immich) | [Browse](https://ossvault.xyz/categories/backup-and-sync) |
-| **Daily Life** | 31 | 0 | [RustDesk](https://ossvault.xyz/tools/rustdesk) · [WorldMonitor](https://ossvault.xyz/tools/worldmonitor) · [Ventoy](https://ossvault.xyz/tools/ventoy) | [Browse](https://ossvault.xyz/categories/daily-life) |
+| **Daily Life** | 32 | 0 | [RustDesk](https://ossvault.xyz/tools/rustdesk) · [WorldMonitor](https://ossvault.xyz/tools/worldmonitor) · [Ventoy](https://ossvault.xyz/tools/ventoy) | [Browse](https://ossvault.xyz/categories/daily-life) |
 
 ---
 
@@ -389,9 +389,9 @@ No signup, no paywall, no upsell. Every track is a curated sequence of free reso
 | Layer | Stack |
 | --- | --- |
 | **Frontend** | Next.js 15 App Router, React 19, TypeScript 5, Tailwind CSS 4, Geist fonts, Lenis smooth scroll, Lucide icons |
-| **Data** | Bundled TypeScript dataset in `src/data` (309 tools, 103 paid apps, 14 learning tracks); optional Supabase + Neon Postgres |
+| **Data** | Bundled TypeScript dataset in `src/data` (323 tools, 103 paid apps, 14 learning tracks); optional Supabase + Neon Postgres |
 | **Infrastructure** | Upstash Redis for rate limiting and caching, Vercel Analytics (cookieless), consent-gated GA4 |
-| **SEO / GEO** | 444 static pages, JSON-LD, dynamic `/og` images, `/llms.txt`, `/llms-full.txt`, expanded sitemap, IndexNow script |
+| **SEO / GEO** | 460 static pages, JSON-LD, dynamic `/og` images, `/llms.txt`, `/llms-full.txt`, expanded sitemap, IndexNow script |
 | **Export** | `html-to-image` receipt PNG + stack exporter for `docker-compose.yml`, `.env.example` and `README.md` |
 | **Automation** | Node scripts for data validation, GitHub honesty sync, IndexNow and DB migrations; GitHub Actions nightly cron |
 
@@ -446,7 +446,7 @@ ossvault/
 ├── src/
 │   ├── app/
 │   │   ├── page.tsx              # Stack builder + interactive directory
-│   │   ├── tools/                # /tools + 309 /tools/[slug] pages
+│   │   ├── tools/                # /tools + 323 /tools/[slug] pages
 │   │   ├── alternatives/         # /alternatives + 103 paid-swap pages
 │   │   ├── categories/           # /categories + 19 category hubs
 │   │   ├── learn/                # 14 tracks, 207 free courses
@@ -458,7 +458,7 @@ ossvault/
 │   │   ├── unsubscribe/          # Signed one-click unsubscribe route
 │   │   └── api/                  # Auth, projects and health endpoints
 │   ├── components/               # Stack builder, tool cards, catalog UI
-│   ├── data/                     # 309 tools + 103 paid apps + roadmaps
+│   ├── data/                     # 323 tools + 103 paid apps + roadmaps
 │   └── lib/                      # Catalog, SEO/JSON-LD, llms, utils
 ├── scripts/                      # validate-data, sync-github, indexnow, db-migrate
 ├── docs/assets/                  # README banner
@@ -517,11 +517,11 @@ Describe what you added or fixed, link the upstream project and mention which ha
 
 OssVault is built to be read by search engines and cited by AI assistants, not just ranked:
 
-- **446 static HTML pages** — 309 tool pages, 103 paid-swap pages, 19 category hubs, `/tools`, `/alternatives`, `/categories`, `/git`, `/networking`, `/ai-automation`, `/ai-ml`, `/ai-agents` and `/about`.
+- **460 static HTML pages** — 323 tool pages, 103 paid-swap pages, 19 category hubs, `/tools`, `/alternatives`, `/categories`, `/git`, `/networking`, `/ai-automation`, `/ai-ml`, `/ai-agents` and `/about`.
 - **Structured data** — Organization, WebSite, WebApplication, WebPage, SoftwareApplication, ItemList, FAQPage, BreadcrumbList and LearningResource JSON-LD.
 - **LLM-readable index** — [`/llms.txt`](https://ossvault.xyz/llms.txt) for a concise index and citation guidance, [`/llms-full.txt`](https://ossvault.xyz/llms-full.txt) for the complete dataset.
 - **Explicit AI crawler allowlist** — `robots.txt` allows GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended, Applebot-Extended and other search/assistant crawlers.
-- **Fresh visuals and discovery** — dynamic `/og` images, a 445-URL `sitemap.xml` and an IndexNow submission script.
+- **Fresh visuals and discovery** — dynamic `/og` images, a 460-URL `sitemap.xml` and an IndexNow submission script.
 
 After deploying a change, submit the sitemap in Google Search Console and Bing Webmaster Tools, then run `npm run seo:indexnow`.
 

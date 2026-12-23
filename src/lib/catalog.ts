@@ -335,12 +335,12 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "What is OssVault?",
     answer:
-      "OssVault is a free, license-aware directory of 309 verified open-source tools that can replace 103 paid SaaS apps. Every listing includes its real licence tier (True OSS, copyleft or source-available), minimum RAM, GPU requirement, GitHub repo, setup steps and a Docker Compose snippet where available.",
+      "OssVault is a free, license-aware directory of 323 verified open-source tools that can replace 103 paid SaaS apps. Every listing includes its real licence tier (True OSS, copyleft or source-available), minimum RAM, GPU requirement, GitHub repo, setup steps and a Docker Compose snippet where available.",
   },
   {
     question: "Is OssVault free to use?",
     answer:
-      "Yes. OssVault is free forever, requires no account and has no paywall. You can browse all 309 tools, compare paid alternatives, check hardware compatibility and export a docker-compose.yml at zero cost.",
+      "Yes. OssVault is free forever, requires no account and has no paywall. You can browse all 323 tools, compare paid alternatives, check hardware compatibility and export a docker-compose.yml at zero cost.",
   },
   {
     question: "How many open-source tools and alternatives does OssVault list?",

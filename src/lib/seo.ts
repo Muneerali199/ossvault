@@ -4,7 +4,7 @@ export const SITE_URL = "https://ossvault.xyz";
 export const SITE_NAME = "OssVault";
 export const SITE_TITLE_DEFAULT = "OssVault — Kill the Student SaaS Tax";
 export const SITE_DESCRIPTION =
-  "OssVault is a free, license-aware, hardware-matched directory of 309 verified open-source tools that replace 103 paid SaaS apps across dev, AI, agents, automation, media and daily life. Check 8GB RAM compatibility, estimate savings, and export a 1-click docker-compose.yml.";
+  "OssVault is a free, license-aware, hardware-matched directory of 323 verified open-source tools that replace 103 paid SaaS apps across dev, AI, agents, automation, media and daily life. Check 8GB RAM compatibility, estimate savings, and export a 1-click docker-compose.yml.";
 
 export const CREATOR = {
   name: "Muneer Ali",
@@ -243,7 +243,7 @@ export function buildSiteGraphJsonLd() {
         description: "Free forever, no account required",
       },
       featureList: [
-        "309 verified open-source tools",
+        "323 verified open-source tools",
         "103 paid SaaS alternatives",
         "License tier checks: true open source, copyleft, source-available",
         "8GB RAM and GPU hardware matching",

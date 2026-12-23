@@ -32,7 +32,7 @@ export interface NavResourceItem {
 }
 
 export const NAV_COUNTS = {
-  tools: 309,
+  tools: 323,
   paidTools: 103,
   chinaGems: 25,
   freeCourses: 207,

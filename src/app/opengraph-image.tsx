@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "OssVault — 309 open-source tools to kill your SaaS bills";
+export const alt = "OssVault — 323 open-source tools to kill your SaaS bills";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -57,7 +57,7 @@ export default function OpengraphImage() {
               color: "#FACC15",
             }}
           >
-            309 tools · 70 Docker snippets
+            323 tools · 71 Docker snippets
           </div>
         </div>
 
