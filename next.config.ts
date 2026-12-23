@@ -19,6 +19,9 @@ const nextConfig: NextConfig = {
       { source: "/aiml", destination: "/ai-ml", permanent: true },
       { source: "/ai-ml-roadmap", destination: "/ai-ml", permanent: true },
       { source: "/machine-learning", destination: "/ai-ml", permanent: true },
+      { source: "/ai-agents-roadmap", destination: "/ai-agents", permanent: true },
+      { source: "/agentic-ai", destination: "/ai-agents", permanent: true },
+      { source: "/agents", destination: "/ai-agents", permanent: true },
     ];
   },
 };

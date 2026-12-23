@@ -60,6 +60,7 @@ function buildCoreSections(): string[] {
     `- ${mdLink("Networking roadmap", absoluteUrl("/networking"))}: 7 step-by-step playlists and a 6-phase guide from packets, OSI/TCP-IP and subnetting to CCNA 200-301 labs and Wireshark packet analysis.`,
     `- ${mdLink("AI automation roadmap", absoluteUrl("/ai-automation"))}: 7 playlists and a 7-phase guide from triggers, webhooks and Make.com/n8n workflows to MCP tool connections, LangGraph agents and production agentic architecture.`,
     `- ${mdLink("AI/ML roadmap", absoluteUrl("/ai-ml"))}: 7 playlists and a 7-phase guide from Pandas data pipelines and linear algebra for ML to classical ML, PyTorch, Hugging Face transformers and fine-tuning, computer vision and MLOps deployment.`,
+    `- ${mdLink("AI agents roadmap", absoluteUrl("/ai-agents"))}: 7 playlists and a 7-phase guide from LLM tool calling and structured outputs to RAG pipelines, MCP servers, LangGraph stateful agents, multi-agent orchestration, end-to-end builds and production evals, guardrails and tracing.`,
     "",
     "## Categories",
     ...categories.map(({ category, tools }) => {

@@ -37,7 +37,7 @@ export const NAV_COUNTS = {
   chinaGems: 25,
   freeCourses: 207,
   tracks: 14,
-  roadmaps: 15,
+  roadmaps: 16,
   freeApis: 28,
   freeGpu: 9,
 };
@@ -523,6 +523,10 @@ export const NAV_ROADMAPS: Array<{ label: string; url: string }> = [
   {
     "label": "AI / ML",
     "url": "/ai-ml"
+  },
+  {
+    "label": "AI Agents",
+    "url": "/ai-agents"
   },
   {
     "label": "Full Stack",
