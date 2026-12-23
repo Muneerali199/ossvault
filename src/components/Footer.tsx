@@ -301,6 +301,9 @@ export function Footer() {
                 <LinkAnchor href="/ui-ux">UI/UX roadmap</LinkAnchor>
               </li>
               <li>
+                <LinkAnchor href="/git">Git & GitHub guide</LinkAnchor>
+              </li>
+              <li>
                 <LinkAnchor href="/ai-tools">Free AI tools</LinkAnchor>
               </li>
               <li>

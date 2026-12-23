@@ -457,8 +457,9 @@ export function LearnPage() {
                 Know the whole path before you start.
               </h2>
               <p className="mt-3 text-[15px] leading-relaxed text-[#A1A1AA]">
-                Step-by-step developer roadmaps from roadmap.sh. Open one, pick
-                a box, and find a free course for it above.
+                Step-by-step developer roadmaps from roadmap.sh plus OssVault
+                guides. Open one, pick a box, and find a free course for it
+                above.
               </p>
             </div>
 

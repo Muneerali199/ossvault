@@ -1235,8 +1235,8 @@ export const SKILL_TRACKS: SkillTrack[] = [
     slug: "git",
     name: "Git & Open Source",
     tagline: "Branch, ship and make your first PR.",
-    roadmapLabel: "Git & GitHub roadmap",
-    roadmapUrl: "https://roadmap.sh/git-github",
+    roadmapLabel: "Git & GitHub guide",
+    roadmapUrl: "/git",
     courses: [
       {
         title: "Learn Git Branching",
@@ -1433,7 +1433,7 @@ export const ROADMAPS = [
   { label: "Python", url: "https://roadmap.sh/python" },
   { label: "DSA", url: "https://roadmap.sh/datastructures-and-algorithms" },
   { label: "System Design", url: "https://roadmap.sh/system-design" },
-  { label: "Git & GitHub", url: "https://roadmap.sh/git-github" },
+  { label: "Git & GitHub", url: "/git" },
 ];
 
 export const FREE_COURSE_COUNT = SKILL_TRACKS.reduce(
