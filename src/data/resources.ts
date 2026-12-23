@@ -1064,6 +1064,48 @@ export const SKILL_TRACKS: SkillTrack[] = [
         level: "Beginner",
         cert: "Free certificate",
       },
+      {
+        title: "UI/UX Design For Beginners with Projects 2026",
+        by: "Ali Hassan",
+        url: "https://www.youtube.com/playlist?list=PLdvOfoe7PXT0ouChAnR1nHlT8BJIo5hP_",
+        level: "Beginner",
+      },
+      {
+        title: "Figma Design for Beginners 2025",
+        by: "Figma",
+        url: "https://www.youtube.com/playlist?list=PLXDU_eVOJTx5IuSrbtanZHnDuPB3Hx0hq",
+        level: "Beginner",
+      },
+      {
+        title: "Typography & Design",
+        by: "The Futur",
+        url: "https://www.youtube.com/playlist?list=PLzKJi2GjpkEHaM3ViS4MfTpzoP5dqYQi1",
+        level: "Intermediate",
+      },
+      {
+        title: "Graphic Design Theory Classes",
+        by: "GFXMentor",
+        url: "https://www.youtube.com/playlist?list=PLW-zSkCnZ-gBA67ZtNUjIMfc_kwLo3MET",
+        level: "Beginner",
+      },
+      {
+        title: "Auto Layout: Learn to Create Flexible Designs and Components",
+        by: "Figma",
+        url: "https://www.youtube.com/playlist?list=PLXDU_eVOJTx55HFubfbTL3ellJjBM2QE2",
+        level: "Intermediate",
+      },
+      {
+        title: "Mastering Animations and Interactions in Framer",
+        by: "Framer",
+        url: "https://www.youtube.com/playlist?list=PL9p5auxyrweOBEOn3cS7O809ImN5j42i6",
+        level: "Intermediate",
+      },
+      {
+        title: "How To Do a UX Case Study?",
+        by: "Tharani Subramanian",
+        url: "https://www.youtube.com/playlist?list=PLLrq0SHuzwL-FR828XN8H4V5mg-G2oi41",
+        level: "Intermediate",
+      },
     ],
   },
   {
