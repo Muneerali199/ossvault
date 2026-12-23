@@ -297,6 +297,21 @@ html.lenis body {
   contain-intrinsic-size: auto 222px;
 }
 
+/* Phones: stop the decorative infinite backgrounds so low-end devices keep
+   their CPU and battery for scrolling and taps. */
+@media (max-width: 640px), (pointer: coarse) {
+  .zb-hero-glow,
+  .zb-noise-overlay,
+  .zb-blob-1,
+  .zb-blob-2,
+  .zb-blob-3,
+  .zb-blob-4,
+  .zb-spin-slow,
+  .zb-float {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

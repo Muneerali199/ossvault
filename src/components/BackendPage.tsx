@@ -16,7 +16,7 @@ import {
   Zap,
 } from "lucide-react";
 import type { HardwareProfile } from "@/types/tool";
-import { FREE_COURSE_COUNT, SKILL_TRACKS } from "@/data/resources";
+import { NAV_COUNTS, NAV_TRACKS } from "@/data/nav-data";
 import {
   BACKEND_PHASES,
   BACKEND_PILLARS,
@@ -138,14 +138,14 @@ export function BackendPage() {
                   </a>
                 </div>
                 <p className="mt-4 font-mono text-[10px] tracking-[0.14em] text-[#8F8F98] uppercase">
-                  Backend is now track #{SKILL_TRACKS.findIndex((t) => t.slug === "backend") + 1} on{" "}
+                  Backend is now track #{NAV_TRACKS.findIndex((t) => t.slug === "backend") + 1} on{" "}
                   <a
                     href="/learn#backend"
                     className="text-[#FACC15] underline-offset-4 hover:underline"
                   >
                     /learn
                   </a>{" "}
-                  · {FREE_COURSE_COUNT} free courses across {SKILL_TRACKS.length} tracks
+                  · {NAV_COUNTS.freeCourses} free courses across {NAV_COUNTS.tracks} tracks
                 </p>
               </div>
 

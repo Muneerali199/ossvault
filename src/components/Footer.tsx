@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Github, Instagram, Star } from "lucide-react";
-import { ALL_OSS_TOOLS, CHINA_VAULT_COUNT } from "@/data/tools";
+import { NAV_COUNTS } from "@/data/nav-data";
 import { useLenisScroll } from "./LenisProvider";
 import {
   CREATOR_GITHUB_URL,
@@ -383,7 +383,7 @@ export function Footer() {
               </li>
             </ul>
             <p className="mt-6 font-mono text-[10px] leading-relaxed tracking-[0.08em] text-[#8F8F98] uppercase">
-              {ALL_OSS_TOOLS.length} tools · {CHINA_VAULT_COUNT} China gems · ₹0
+              {NAV_COUNTS.tools} tools · {NAV_COUNTS.chinaGems} China gems · ₹0
               monthly
             </p>
           </div>

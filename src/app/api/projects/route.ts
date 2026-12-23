@@ -85,6 +85,20 @@ async function invalidateProjectsCache() {
 const PROJECTS_CDN_CACHE =
   "public, s-maxage=45, stale-while-revalidate=300";
 
+// Single-flight: when the cache is cold and many visitors arrive together,
+// only one request asks Neon; the rest wait on the same promise.
+let projectsInFlight: Promise<CommunityProject[]> | null = null;
+
+async function loadProjectsFromDb(): Promise<CommunityProject[]> {
+  if (!sql) return [];
+  const rows = (await sql.query(
+    `SELECT ${SELECT_COLUMNS} FROM zb_projects ORDER BY featured DESC NULLS LAST, created_at DESC LIMIT 100`
+  )) as ProjectRow[];
+  const projects = rows.map(mapProject);
+  await writeProjectsCache(projects);
+  return projects;
+}
+
 export async function GET() {
   if (!isDatabaseConfigured || !sql) {
     return NextResponse.json(
@@ -102,11 +116,12 @@ export async function GET() {
   }
 
   try {
-    const rows = (await sql.query(
-      `SELECT ${SELECT_COLUMNS} FROM zb_projects ORDER BY featured DESC NULLS LAST, created_at DESC LIMIT 100`
-    )) as ProjectRow[];
-    const projects = rows.map(mapProject);
-    await writeProjectsCache(projects);
+    if (!projectsInFlight) {
+      projectsInFlight = loadProjectsFromDb().finally(() => {
+        projectsInFlight = null;
+      });
+    }
+    const projects = await projectsInFlight;
     return NextResponse.json(
       { configured: true, projects },
       { headers: { "Cache-Control": PROJECTS_CDN_CACHE } }

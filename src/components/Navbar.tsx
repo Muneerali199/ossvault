@@ -14,21 +14,16 @@ import {
   Zap,
 } from "lucide-react";
 import type { DirectoryFilter, HardwareProfile } from "@/types/tool";
+import { FREE_FOR_DEV_URL } from "@/data/resources";
 import {
-  ALL_OSS_TOOLS,
-  ALL_PAID_SAAS,
-  CHINA_VAULT_COUNT,
-  getDefaultSwapForPaid,
-  getOssBySlug,
-} from "@/data/tools";
-import {
-  FREE_API_SHELF,
-  FREE_COURSE_COUNT,
-  FREE_FOR_DEV_URL,
-  FREE_GPU_SHELF,
-  ROADMAPS,
-  SKILL_TRACKS,
-} from "@/data/resources";
+  NAV_COUNTS,
+  NAV_FREE_API_ITEMS,
+  NAV_FREE_GPU_ITEMS,
+  NAV_ROADMAPS,
+  NAV_SWAPS,
+  NAV_TOOLS,
+  NAV_TRACKS,
+} from "@/data/nav-data";
 import { cn, formatInr } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import { GITHUB_URL, SHOW_GITHUB } from "@/lib/site-flags";
@@ -388,7 +383,7 @@ export function Navbar({
   /* ---------- Dropdown building blocks ---------- */
 
   const renderToolRow = (slug: string) => {
-    const tool = getOssBySlug(slug);
+    const tool = NAV_TOOLS[slug];
     if (!tool) return null;
     const inner = (
       <>
@@ -439,13 +434,13 @@ export function Navbar({
   };
 
   const renderSwapRow = (slug: string) => {
-    const paid = ALL_PAID_SAAS.find((p) => p.slug === slug);
-    const swap = paid ? getDefaultSwapForPaid(paid) : undefined;
+    const paid = NAV_SWAPS[slug];
+    const swap = paid?.swap;
     if (!paid || !swap) return null;
     const inner = (
       <>
         <span className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-white">
-          {paid.name} <span className="text-[#8F8F98]">→</span>{" "}
+          {paid.paidName} <span className="text-[#8F8F98]">→</span>{" "}
           <span className="text-[#FACC15]">{swap.name}</span>
         </span>
         <span className="shrink-0 font-mono text-[10px] text-[#8F8F98] line-through decoration-[#F87171]/60">
@@ -495,12 +490,12 @@ export function Navbar({
               onClick={closeAll}
               className="group inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.16em] text-[#FACC15] uppercase"
             >
-              All {SKILL_TRACKS.length} tracks
+              All {NAV_COUNTS.tracks} tracks
               <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-1">
-            {SKILL_TRACKS.map((track, i) => (
+            {NAV_TRACKS.map((track, i) => (
               <a
                 key={track.slug}
                 href={
@@ -524,7 +519,7 @@ export function Navbar({
                       {track.name}
                     </span>
                     <span className="block truncate text-[11px] text-[#8F8F98]">
-                      {track.courses.length} courses · {track.roadmapLabel}
+                      {track.courseCount} courses · {track.roadmapLabel}
                     </span>
                   </span>
                 </span>
@@ -539,7 +534,7 @@ export function Navbar({
             Roadmaps
           </p>
           <ul className="mt-3 space-y-0.5">
-            {ROADMAPS.slice(0, 9).map((roadmap) => (
+            {NAV_ROADMAPS.slice(0, 9).map((roadmap) => (
               <li key={roadmap.label}>
                 <a
                   href={roadmap.url}
@@ -588,7 +583,7 @@ export function Navbar({
             <span>
               Learning hub
               <span className="block font-mono text-[10px] font-semibold opacity-70">
-                {FREE_COURSE_COUNT} courses · ₹0
+                {NAV_COUNTS.freeCourses} courses · ₹0
               </span>
             </span>
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -597,8 +592,8 @@ export function Navbar({
       </div>
       <div className="flex items-center justify-between gap-4 border-t border-white/[0.07] bg-white/[0.02] px-6 py-3 font-mono text-[10px] tracking-[0.16em] text-[#8F8F98] uppercase">
         <span>
-          {SKILL_TRACKS.length} skills · {FREE_COURSE_COUNT} free courses ·{" "}
-          {ROADMAPS.length} roadmaps
+          {NAV_COUNTS.tracks} skills · {NAV_COUNTS.freeCourses} free courses ·{" "}
+          {NAV_COUNTS.roadmaps} roadmaps
         </span>
         <span className="text-[#FACC15]">No signup. No paywall.</span>
       </div>
@@ -726,8 +721,8 @@ export function Navbar({
       </div>
       <div className="flex items-center justify-between gap-4 border-t border-white/[0.07] bg-white/[0.02] px-6 py-3 font-mono text-[10px] tracking-[0.16em] text-[#8F8F98] uppercase">
         <span>
-          {ALL_PAID_SAAS.length} paid tools · {ALL_OSS_TOOLS.length} open-source
-          swaps · {CHINA_VAULT_COUNT} China gems
+          {NAV_COUNTS.paidTools} paid tools · {NAV_COUNTS.tools} open-source
+          swaps · {NAV_COUNTS.chinaGems} China gems
         </span>
         <span className="flex items-center gap-4">
           <a
@@ -735,7 +730,7 @@ export function Navbar({
             onClick={closeAll}
             className="inline-flex items-center gap-1 text-[#FACC15] transition-colors hover:text-white"
           >
-            All {ALL_PAID_SAAS.length} swaps
+            All {NAV_COUNTS.paidTools} swaps
             <ArrowUpRight className="h-3 w-3" />
           </a>
           <button
@@ -764,12 +759,12 @@ export function Navbar({
               onClick={closeAll}
               className="group inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.16em] text-[#FACC15] uppercase"
             >
-              All {FREE_API_SHELF.items.length} free APIs
+              All {NAV_COUNTS.freeApis} free APIs
               <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-1">
-            {FREE_API_SHELF.items.slice(0, 12).map((item) => (
+            {NAV_FREE_API_ITEMS.map((item) => (
               <a
                 key={item.name}
                 href={item.url}
@@ -800,7 +795,7 @@ export function Navbar({
             Free GPU &amp; AI compute
           </p>
           <ul className="mt-2.5 space-y-0.5">
-            {FREE_GPU_SHELF.items.slice(0, 5).map((item) => (
+            {NAV_FREE_GPU_ITEMS.map((item) => (
               <li key={item.name}>
                 <a
                   href={item.url}
@@ -1137,7 +1132,7 @@ export function Navbar({
               {[
                 {
                   label: "Learning hub",
-                  note: `${FREE_COURSE_COUNT} free courses · roadmaps`,
+                  note: `${NAV_COUNTS.freeCourses} free courses · roadmaps`,
                   href: "/learn",
                 },
                 {
@@ -1255,7 +1250,7 @@ export function Navbar({
                   <Zap className="h-3 w-3" />
                   Free GPU
                 </a>
-                {ROADMAPS.slice(0, 8).map((roadmap) => (
+                {NAV_ROADMAPS.slice(0, 8).map((roadmap) => (
                   <a
                     key={roadmap.label}
                     href={roadmap.url}

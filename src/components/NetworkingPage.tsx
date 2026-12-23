@@ -17,7 +17,7 @@ import {
   Zap,
 } from "lucide-react";
 import type { HardwareProfile } from "@/types/tool";
-import { FREE_COURSE_COUNT, SKILL_TRACKS } from "@/data/resources";
+import { NAV_COUNTS } from "@/data/nav-data";
 import {
   NETWORKING_PHASES,
   NETWORKING_PILLARS,
@@ -139,8 +139,8 @@ export function NetworkingPage() {
                   </a>
                 </div>
                 <p className="mt-4 font-mono text-[10px] tracking-[0.14em] text-[#8F8F98] uppercase">
-                  Networking guide · {FREE_COURSE_COUNT} free courses across{" "}
-                  {SKILL_TRACKS.length} tracks on{" "}
+                  Networking guide · {NAV_COUNTS.freeCourses} free courses across{" "}
+                  {NAV_COUNTS.tracks} tracks on{" "}
                   <a
                     href="/learn"
                     className="text-[#FACC15] underline-offset-4 hover:underline"
