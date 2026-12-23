@@ -61,7 +61,7 @@ function LinkAnchor({
       <ArrowUpRight className="h-3 w-3 -translate-x-1 text-[#FACC15] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
     </>
   );
-  if (!external && href.startsWith("/")) {
+  if (!external && href.startsWith("/") && !/\.[a-z0-9]+$/i.test(href)) {
     return (
       <Link href={href} className={cls}>
         {inner}
@@ -277,6 +277,18 @@ export function Footer() {
             </h3>
             <ul className="mt-3 space-y-2">
               <li>
+                <LinkAnchor href="/tools">All open-source tools</LinkAnchor>
+              </li>
+              <li>
+                <LinkAnchor href="/alternatives">Free paid-app alternatives</LinkAnchor>
+              </li>
+              <li>
+                <LinkAnchor href="/categories">Tool categories</LinkAnchor>
+              </li>
+              <li>
+                <LinkAnchor href="/about">About OssVault</LinkAnchor>
+              </li>
+              <li>
                 <LinkAnchor href="/learn">Free courses</LinkAnchor>
               </li>
               <li>
@@ -290,6 +302,9 @@ export function Footer() {
               </li>
               <li>
                 <LinkAnchor href="/ai-tools">Free AI tools</LinkAnchor>
+              </li>
+              <li>
+                <LinkAnchor href="/llms.txt">llms.txt for AI</LinkAnchor>
               </li>
               <li>
                 <LinkButton onClick={() => scrollToId("oss-directory")}>

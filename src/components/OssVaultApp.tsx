@@ -37,6 +37,7 @@ import { ReceiptTerminal } from "./ReceiptTerminal";
 import { ToolCard } from "./ToolCard";
 import { BountyBoard } from "./BountyBoard";
 import { ProjectsShowcase } from "./ProjectsShowcase";
+import { CatalogEntryLinks } from "./CatalogEntryLinks";
 import { useLenisScroll } from "./LenisProvider";
 
 const ToolDrawer = dynamic(
@@ -724,6 +725,7 @@ export function OssVaultApp() {
       {/* ================= COMMUNITY SHOWCASE ================= */}
       <ProjectsShowcase />
 
+      <CatalogEntryLinks />
       </main>
 
       {/* ================= FOOTER ================= */}

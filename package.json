@@ -10,6 +10,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "seo:indexnow": "node scripts/indexnow-submit.mjs",
     "sync:github": "node scripts/sync-github.mjs",
     "sync:github:dry": "node scripts/sync-github.mjs --dry-run",
     "db:migrate": "node --env-file=.env scripts/db-migrate.mjs"
