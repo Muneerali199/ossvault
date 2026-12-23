@@ -5,6 +5,7 @@ import { LenisProvider } from "@/components/LenisProvider";
 import { AuthProvider } from "@/components/AuthProvider";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Analytics } from "@/components/Analytics";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -72,6 +73,7 @@ export default function RootLayout({
             {children}
             <CookieConsent />
             <Analytics />
+            <VercelAnalytics />
           </AuthProvider>
         </LenisProvider>
       </body>

@@ -11,7 +11,7 @@ export function CookieConsent() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       if (!getConsent()) setVisible(true);
-    }, 900);
+    }, 300);
 
     const onOpenSettings = () => {
       setDetails(false);
