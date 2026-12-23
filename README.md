@@ -1,51 +1,546 @@
-# OssVault
+<div align="center">
 
-> **Stop paying the student SaaS tax.**  
-> License-aware, hardware-matched open-source discovery and China–West OSS vault for student developers.
+<img src="docs/assets/readme-banner.svg" alt="OssVault — Kill the Student SaaS Tax" width="100%" />
 
-Built in the open — contributions welcome.
+<h1>OssVault</h1>
+
+<p><strong>Stop renting your developer stack. Start owning it.</strong><br />
+A free, license-aware, hardware-matched directory of <strong>309 open-source tools</strong> that replace <strong>103 paid SaaS apps</strong>.</p>
+
+<p>
+  <a href="https://ossvault.xyz"><img src="https://img.shields.io/badge/LIVE-ossvault.xyz-FACC15?style=for-the-badge&amp;labelColor=08080A" alt="Live site" /></a>
+  <a href="https://ossvault.xyz/tools"><img src="https://img.shields.io/badge/TOOLS-309-FACC15?style=for-the-badge&amp;labelColor=08080A" alt="309 tools" /></a>
+  <a href="https://ossvault.xyz/alternatives"><img src="https://img.shields.io/badge/PAID_SWAPS-103-FACC15?style=for-the-badge&amp;labelColor=08080A" alt="103 paid swaps" /></a>
+  <a href="https://ossvault.xyz/categories"><img src="https://img.shields.io/badge/CATEGORIES-19-FACC15?style=for-the-badge&amp;labelColor=08080A" alt="19 categories" /></a>
+</p>
+
+<p>
+  <a href="https://ossvault.xyz/tools"><img src="https://img.shields.io/badge/DOCKER_SNIPPETS-70-4ADE80?style=for-the-badge&amp;labelColor=08080A" alt="70 Docker snippets" /></a>
+  <a href="https://ossvault.xyz/llms.txt"><img src="https://img.shields.io/badge/AI_READY-llms.txt-4ADE80?style=for-the-badge&amp;labelColor=08080A" alt="llms.txt" /></a>
+  <a href="https://github.com/Muneerali199/ossvault/stargazers"><img src="https://img.shields.io/github/stars/Muneerali199/ossvault?style=for-the-badge&amp;logo=github&amp;labelColor=08080A&amp;color=FACC15" alt="GitHub stars" /></a>
+  <a href="https://www.producthunt.com/posts/ossvault"><img src="https://img.shields.io/badge/PRODUCT_HUNT-LIVE-FACC15?style=for-the-badge&amp;logo=producthunt&amp;logoColor=08080A&amp;labelColor=08080A" alt="Product Hunt" /></a>
+</p>
+
+<p>
+  <a href="https://ossvault.xyz">Website</a> ·
+  <a href="https://ossvault.xyz/tools">All tools</a> ·
+  <a href="https://ossvault.xyz/alternatives">Paid swaps</a> ·
+  <a href="https://ossvault.xyz/categories">Categories</a> ·
+  <a href="https://ossvault.xyz/learn">Free courses</a> ·
+  <a href="https://ossvault.xyz/llms.txt">llms.txt</a> ·
+  <a href="https://github.com/Muneerali199/ossvault">Source</a>
+</p>
+
+</div>
 
 ---
 
-## What's Inside (v1.0 MVP)
+## What is OssVault?
 
-1. **SaaS Bill Killer (Hero Interactive Receipt)** — Toggle 7 core student SaaS pills (or expand to all 16 paid tools), watch the mechanical `₹/YEAR SAVED` counter tick up in Electric Caution Yellow (`#FACC15`), switch between alternative OSS swaps per tool, and copy/download a shareable thermal receipt PNG (100% client-side via `html-to-image`).
-2. **Hardware Match Toggle (`8GB` | `16GB` | `GPU`)** — Sticky top switcher that immediately dims or hides tools your laptop can't safely run.
-3. **China OSS Vault (17 Curated Gems)** — RAGFlow, FastGPT, MidScene.js, DB-GPT, AFFiNE, Dify, LobeChat, Cherry Studio, One API, ChatTTS, GPT-SoVITS, MinerU, 1Panel, Casdoor, Apache APISIX, SiYuan, and Halo — each with verified English setup steps and license honesty alerts.
-4. **License Honesty Meter** — Flags `TRUE OSS` (MIT/Apache-2.0), `COPYLEFT` (AGPL/GPL/MPL), and `SOURCE-AVAILABLE` (e.g., n8n Sustainable Use, Dify modified Apache-2.0) traps clearly.
-5. **Command Palette (`⌘K` / `Ctrl+K`)** — Instant keyboard-first search across every tool, paid anchor, license, RAM tier, and China Vault gem.
-6. **Interactive Hover X-Ray + Slide-Over Drawer** — Every card obeys the max-3-data-points rule; hover reveals a 1-click copy terminal install command, and click opens full license notes, GitHub recency, hardware tests, and Docker YAML.
-7. **1-Click Stack Exporter** — Generates ready-to-run `docker-compose.yml`, `.env.example`, and `README.md` with shared Postgres wiring and estimated RAM readout.
-8. **Community Bounty Board** — Students upvote and submit niche paid SaaS tools they want free OSS swaps for.
-9. **Nightly GitHub Honesty Sync** — `scripts/sync-github.mjs` + `.github/workflows/sync-github.yml` refresh live stars, open issues, commit recency, and SPDX licenses on GitHub Actions free tier.
-10. **Daily Life & Automation Pack (61 new tools)** — Home Assistant, ESPHome, Changedetection.io, Huginn, ntfy, Apprise, Healthchecks, Kestra, Windmill, Maxun, Skyvern, Mealie, Tandoor, Grocy, Firefly III, Wallos, Spliit, Ghostfolio, wger, Frigate, Ente Photos/Auth, Media servers (*arr, Navidrome, Audiobookshelf, Kavita, Calibre-Web, Jellyseerr), dashboards, note apps, password managers, file transfer and desktop/mobile utilities — with verified licenses, GitHub stats and Docker snippets.
-11. **Viral & Trending Pack (43 new tools)** — Dec 2026 GitHub-trending agent skills, coding-agent orchestrators (Orca, T3 Code, Paseo), AI video/design tools (HyperFrames, Concat, FFmpeg Skill, AniDoodle), local AI engines (oMLX, Magnitude, MiniMind), AI security (Shannon, ARTEX, HexStrike, garak) and daily desktop utilities (RustDesk, Gopeed, Prism, Ardia, Ladybird, OpenIdea, WorldMonitor) — plus a new "Agent skills & AI coding kits" resource shelf.
+OssVault is the anti-subscription starter pack for students and indie developers. It maps **103 paid SaaS apps** to **309 verified open-source replacements** and tells you the truth before you install anything:
+
+- **License honesty first** — every tool is labeled **True OSS**, **Copyleft**, or **Source-available**. No open-washing.
+- **Hardware match** — minimum RAM, GPU need, Apple Silicon support and tested devices. **298 tools fit an 8GB RAM laptop with no GPU.**
+- **Setup that actually works** — install command, plain-English steps and **70 ready Docker Compose snippets**.
+- **Money math** — paid cost in INR and USD, estimated monthly/yearly savings and honest self-host cost notes.
+- **Built to be cited** — static pages, JSON-LD, dynamic OG images, `/llms.txt` and `/llms-full.txt` for AI search.
+
+| Tools | Paid apps swapped | Categories | Docker snippets | 8GB-ready | True OSS | China OSS gems |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **309** | **103** | **19** | **70** | **298** | **165** | **25** |
+
+---
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://ossvault.xyz"><img src="launch/product-hunt/01-hero.png" alt="OssVault hero — SaaS bill killer receipt" width="100%" /></a>
+      <br />
+      <sub><strong>01 / SaaS Bill Killer</strong> — toggle paid apps and watch the yearly savings tick up</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://ossvault.xyz/#stack-builder"><img src="launch/product-hunt/02-stack-builder.png" alt="OssVault stack builder and Docker Compose export" width="100%" /></a>
+      <br />
+      <sub><strong>02 / Stack Builder</strong> — hardware-matched swaps and one-click Compose export</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://ossvault.xyz/#oss-directory"><img src="launch/product-hunt/03-directory.png" alt="OssVault open-source tools directory" width="100%" /></a>
+      <br />
+      <sub><strong>03 / The Vault</strong> — 309 tools, license tiers and 8GB RAM filtering</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://ossvault.xyz/learn"><img src="launch/product-hunt/04-learn.png" alt="OssVault Learn — free courses and roadmaps" width="100%" /></a>
+      <br />
+      <sub><strong>04 / OssVault Learn</strong> — 14 tracks, 207 free courses, zero paywall</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="100%" colspan="2" align="center" valign="top">
+      <a href="https://ossvault.xyz/ai-tools"><img src="launch/product-hunt/05-ai-tools.png" alt="OssVault free AI tools hub" width="100%" /></a>
+      <br />
+      <sub><strong>05 / Free AI Tools</strong> — local LLMs, coding agents, image, voice and RAG tools</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Table of Contents
+
+- [What is OssVault?](#what-is-ossvault)
+- [Explore the Vault](#explore-the-vault)
+- [Tool Categories](#tool-categories)
+- [Student Starter Stack](#student-starter-stack)
+- [Paid Apps to Free Swaps](#paid-apps-to-free-swaps)
+- [Most-Starred Tools in the Vault](#most-starred-tools-in-the-vault)
+- [Free Learning Resources](#free-learning-resources)
+- [What Every Listing Includes](#what-every-listing-includes)
+- [Tech Stack](#tech-stack)
+- [Local Development](#local-development)
+- [Environment Variables](#environment-variables-optional)
+- [Project Structure](#project-structure)
+- [Contributing](#contributing)
+- [SEO and AI Search (GEO)](#seo-and-ai-search-geo)
+- [Credits](#credits)
+
+---
+
+## Explore the Vault
+
+| Door | What you will find | Open |
+| --- | --- | --- |
+| **Home + Stack Builder** | Pick paid apps, swap in open-source tools, check laptop RAM, estimate savings and export `docker-compose.yml`, `.env.example` and `README.md` | [ossvault.xyz](https://ossvault.xyz) |
+| **All 309 tools** | Crawlable directory grouped by category with license tier, RAM, GitHub stats, setup steps and Docker snippets | [ossvault.xyz/tools](https://ossvault.xyz/tools) |
+| **103 paid-app swaps** | Every paid app mapped to its free open-source replacements, ranked with yearly savings | [ossvault.xyz/alternatives](https://ossvault.xyz/alternatives) |
+| **19 category hubs** | "Best open-source X tools" landing pages for AI, developer tools, databases, design, video, productivity and more | [ossvault.xyz/categories](https://ossvault.xyz/categories) |
+| **OssVault Learn** | 14 learning tracks, 207 free courses, roadmaps and free AI/API/GPU shelves | [ossvault.xyz/learn](https://ossvault.xyz/learn) |
+| **Frontend Roadmap** | 7 playlists, 5 phases and 19 free resources from HTML to Next.js App Router | [ossvault.xyz/frontend](https://ossvault.xyz/frontend) |
+| **Backend Roadmap** | 7 playlists and 6 phases from HTTP first principles to Kafka, Redis, Docker and system design | [ossvault.xyz/backend](https://ossvault.xyz/backend) |
+| **UI/UX Roadmap** | 9 playlists, 5 phases and 23 free resources from design theory to portfolio case studies | [ossvault.xyz/ui-ux](https://ossvault.xyz/ui-ux) |
+| **Free AI Tools** | Local LLMs, coding agents, image/voice/RAG tools with hardware match and setup steps | [ossvault.xyz/ai-tools](https://ossvault.xyz/ai-tools) |
+| **About + Methodology** | How listings are verified, license tiers explained and who builds OssVault | [ossvault.xyz/about](https://ossvault.xyz/about) |
+| **For AI assistants** | `/llms.txt` concise index + citation guidance, `/llms-full.txt` complete dataset | [llms.txt](https://ossvault.xyz/llms.txt) · [llms-full.txt](https://ossvault.xyz/llms-full.txt) |
+
+---
+
+## Tool Categories
+
+| Category | Tools | Paid swaps | Top picks by GitHub stars | Hub |
+| --- | ---: | ---: | --- | --- |
+| **AI** | 38 | 8 | [Hermes Agent](https://ossvault.xyz/tools/hermes-agent) · [Claude Agent Skills](https://ossvault.xyz/tools/claude-skills) · [Langflow](https://ossvault.xyz/tools/langflow) | [Browse](https://ossvault.xyz/categories/ai) |
+| **Agents & Code** | 21 | 3 | [Matt Pocock Skills](https://ossvault.xyz/tools/mattpocock-skills) · [Superpowers](https://ossvault.xyz/tools/superpowers) · [Orca](https://ossvault.xyz/tools/orca) | [Browse](https://ossvault.xyz/categories/agents-and-code) |
+| **DevTools** | 15 | 8 | [Hoppscotch](https://ossvault.xyz/tools/hoppscotch) · [code-server](https://ossvault.xyz/tools/code-server) · [Context7](https://ossvault.xyz/tools/context7) | [Browse](https://ossvault.xyz/categories/devtools) |
+| **Database** | 13 | 4 | [Supabase](https://ossvault.xyz/tools/supabase) · [NocoDB](https://ossvault.xyz/tools/nocodb) · [Meilisearch](https://ossvault.xyz/tools/meilisearch) | [Browse](https://ossvault.xyz/categories/database) |
+| **Cloud** | 8 | 2 | [Caddy](https://ossvault.xyz/tools/caddy) · [MinIO](https://ossvault.xyz/tools/minio) · [Coolify](https://ossvault.xyz/tools/coolify) | [Browse](https://ossvault.xyz/categories/cloud) |
+| **Monitoring** | 8 | 2 | [Netdata](https://ossvault.xyz/tools/netdata) · [Uptime Kuma](https://ossvault.xyz/tools/uptime-kuma) · [Grafana](https://ossvault.xyz/tools/grafana) | [Browse](https://ossvault.xyz/categories/monitoring) |
+| **CI/CD & Git** | 5 | 1 | [nektos/act](https://ossvault.xyz/tools/act-cli) · [Gitea](https://ossvault.xyz/tools/gitea) · [GitLab CE](https://ossvault.xyz/tools/gitlab) | [Browse](https://ossvault.xyz/categories/ci-cd-and-git) |
+| **Security & VPN** | 16 | 4 | [Shannon](https://ossvault.xyz/tools/shannon) · [ARTEX](https://ossvault.xyz/tools/artex) · [Vaultwarden](https://ossvault.xyz/tools/vaultwarden) | [Browse](https://ossvault.xyz/categories/security-and-vpn) |
+| **Automation** | 17 | 1 | [n8n](https://ossvault.xyz/tools/n8n) · [Home Assistant](https://ossvault.xyz/tools/home-assistant) · [Huginn](https://ossvault.xyz/tools/huginn) | [Browse](https://ossvault.xyz/categories/automation) |
+| **Testing** | 6 | 3 | [Playwright](https://ossvault.xyz/tools/playwright) · [Locust](https://ossvault.xyz/tools/locust) · [Grafana k6](https://ossvault.xyz/tools/k6) | [Browse](https://ossvault.xyz/categories/testing) |
+| **Analytics** | 10 | 4 | [Metabase](https://ossvault.xyz/tools/metabase) · [PostHog](https://ossvault.xyz/tools/posthog) · [Umami](https://ossvault.xyz/tools/umami) | [Browse](https://ossvault.xyz/categories/analytics) |
+| **Productivity** | 42 | 26 | [Stirling PDF](https://ossvault.xyz/tools/stirling-pdf) · [Excalidraw](https://ossvault.xyz/tools/excalidraw) · [Memos](https://ossvault.xyz/tools/memos) | [Browse](https://ossvault.xyz/categories/productivity) |
+| **CMS & Docs** | 12 | 5 | [Docusaurus](https://ossvault.xyz/tools/docusaurus) · [Strapi](https://ossvault.xyz/tools/strapi) · [Ghost](https://ossvault.xyz/tools/ghost) | [Browse](https://ossvault.xyz/categories/cms-and-docs) |
+| **Email & Comms** | 9 | 7 | [Novu](https://ossvault.xyz/tools/novu) · [Mattermost](https://ossvault.xyz/tools/mattermost) · [Chatwoot](https://ossvault.xyz/tools/chatwoot) | [Browse](https://ossvault.xyz/categories/email-and-comms) |
+| **Video & Audio** | 27 | 7 | [yt-dlp](https://ossvault.xyz/tools/yt-dlp) · [HyperFrames](https://ossvault.xyz/tools/hyperframes) · [OpenCut](https://ossvault.xyz/tools/opencut) | [Browse](https://ossvault.xyz/categories/video-and-audio) |
+| **Design & 3D** | 15 | 11 | [UI UX Pro Max Skill](https://ossvault.xyz/tools/ui-ux-pro-max-skill) · [Awesome DESIGN.md](https://ossvault.xyz/tools/awesome-design-md) · [Godot Engine](https://ossvault.xyz/tools/godot) | [Browse](https://ossvault.xyz/categories/design-and-3d) |
+| **Commerce & Billing** | 4 | 3 | [Medusa](https://ossvault.xyz/tools/medusa) · [Invoice Ninja](https://ossvault.xyz/tools/invoice-ninja) · [Akaunting](https://ossvault.xyz/tools/akaunting) | [Browse](https://ossvault.xyz/categories/commerce-and-billing) |
+| **Backup & Sync** | 12 | 4 | [LocalSend](https://ossvault.xyz/tools/localsend) · [Syncthing](https://ossvault.xyz/tools/syncthing) · [Immich](https://ossvault.xyz/tools/immich) | [Browse](https://ossvault.xyz/categories/backup-and-sync) |
+| **Daily Life** | 31 | 0 | [RustDesk](https://ossvault.xyz/tools/rustdesk) · [WorldMonitor](https://ossvault.xyz/tools/worldmonitor) · [Ventoy](https://ossvault.xyz/tools/ventoy) | [Browse](https://ossvault.xyz/categories/daily-life) |
+
+---
+
+## Student Starter Stack
+
+These are the seven swaps loaded in the homepage receipt by default. Together they replace **₹10,200 per month** of developer subscriptions with **₹0 in software fees** — that is **₹1,22,400 per year** back in your pocket.
+
+| Paid app | You pay | Free swap | License | Min RAM | Setup |
+| --- | ---: | --- | --- | ---: | --- |
+| [Cursor Pro](https://ossvault.xyz/alternatives/cursor-pro) | ₹1,650 | [Continue.dev](https://ossvault.xyz/tools/continue-dev) | Apache-2.0 | 4 GB | [Setup](https://ossvault.xyz/tools/continue-dev) |
+| [Postman](https://ossvault.xyz/alternatives/postman) | ₹1,200 | [Hoppscotch](https://ossvault.xyz/tools/hoppscotch) | MIT | 4 GB | [Setup](https://ossvault.xyz/tools/hoppscotch) |
+| [Notion Plus](https://ossvault.xyz/alternatives/notion-plus) | ₹850 | [AFFiNE](https://ossvault.xyz/tools/affine) | MIT | 8 GB | [Setup](https://ossvault.xyz/tools/affine) |
+| [Vercel Pro](https://ossvault.xyz/alternatives/vercel-pro) | ₹1,650 | [Coolify](https://ossvault.xyz/tools/coolify) | Apache-2.0 | 4 GB | [Setup](https://ossvault.xyz/tools/coolify) |
+| [OpenAI API](https://ossvault.xyz/alternatives/openai-api) | ₹2,000 | [FastGPT](https://ossvault.xyz/tools/fastgpt) | Apache-2.0 | 8 GB | [Setup](https://ossvault.xyz/tools/fastgpt) |
+| [Sentry](https://ossvault.xyz/alternatives/sentry) | ₹2,200 | [GlitchTip](https://ossvault.xyz/tools/glitchtip) | MIT | 4 GB | [Setup](https://ossvault.xyz/tools/glitchtip) |
+| [Linear](https://ossvault.xyz/alternatives/linear) | ₹650 | [Plane](https://ossvault.xyz/tools/plane) | AGPL-3.0 | 8 GB | [Setup](https://ossvault.xyz/tools/plane) |
+| **Total** | **₹10,200/mo** | **7 open-source swaps** | — | — | **₹1,22,400/yr saved** |
+
+> License strings come straight from the bundled dataset. Self-hosting removes software fees, not electricity or VPS costs.
+
+---
+
+## Paid Apps to Free Swaps
+
+The most-requested student swaps first, then the complete 103-row mapping. Every paid app links to its swap page; every tool links to its own full setup and specs page.
+
+### Most-requested swaps
+
+| Paid app | Cost / mo | Best free swap | License | Min RAM | Alternatives |
+| --- | ---: | --- | --- | ---: | --- |
+| [Cursor Pro](https://ossvault.xyz/alternatives/cursor-pro) | ₹1,650 | [Continue.dev](https://ossvault.xyz/tools/continue-dev) | Apache-2.0 | 4 GB | [7 swaps](https://ossvault.xyz/alternatives/cursor-pro) |
+| [GitHub Copilot](https://ossvault.xyz/alternatives/github-copilot) | ₹850 | [Continue.dev](https://ossvault.xyz/tools/continue-dev) | Apache-2.0 | 4 GB | [4 swaps](https://ossvault.xyz/alternatives/github-copilot) |
+| [ChatGPT Plus](https://ossvault.xyz/alternatives/chatgpt-plus) | ₹1,900 | [Open WebUI](https://ossvault.xyz/tools/open-webui) | BSD-3 (Branding clause) | 8 GB | [3 swaps](https://ossvault.xyz/alternatives/chatgpt-plus) |
+| [OpenAI API](https://ossvault.xyz/alternatives/openai-api) | ₹2,000 | [FastGPT](https://ossvault.xyz/tools/fastgpt) | Apache-2.0 | 8 GB | [26 swaps](https://ossvault.xyz/alternatives/openai-api) |
+| [Claude Pro](https://ossvault.xyz/alternatives/claude-pro) | ₹1,700 | [LibreChat](https://ossvault.xyz/tools/librechat) | MIT | 4 GB | [3 swaps](https://ossvault.xyz/alternatives/claude-pro) |
+| [Perplexity Pro](https://ossvault.xyz/alternatives/perplexity-pro) | ₹1,700 | [Perplexica](https://ossvault.xyz/tools/perplexica) | MIT | 8 GB | [1 swap](https://ossvault.xyz/alternatives/perplexity-pro) |
+| [Midjourney](https://ossvault.xyz/alternatives/midjourney) | ₹850 | [ComfyUI](https://ossvault.xyz/tools/comfyui) | GPL-3.0 | 16 GB | [2 swaps](https://ossvault.xyz/alternatives/midjourney) |
+| [Postman](https://ossvault.xyz/alternatives/postman) | ₹1,200 | [Hoppscotch](https://ossvault.xyz/tools/hoppscotch) | MIT | 4 GB | [3 swaps](https://ossvault.xyz/alternatives/postman) |
+| [Notion Plus](https://ossvault.xyz/alternatives/notion-plus) | ₹850 | [AFFiNE](https://ossvault.xyz/tools/affine) | MIT | 8 GB | [18 swaps](https://ossvault.xyz/alternatives/notion-plus) |
+| [Vercel Pro](https://ossvault.xyz/alternatives/vercel-pro) | ₹1,650 | [Coolify](https://ossvault.xyz/tools/coolify) | Apache-2.0 | 4 GB | [10 swaps](https://ossvault.xyz/alternatives/vercel-pro) |
+| [Sentry](https://ossvault.xyz/alternatives/sentry) | ₹2,200 | [GlitchTip](https://ossvault.xyz/tools/glitchtip) | MIT | 4 GB | [4 swaps](https://ossvault.xyz/alternatives/sentry) |
+| [Linear](https://ossvault.xyz/alternatives/linear) | ₹650 | [Plane](https://ossvault.xyz/tools/plane) | AGPL-3.0 | 8 GB | [2 swaps](https://ossvault.xyz/alternatives/linear) |
+| [Figma Pro](https://ossvault.xyz/alternatives/figma-pro) | ₹1,250 | [Penpot](https://ossvault.xyz/tools/penpot) | MPL-2.0 | 8 GB | [5 swaps](https://ossvault.xyz/alternatives/figma-pro) |
+| [Adobe Photoshop](https://ossvault.xyz/alternatives/adobe-photoshop) | ₹1,750 | [GIMP](https://ossvault.xyz/tools/gimp) | GPL-3.0 | 4 GB | [2 swaps](https://ossvault.xyz/alternatives/adobe-photoshop) |
+| [Canva Pro](https://ossvault.xyz/alternatives/canva-pro) | ₹1,000 | [Penpot](https://ossvault.xyz/tools/penpot) | MPL-2.0 | 8 GB | [5 swaps](https://ossvault.xyz/alternatives/canva-pro) |
+| [Slack Pro](https://ossvault.xyz/alternatives/slack-pro) | ₹700 | [Mattermost](https://ossvault.xyz/tools/mattermost) | Apache-2.0 | 4 GB | [2 swaps](https://ossvault.xyz/alternatives/slack-pro) |
+| [Mailchimp](https://ossvault.xyz/alternatives/mailchimp) | ₹1,300 | [Listmonk](https://ossvault.xyz/tools/listmonk) | AGPL-3.0 | 4 GB | [2 swaps](https://ossvault.xyz/alternatives/mailchimp) |
+| [Datadog APM](https://ossvault.xyz/alternatives/datadog) | ₹3,500 | [SigNoz](https://ossvault.xyz/tools/signoz) | Apache-2.0 | 8 GB | [6 swaps](https://ossvault.xyz/alternatives/datadog) |
+
+<details>
+<summary><strong>Open the full swap table — all 103 paid apps and their free open-source replacements</strong></summary>
+
+<br />
+
+| Paid app | Category | Cost / mo | Free swaps | Best pick | License | Min RAM |
+| --- | --- | ---: | ---: | --- | --- | ---: |
+| [Unity Pro](https://ossvault.xyz/alternatives/unity-pro) | Design & 3D | ₹15,400 | 1 | [Godot Engine](https://ossvault.xyz/tools/godot) | MIT | 4 GB |
+| [BlazeMeter](https://ossvault.xyz/alternatives/blazemeter) | Testing | ₹12,400 | 1 | [Locust](https://ossvault.xyz/tools/locust) | MIT | 4 GB |
+| [Fusion 360](https://ossvault.xyz/alternatives/fusion-360) | Design & 3D | ₹7,050 | 1 | [FreeCAD](https://ossvault.xyz/tools/freecad) | LGPL-2.1 | 8 GB |
+| [GitBook](https://ossvault.xyz/alternatives/gitbook) | CMS & Docs | ₹6,550 | 1 | [Docusaurus](https://ossvault.xyz/tools/docusaurus) | MIT | 4 GB |
+| [Datadog APM](https://ossvault.xyz/alternatives/datadog) | Monitoring | ₹3,500 | 6 | [SigNoz](https://ossvault.xyz/tools/signoz) | Apache-2.0 | 8 GB |
+| [Google Analytics 360](https://ossvault.xyz/alternatives/google-analytics) | Analytics | ₹3,500 | 6 | [Matomo](https://ossvault.xyz/tools/matomo) | GPL-3.0 | 4 GB |
+| [HubSpot Marketing](https://ossvault.xyz/alternatives/hubspot) | Email & Comms | ₹3,500 | 2 | [Mautic](https://ossvault.xyz/tools/mautic) | GPL-3.0 | 8 GB |
+| [Salesforce](https://ossvault.xyz/alternatives/salesforce) | Productivity | ₹3,500 | 1 | [Twenty CRM](https://ossvault.xyz/tools/twenty-crm) | AGPL-3.0 | 8 GB |
+| [BrowserStack](https://ossvault.xyz/alternatives/browserstack) | Testing | ₹3,250 | 2 | [Responsively App](https://ossvault.xyz/tools/responsively) | AGPL-3.0 | 4 GB |
+| [Intercom / Zendesk](https://ossvault.xyz/alternatives/intercom) | Email & Comms | ₹3,200 | 5 | [Chatwoot](https://ossvault.xyz/tools/chatwoot) | MIT | 8 GB |
+| [Zendesk](https://ossvault.xyz/alternatives/zendesk) | Email & Comms | ₹3,200 | 2 | [Zammad](https://ossvault.xyz/tools/zammad) | AGPL-3.0 | 8 GB |
+| [Burp Suite Pro](https://ossvault.xyz/alternatives/burp-suite) | Security & VPN | ₹3,100 | 4 | [Zed Attack Proxy (ZAP)](https://ossvault.xyz/tools/zaproxy) | Apache-2.0 | 8 GB |
+| [Tableau / BI AI](https://ossvault.xyz/alternatives/tableau-ai) | Analytics | ₹3,000 | 5 | [DB-GPT](https://ossvault.xyz/tools/db-gpt) | MIT | 8 GB |
+| [Pinecone Pro](https://ossvault.xyz/alternatives/pinecone) | Database | ₹2,800 | 2 | [Qdrant](https://ossvault.xyz/tools/qdrant) | Apache-2.0 | 4 GB |
+| [JetBrains All Products](https://ossvault.xyz/alternatives/jetbrains-all) | Agents & Code | ₹2,500 | 2 | [VSCodium](https://ossvault.xyz/tools/vscodium) | MIT | 4 GB |
+| [Playwright AI Test](https://ossvault.xyz/alternatives/playwright-ai) | Testing | ₹2,500 | 4 | [MidScene.js](https://ossvault.xyz/tools/midscene) | MIT | 8 GB |
+| [Shopify / Stripe Billing](https://ossvault.xyz/alternatives/shopify-plus) | Commerce & Billing | ₹2,400 | 3 | [Medusa](https://ossvault.xyz/tools/medusa) | MIT | 8 GB |
+| [Sentry](https://ossvault.xyz/alternatives/sentry) | Monitoring | ₹2,200 | 4 | [GlitchTip](https://ossvault.xyz/tools/glitchtip) | MIT | 4 GB |
+| [Firebase / Auth0](https://ossvault.xyz/alternatives/firebase-auth0) | Database | ₹2,100 | 17 | [Supabase](https://ossvault.xyz/tools/supabase) | Apache-2.0 | 8 GB |
+| [MATLAB](https://ossvault.xyz/alternatives/matlab) | DevTools | ₹2,000 | 1 | [GNU Octave](https://ossvault.xyz/tools/octave) | GPL-3.0 | 4 GB |
+| [Mixpanel / GA4+](https://ossvault.xyz/alternatives/mixpanel) | Analytics | ₹2,000 | 5 | [Umami](https://ossvault.xyz/tools/umami) | MIT | 4 GB |
+| [OpenAI API](https://ossvault.xyz/alternatives/openai-api) | AI | ₹2,000 | 26 | [FastGPT](https://ossvault.xyz/tools/fastgpt) | Apache-2.0 | 8 GB |
+| [Google AI Pro](https://ossvault.xyz/alternatives/google-ai-pro) | AI | ₹1,950 | 1 | [Open Notebook](https://ossvault.xyz/tools/open-notebook) | MIT | 8 GB |
+| [ChatGPT Plus](https://ossvault.xyz/alternatives/chatgpt-plus) | AI | ₹1,900 | 3 | [Open WebUI](https://ossvault.xyz/tools/open-webui) | BSD-3 (Branding clause) | 8 GB |
+| [ElevenLabs](https://ossvault.xyz/alternatives/elevenlabs) | AI | ₹1,850 | 5 | [Kokoro-82M](https://ossvault.xyz/tools/kokoro-tts) | Apache-2.0 | 4 GB |
+| [Adobe Acrobat Pro](https://ossvault.xyz/alternatives/adobe-acrobat) | Productivity | ₹1,750 | 2 | [Stirling PDF](https://ossvault.xyz/tools/stirling-pdf) | MIT | 4 GB |
+| [Adobe After Effects](https://ossvault.xyz/alternatives/after-effects) | Video & Audio | ₹1,750 | 3 | [Natron](https://ossvault.xyz/tools/natron) | GPL-2.0 | 8 GB |
+| [Adobe Illustrator](https://ossvault.xyz/alternatives/adobe-illustrator) | Design & 3D | ₹1,750 | 1 | [Inkscape](https://ossvault.xyz/tools/inkscape) | GPL-2.0+ | 4 GB |
+| [Adobe InDesign](https://ossvault.xyz/alternatives/adobe-indesign) | Design & 3D | ₹1,750 | 1 | [Scribus](https://ossvault.xyz/tools/scribus) | GPL-2.0 | 4 GB |
+| [Adobe Photoshop](https://ossvault.xyz/alternatives/adobe-photoshop) | Design & 3D | ₹1,750 | 2 | [GIMP](https://ossvault.xyz/tools/gimp) | GPL-3.0 | 4 GB |
+| [Adobe Premiere Pro](https://ossvault.xyz/alternatives/adobe-premiere) | Video & Audio | ₹1,750 | 3 | [Kdenlive](https://ossvault.xyz/tools/kdenlive) | GPL-3.0 | 8 GB |
+| [Autodesk Maya / 3ds Max](https://ossvault.xyz/alternatives/autodesk-maya) | Design & 3D | ₹1,750 | 1 | [Blender](https://ossvault.xyz/tools/blender) | GPL-3.0 | 8 GB |
+| [EndNote](https://ossvault.xyz/alternatives/endnote) | Productivity | ₹1,750 | 1 | [Zotero](https://ossvault.xyz/tools/zotero) | AGPL-3.0 | 4 GB |
+| [Claude Pro](https://ossvault.xyz/alternatives/claude-pro) | AI | ₹1,700 | 3 | [LibreChat](https://ossvault.xyz/tools/librechat) | MIT | 4 GB |
+| [Perplexity Pro](https://ossvault.xyz/alternatives/perplexity-pro) | AI | ₹1,700 | 1 | [Perplexica](https://ossvault.xyz/tools/perplexica) | MIT | 8 GB |
+| [Airtable Team](https://ossvault.xyz/alternatives/airtable) | Database | ₹1,650 | 5 | [NocoDB](https://ossvault.xyz/tools/nocodb) | AGPL-3.0 | 4 GB |
+| [Cursor Pro](https://ossvault.xyz/alternatives/cursor-pro) | Agents & Code | ₹1,650 | 7 | [Continue.dev](https://ossvault.xyz/tools/continue-dev) | Apache-2.0 | 4 GB |
+| [GitHub Team](https://ossvault.xyz/alternatives/github-team) | CI/CD & Git | ₹1,650 | 1 | [GitLab CE](https://ossvault.xyz/tools/gitlab) | MIT | 8 GB |
+| [Vercel Pro](https://ossvault.xyz/alternatives/vercel-pro) | Cloud | ₹1,650 | 10 | [Coolify](https://ossvault.xyz/tools/coolify) | Apache-2.0 | 4 GB |
+| [Zapier / Make](https://ossvault.xyz/alternatives/zapier) | Automation | ₹1,600 | 9 | [Activepieces](https://ossvault.xyz/tools/activepieces) | MIT | 4 GB |
+| [QuickBooks](https://ossvault.xyz/alternatives/quickbooks) | Commerce & Billing | ₹1,500 | 2 | [Akaunting](https://ossvault.xyz/tools/akaunting) | BUSL-1.1 | 4 GB |
+| [Retool](https://ossvault.xyz/alternatives/retool) | DevTools | ₹1,500 | 3 | [Budibase](https://ossvault.xyz/tools/budibase) | GPL-3.0 | 8 GB |
+| [Doodle](https://ossvault.xyz/alternatives/doodle) | Productivity | ₹1,400 | 1 | [Rallly](https://ossvault.xyz/tools/rallly) | AGPL-3.0 | 4 GB |
+| [Mailtrap](https://ossvault.xyz/alternatives/mailtrap) | Email & Comms | ₹1,400 | 1 | [Mailpit](https://ossvault.xyz/tools/mailpit) | MIT | 4 GB |
+| [FreshBooks](https://ossvault.xyz/alternatives/freshbooks) | Commerce & Billing | ₹1,300 | 2 | [Invoice Ninja](https://ossvault.xyz/tools/invoice-ninja) | Elastic-2.0 | 4 GB |
+| [Mailchimp](https://ossvault.xyz/alternatives/mailchimp) | Email & Comms | ₹1,300 | 2 | [Listmonk](https://ossvault.xyz/tools/listmonk) | AGPL-3.0 | 4 GB |
+| [Replit](https://ossvault.xyz/alternatives/replit) | DevTools | ₹1,300 | 2 | [code-server](https://ossvault.xyz/tools/code-server) | MIT | 4 GB |
+| [DocuSign](https://ossvault.xyz/alternatives/docusign) | Productivity | ₹1,250 | 1 | [DocuSeal](https://ossvault.xyz/tools/docuseal) | AGPL-3.0 | 4 GB |
+| [Figma Pro](https://ossvault.xyz/alternatives/figma-pro) | Design & 3D | ₹1,250 | 5 | [Penpot](https://ossvault.xyz/tools/penpot) | MPL-2.0 | 8 GB |
+| [Framer](https://ossvault.xyz/alternatives/framer) | Design & 3D | ₹1,250 | 2 | [Webstudio](https://ossvault.xyz/tools/webstudio) | AGPL-3.0 | 4 GB |
+| [Loom Pro](https://ossvault.xyz/alternatives/loom-pro) | Video & Audio | ₹1,250 | 5 | [Cap](https://ossvault.xyz/tools/cap) | AGPL-3.0 | 4 GB |
+| [Sanity](https://ossvault.xyz/alternatives/sanity) | CMS & Docs | ₹1,250 | 1 | [Payload](https://ossvault.xyz/tools/payload) | MIT | 4 GB |
+| [YNAB](https://ossvault.xyz/alternatives/ynab) | Productivity | ₹1,250 | 2 | [Actual Budget](https://ossvault.xyz/tools/actual-budget) | MIT | 4 GB |
+| [Postman](https://ossvault.xyz/alternatives/postman) | DevTools | ₹1,200 | 3 | [Hoppscotch](https://ossvault.xyz/tools/hoppscotch) | MIT | 4 GB |
+| [Squarespace](https://ossvault.xyz/alternatives/squarespace) | CMS & Docs | ₹1,200 | 2 | [WordPress](https://ossvault.xyz/tools/wordpress) | GPL-2.0 | 4 GB |
+| [Webflow](https://ossvault.xyz/alternatives/webflow) | CMS & Docs | ₹1,200 | 2 | [Webstudio](https://ossvault.xyz/tools/webstudio) | AGPL-3.0 | 4 GB |
+| [Zoom Pro](https://ossvault.xyz/alternatives/zoom-pro) | Video & Audio | ₹1,200 | 1 | [Jitsi Meet](https://ossvault.xyz/tools/jitsi-meet) | Apache-2.0 | 4 GB |
+| [Google Workspace](https://ossvault.xyz/alternatives/google-workspace) | Productivity | ₹1,150 | 2 | [ONLYOFFICE Docs](https://ossvault.xyz/tools/onlyoffice) | AGPL-3.0 | 8 GB |
+| [Canva Pro](https://ossvault.xyz/alternatives/canva-pro) | Design & 3D | ₹1,000 | 5 | [Penpot](https://ossvault.xyz/tools/penpot) | MPL-2.0 | 8 GB |
+| [ClickUp](https://ossvault.xyz/alternatives/clickup) | Productivity | ₹1,000 | 1 | [Leantime](https://ossvault.xyz/tools/leantime) | AGPL-3.0 | 4 GB |
+| [Descript](https://ossvault.xyz/alternatives/descript) | Video & Audio | ₹1,000 | 3 | [Shotcut](https://ossvault.xyz/tools/shotcut) | GPL-3.0 | 8 GB |
+| [Dropbox Plus](https://ossvault.xyz/alternatives/dropbox-plus) | Backup & Sync | ₹1,000 | 3 | [Nextcloud](https://ossvault.xyz/tools/nextcloud) | AGPL-3.0 | 4 GB |
+| [Grammarly Premium](https://ossvault.xyz/alternatives/grammarly) | Productivity | ₹1,000 | 1 | [LanguageTool](https://ossvault.xyz/tools/languagetool) | LGPL-2.1 | 8 GB |
+| [NordVPN](https://ossvault.xyz/alternatives/nordvpn) | Security & VPN | ₹1,000 | 1 | [AmneziaVPN](https://ossvault.xyz/tools/amneziavpn) | GPL-3.0 | 4 GB |
+| [RescueTime](https://ossvault.xyz/alternatives/rescuetime) | Productivity | ₹1,000 | 1 | [ActivityWatch](https://ossvault.xyz/tools/activitywatch) | MPL-2.0 | 4 GB |
+| [Sketch](https://ossvault.xyz/alternatives/sketch) | Design & 3D | ₹1,000 | 1 | [Penpot](https://ossvault.xyz/tools/penpot) | MPL-2.0 | 8 GB |
+| [VMware / Parallels](https://ossvault.xyz/alternatives/vmware-parallels) | DevTools | ₹1,000 | 2 | [VirtualBox](https://ossvault.xyz/tools/virtualbox) | GPL-3.0 | 8 GB |
+| [WeTransfer](https://ossvault.xyz/alternatives/wetransfer) | Backup & Sync | ₹1,000 | 3 | [LocalSend](https://ossvault.xyz/tools/localsend) | Apache-2.0 | 4 GB |
+| [Asana](https://ossvault.xyz/alternatives/asana) | Productivity | ₹900 | 3 | [Vikunja](https://ossvault.xyz/tools/vikunja) | AGPL-3.0 | 4 GB |
+| [Adobe Lightroom](https://ossvault.xyz/alternatives/adobe-lightroom) | Design & 3D | ₹850 | 1 | [darktable](https://ossvault.xyz/tools/darktable) | GPL-3.0 | 8 GB |
+| [Bitly](https://ossvault.xyz/alternatives/bitly) | Productivity | ₹850 | 1 | [Kutt](https://ossvault.xyz/tools/kutt) | MIT | 4 GB |
+| [Calendly](https://ossvault.xyz/alternatives/calendly) | Productivity | ₹850 | 1 | [Cal.com](https://ossvault.xyz/tools/cal-com) | AGPL-3.0 | 8 GB |
+| [DeepL Pro](https://ossvault.xyz/alternatives/deepl) | AI | ₹850 | 1 | [LibreTranslate](https://ossvault.xyz/tools/libretranslate) | AGPL-3.0 | 8 GB |
+| [Evernote](https://ossvault.xyz/alternatives/evernote) | Productivity | ₹850 | 6 | [Joplin](https://ossvault.xyz/tools/joplin) | AGPL-3.0 | 4 GB |
+| [GitHub Copilot](https://ossvault.xyz/alternatives/github-copilot) | Agents & Code | ₹850 | 4 | [Continue.dev](https://ossvault.xyz/tools/continue-dev) | Apache-2.0 | 4 GB |
+| [Heroku](https://ossvault.xyz/alternatives/heroku) | Cloud | ₹850 | 2 | [Dokku](https://ossvault.xyz/tools/dokku) | MIT | 4 GB |
+| [Midjourney](https://ossvault.xyz/alternatives/midjourney) | AI | ₹850 | 2 | [ComfyUI](https://ossvault.xyz/tools/comfyui) | GPL-3.0 | 16 GB |
+| [Notion Plus](https://ossvault.xyz/alternatives/notion-plus) | Productivity | ₹850 | 18 | [AFFiNE](https://ossvault.xyz/tools/affine) | MIT | 8 GB |
+| [Trello](https://ossvault.xyz/alternatives/trello) | Productivity | ₹850 | 2 | [Planka](https://ossvault.xyz/tools/planka) | AGPL-3.0 | 4 GB |
+| [Lucidchart](https://ossvault.xyz/alternatives/lucidchart) | Productivity | ₹800 | 2 | [draw.io](https://ossvault.xyz/tools/drawio) | Apache-2.0 | 4 GB |
+| [Microsoft Power BI](https://ossvault.xyz/alternatives/power-bi) | Analytics | ₹800 | 1 | [Metabase](https://ossvault.xyz/tools/metabase) | AGPL-3.0 | 4 GB |
+| [Miro](https://ossvault.xyz/alternatives/miro) | Productivity | ₹800 | 2 | [Excalidraw](https://ossvault.xyz/tools/excalidraw) | MIT | 4 GB |
+| [Monday.com](https://ossvault.xyz/alternatives/monday) | Productivity | ₹800 | 2 | [OpenProject](https://ossvault.xyz/tools/openproject) | GPL-3.0 | 8 GB |
+| [SendGrid](https://ossvault.xyz/alternatives/sendgrid) | Email & Comms | ₹800 | 2 | [Postal](https://ossvault.xyz/tools/postal) | MIT | 4 GB |
+| [SurveyMonkey](https://ossvault.xyz/alternatives/survey-monkey) | Productivity | ₹800 | 2 | [LimeSurvey](https://ossvault.xyz/tools/limesurvey) | GPL-3.0 | 4 GB |
+| [Typeform](https://ossvault.xyz/alternatives/typeform) | Productivity | ₹800 | 2 | [Formbricks](https://ossvault.xyz/tools/formbricks) | AGPL-3.0 | 8 GB |
+| [Backblaze Personal](https://ossvault.xyz/alternatives/backblaze) | Backup & Sync | ₹750 | 1 | [Duplicati](https://ossvault.xyz/tools/duplicati) | MIT | 4 GB |
+| [CapCut Pro](https://ossvault.xyz/alternatives/capcut-pro) | Video & Audio | ₹700 | 5 | [Shotcut](https://ossvault.xyz/tools/shotcut) | GPL-3.0 | 8 GB |
+| [Microsoft 365](https://ossvault.xyz/alternatives/microsoft-365) | Productivity | ₹700 | 2 | [LibreOffice](https://ossvault.xyz/tools/libreoffice) | MPL-2.0 | 4 GB |
+| [Slack Pro](https://ossvault.xyz/alternatives/slack-pro) | Email & Comms | ₹700 | 2 | [Mattermost](https://ossvault.xyz/tools/mattermost) | Apache-2.0 | 4 GB |
+| [1Password](https://ossvault.xyz/alternatives/one-password) | Security & VPN | ₹650 | 2 | [Vaultwarden](https://ossvault.xyz/tools/vaultwarden) | AGPL-3.0 | 4 GB |
+| [Confluence](https://ossvault.xyz/alternatives/confluence) | CMS & Docs | ₹650 | 4 | [Wiki.js](https://ossvault.xyz/tools/wikijs) | AGPL-3.0 | 4 GB |
+| [Google One / Photos](https://ossvault.xyz/alternatives/google-one) | Backup & Sync | ₹650 | 3 | [Immich](https://ossvault.xyz/tools/immich) | AGPL-3.0 | 8 GB |
+| [Jira](https://ossvault.xyz/alternatives/jira) | DevTools | ₹650 | 2 | [OpenProject](https://ossvault.xyz/tools/openproject) | GPL-3.0 | 8 GB |
+| [Linear](https://ossvault.xyz/alternatives/linear) | Productivity | ₹650 | 2 | [Plane](https://ossvault.xyz/tools/plane) | AGPL-3.0 | 8 GB |
+| [ngrok Pro](https://ossvault.xyz/alternatives/ngrok) | DevTools | ₹650 | 1 | [Cloudflare Tunnel](https://ossvault.xyz/tools/cloudflared) | Apache-2.0 | 4 GB |
+| [Buffer](https://ossvault.xyz/alternatives/buffer) | Productivity | ₹500 | 1 | [Postiz](https://ossvault.xyz/tools/postiz) | AGPL-3.0 | 4 GB |
+| [Raindrop.io Pro](https://ossvault.xyz/alternatives/raindrop-pro) | Productivity | ₹420 | 3 | [Karakeep](https://ossvault.xyz/tools/karakeep) | AGPL-3.0 | 8 GB |
+| [Redis Cloud](https://ossvault.xyz/alternatives/redis-cloud) | Database | ₹420 | 1 | [Valkey](https://ossvault.xyz/tools/valkey) | BSD-3-Clause | 4 GB |
+| [Docker Desktop](https://ossvault.xyz/alternatives/docker-desktop) | DevTools | ₹400 | 1 | [Podman Desktop](https://ossvault.xyz/tools/podman-desktop) | Apache-2.0 | 8 GB |
+| [Plex Pass](https://ossvault.xyz/alternatives/plex-pass) | Video & Audio | ₹400 | 1 | [Jellyfin](https://ossvault.xyz/tools/jellyfin) | GPL-2.0 | 4 GB |
+| [Todoist](https://ossvault.xyz/alternatives/todoist) | Productivity | ₹350 | 2 | [Super Productivity](https://ossvault.xyz/tools/super-productivity) | MIT | 4 GB |
+| [NextDNS](https://ossvault.xyz/alternatives/nextdns) | Security & VPN | ₹170 | 1 | [AdGuard Home](https://ossvault.xyz/tools/adguard-home) | GPL-3.0 | 4 GB |
+
+</details>
+
+---
+
+## Most-Starred Tools in the Vault
+
+A snapshot of the most-starred projects in the directory. Stars, open issues, commit recency and licenses are refreshed by the nightly GitHub sync script.
+
+| # | Tool | Category | Stars | License | Replaces |
+| ---: | --- | --- | ---: | --- | --- |
+| 1 | [Matt Pocock Skills](https://ossvault.xyz/tools/mattpocock-skills) | Agents & Code | 354.6k | MIT | Generic AI coding output |
+| 2 | [Superpowers](https://ossvault.xyz/tools/superpowers) | Agents & Code | 342.2k | MIT | Ad-hoc prompt engineering |
+| 3 | [Hermes Agent](https://ossvault.xyz/tools/hermes-agent) | AI | 275.4k | MIT | Locked-in AI assistant subscriptions |
+| 4 | [yt-dlp](https://ossvault.xyz/tools/yt-dlp) | Video & Audio | 217.5k | Unlicense | Video downloader apps & subscriptions |
+| 5 | [Claude Agent Skills](https://ossvault.xyz/tools/claude-skills) | AI | 210.8k | Apache-2.0 | Building reusable AI agent workflows from scratch |
+| 6 | [Orca](https://ossvault.xyz/tools/orca) | Agents & Code | 204.4k | MIT | Manual one-terminal agent babysitting |
+| 7 | [UI UX Pro Max Skill](https://ossvault.xyz/tools/ui-ux-pro-max-skill) | Design & 3D | 166.9k | MIT | Generic AI-generated UI & paid design templates |
+| 8 | [Langflow](https://ossvault.xyz/tools/langflow) | AI | 157.4k | MIT | Zapier AI workflows / OpenAI Assistants |
+| 9 | [Stable Diffusion WebUI](https://ossvault.xyz/tools/stable-diffusion-webui) | AI | 155k | AGPL-3.0 | Midjourney |
+| 10 | [Awesome DESIGN.md](https://ossvault.xyz/tools/awesome-design-md) | Design & 3D | 144.2k | MIT | Paid Figma kits & design handoffs |
+| 11 | [Ollama](https://ossvault.xyz/tools/ollama) | AI | 141k | MIT | OpenAI GPT-4 API / ChatGPT Plus |
+| 12 | [RustDesk](https://ossvault.xyz/tools/rustdesk) | Daily Life | 136.9k | AGPL-3.0 | TeamViewer / AnyDesk subscriptions |
+
+---
+
+## Free Learning Resources
+
+No signup, no paywall, no upsell. Every track is a curated sequence of free resources you can start today.
+
+| Track | What is inside | Free resources | Open |
+| --- | --- | --- | --- |
+| **OssVault Learn** | Web dev, frontend, JavaScript, backend, Python, DSA, AI/ML, data, DevOps, cybersecurity, mobile, design, Git, CS | 14 tracks · 207 free courses | [Learn](https://ossvault.xyz/learn) |
+| **Frontend Roadmap** | HTML, CSS, JavaScript, projects, React, Next.js App Router, SEO, deployment | 7 playlists · 5 phases · 19 free resources | [Frontend](https://ossvault.xyz/frontend) |
+| **Backend Roadmap** | HTTP, DNS, auth, queues, Node.js, Express, MongoDB, Kafka, Redis, Docker, Razorpay, system design, 50 interview concepts | 7 playlists · 6 phases | [Backend](https://ossvault.xyz/backend) |
+| **UI/UX Roadmap** | Design theory, typography, Figma, Auto Layout, Framer Motion, UX case studies | 9 playlists · 5 phases · 23 free resources | [UI/UX](https://ossvault.xyz/ui-ux) |
+| **Free AI Tools** | Local LLMs, coding agents, image, voice and RAG tools with hardware match | AI tool shelf | [AI Tools](https://ossvault.xyz/ai-tools) |
+| **Free APIs and GPU shelves** | Free API tiers, GPU credits and developer freebies | Resource shelves | [Learn](https://ossvault.xyz/learn) |
+
+---
+
+## What Every Listing Includes
+
+| Signal | What you get |
+| --- | --- |
+| **License honesty** | True OSS (MIT, Apache, BSD), Copyleft (AGPL, GPL, MPL) or Source-available — with the real license string, tier and an honest note. Source-available tools are never called permissive open source. |
+| **GitHub truth** | Repository link, stars, open issues and last commit date, refreshed by the sync script so stale projects stand out. |
+| **Hardware fit** | Minimum RAM (4, 8, 16 or 32 GB), storage, GPU requirement, Apple Silicon support, tested hardware and a hardware label. Filter by 8GB RAM or GPU. |
+| **Working setup** | Install command, step-by-step English setup, plus a Docker Compose service snippet, port and env notes where an official image exists. |
+| **Savings math** | Paid app cost in INR and USD, estimated monthly/yearly savings and a self-host cost note so the comparison stays honest. |
+| **Canonical pages** | Dedicated `/tools/<slug>` and `/alternatives/<slug>` pages with unique metadata, JSON-LD, FAQ and dynamic OG image. |
+
+---
+
+## Tech Stack
+
+<p>
+  <img src="https://img.shields.io/badge/Next.js-15-08080A?style=for-the-badge&amp;logo=nextdotjs&amp;logoColor=FACC15" alt="Next.js 15" />
+  <img src="https://img.shields.io/badge/React-19-08080A?style=for-the-badge&amp;logo=react&amp;logoColor=FACC15" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5-08080A?style=for-the-badge&amp;logo=typescript&amp;logoColor=FACC15" alt="TypeScript 5" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-08080A?style=for-the-badge&amp;logo=tailwindcss&amp;logoColor=FACC15" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/Vercel-Deployed-08080A?style=for-the-badge&amp;logo=vercel&amp;logoColor=FACC15" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Supabase-Optional-08080A?style=for-the-badge&amp;logo=supabase&amp;logoColor=FACC15" alt="Supabase" />
+  <img src="https://img.shields.io/badge/Upstash-Redis-08080A?style=for-the-badge&amp;logo=upstash&amp;logoColor=FACC15" alt="Upstash Redis" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-Sync-08080A?style=for-the-badge&amp;logo=githubactions&amp;logoColor=FACC15" alt="GitHub Actions" />
+</p>
+
+| Layer | Stack |
+| --- | --- |
+| **Frontend** | Next.js 15 App Router, React 19, TypeScript 5, Tailwind CSS 4, Geist fonts, Lenis smooth scroll, Lucide icons |
+| **Data** | Bundled TypeScript dataset in `src/data` (309 tools, 103 paid apps, 14 learning tracks); optional Supabase + Neon Postgres |
+| **Infrastructure** | Upstash Redis for rate limiting and caching, Vercel Analytics (cookieless), consent-gated GA4 |
+| **SEO / GEO** | 441 static pages, JSON-LD, dynamic `/og` images, `/llms.txt`, `/llms-full.txt`, expanded sitemap, IndexNow script |
+| **Export** | `html-to-image` receipt PNG + stack exporter for `docker-compose.yml`, `.env.example` and `README.md` |
+| **Automation** | Node scripts for data validation, GitHub honesty sync, IndexNow and DB migrations; GitHub Actions nightly cron |
 
 ---
 
 ## Local Development
 
 ```bash
+git clone https://github.com/Muneerali199/ossvault.git
+cd ossvault
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). Zero external keys are needed locally — the bundled verified dataset powers everything offline.
 
-> Zero external keys required to run locally — the bundled verified dataset powers everything offline.
-
-## Optional Supabase Wiring (Free Tier)
-
-1. Create a free project on [Supabase](https://supabase.com).
-2. Run [`supabase/schema.sql`](supabase/schema.sql) in the SQL Editor.
-3. Copy `.env.example` → `.env.local` and fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-4. Add `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `GITHUB_TOKEN` as GitHub Actions secrets to enable the nightly honesty sync cron.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the Next.js dev server |
+| `npm run build` | Validate the dataset, then create the production build (454 static pages) |
+| `npm run start` | Serve the production build |
+| `npm run typecheck` | Run the TypeScript compiler with `--noEmit` |
+| `npm run validate:data` | Data quality gate: duplicate slugs, missing fields, Docker snippet/service/port checks |
+| `npm run sync:github` | Refresh GitHub stars, open issues, commit recency and SPDX licenses |
+| `npm run seo:indexnow` | Submit the live sitemap URLs to IndexNow |
+| `npm run db:migrate` | Run the database migration script using `.env` |
 
 ---
 
-## Contributing a Verified Swap (PRs Welcome!)
+## Environment Variables (Optional)
 
-- China ecosystem gem? Add it to [`src/data/oss-china.ts`](src/data/oss-china.ts).
-- Automation or daily-life self-hosted tool? Add it to [`src/data/oss-daily-life.ts`](src/data/oss-daily-life.ts).
-- Global OSS alternative? Add it to [`src/data/oss-global.ts`](src/data/oss-global.ts).
-- Be honest about licenses (`true-oss` vs `copyleft` vs `source-available`) and test real minimum RAM on student hardware before opening a PR.
+The app runs fully without keys for local browsing. Add only what you need to `.env.local`; never commit `.env` or `.env.local`.
+
+| Variable | Needed | Used for |
+| --- | --- | --- |
+| `DATABASE_URL`, `DATABASE_URL_UNPOOLED` | Optional | Neon Postgres connection for projects and DB health |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Optional | Supabase auth, projects and health endpoints |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Optional | Nightly GitHub sync workflow |
+| `GITHUB_TOKEN` | Optional | Higher GitHub API rate limits during sync |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Optional | Rate limiting and caching |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional | GA4, loaded only after cookie consent |
+| `UNSUBSCRIBE_SECRET` | Optional | Signed one-click unsubscribe links for launch emails |
+
+See [`.env.example`](.env.example) for the template.
+
+---
+
+## Project Structure
+
+```text
+ossvault/
+├── src/
+│   ├── app/
+│   │   ├── page.tsx              # Stack builder + interactive directory
+│   │   ├── tools/                # /tools + 309 /tools/[slug] pages
+│   │   ├── alternatives/         # /alternatives + 103 paid-swap pages
+│   │   ├── categories/           # /categories + 19 category hubs
+│   │   ├── learn/                # 14 tracks, 207 free courses
+│   │   ├── frontend/ backend/ ui-ux/
+│   │   ├── ai-tools/ about/
+│   │   ├── og/                   # Dynamic Open Graph images
+│   │   ├── llms.txt/ llms-full.txt/
+│   │   ├── robots.ts sitemap.ts
+│   │   ├── unsubscribe/          # Signed one-click unsubscribe route
+│   │   └── api/                  # Auth, projects and health endpoints
+│   ├── components/               # Stack builder, tool cards, catalog UI
+│   ├── data/                     # 309 tools + 103 paid apps + roadmaps
+│   └── lib/                      # Catalog, SEO/JSON-LD, llms, utils
+├── scripts/                      # validate-data, sync-github, indexnow, db-migrate
+├── docs/assets/                  # README banner
+├── launch/product-hunt/          # Launch screenshots + kit
+├── public/                       # Logo + IndexNow key
+├── supabase/schema.sql
+├── .github/workflows/sync-github.yml
+└── package.json
+```
+
+---
+
+## Contributing
+
+PRs are welcome — especially new verified swaps, better setup steps, missing Docker snippets and stale-data fixes.
+
+**1. Fork and branch**
+
+```bash
+git checkout -b feat/add-tool-name
+```
+
+**2. Add the data in the right file**
+
+| Want to add | File |
+| --- | --- |
+| China OSS gem | `src/data/oss-china.ts` |
+| Global dev or AI infrastructure tool | `src/data/oss-global.ts` · `src/data/oss-ai-infra.ts` |
+| Free AI tool, app or media tool | `src/data/oss-ai-free.ts` · `src/data/oss-apps-media.ts` |
+| Daily-life, expansion, more or viral pack | `src/data/oss-daily-life.ts` · `src/data/oss-expansion.ts` · `src/data/oss-more.ts` · `src/data/oss-viral.ts` |
+| Paid app anchor / swap target | `src/data/paid-saas.ts` |
+| Learning track, playlists or free resources | `src/data/resources.ts` · `frontend-roadmap.ts` · `backend-roadmap.ts` · `ui-ux-roadmap.ts` |
+
+**3. Follow the honesty rules**
+
+- Use the real license tier: `true-oss`, `copyleft` or `source-available`, with the exact license string and a short note. Never present source-available software as permissive open source.
+- Keep minimum RAM realistic for a student laptop, and include GPU requirement, Apple Silicon support and tested hardware.
+- Write setup steps that work from a clean install; add a Docker Compose snippet only when an official image exists.
+- Link the real GitHub repo and website; keep stars and activity honest; no fake-free or abandoned projects.
+
+**4. Run the checks**
+
+```bash
+npm run validate:data
+npm run typecheck
+npm run build
+```
+
+**5. Open a PR**
+
+Describe what you added or fixed, link the upstream project and mention which hardware you tested on. Good first contributions: one verified swap, one stale setup step, one missing Docker snippet or one free learning resource.
+
+---
+
+## SEO and AI Search (GEO)
+
+OssVault is built to be read by search engines and cited by AI assistants, not just ranked:
+
+- **441 static HTML pages** — 309 tool pages, 103 paid-swap pages, 19 category hubs, `/tools`, `/alternatives`, `/categories` and `/about`.
+- **Structured data** — Organization, WebSite, WebApplication, WebPage, SoftwareApplication, ItemList, FAQPage, BreadcrumbList and LearningResource JSON-LD.
+- **LLM-readable index** — [`/llms.txt`](https://ossvault.xyz/llms.txt) for a concise index and citation guidance, [`/llms-full.txt`](https://ossvault.xyz/llms-full.txt) for the complete dataset.
+- **Explicit AI crawler allowlist** — `robots.txt` allows GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended, Applebot-Extended and other search/assistant crawlers.
+- **Fresh visuals and discovery** — dynamic `/og` images, a 441-URL `sitemap.xml` and an IndexNow submission script.
+
+After deploying a change, submit the sitemap in Google Search Console and Bing Webmaster Tools, then run `npm run seo:indexnow`.
+
+---
+
+## Credits
+
+<div align="center">
+
+<h3>Built by Muneer Ali</h3>
+
+<p>
+  <a href="https://muneerali.com">muneerali.com</a> ·
+  <a href="https://github.com/Muneerali199">GitHub</a> ·
+  <a href="https://www.instagram.com/muneer.exec">Instagram</a> ·
+  <a href="https://x.com/Muneerali199">X</a>
+</p>
+
+<p><strong>If OssVault saved you a subscription, star the repo — it helps more students find the vault.</strong></p>
+
+<p>
+  <a href="https://github.com/Muneerali199/ossvault/stargazers">
+    <img src="https://img.shields.io/github/stars/Muneerali199/ossvault?style=for-the-badge&amp;logo=github&amp;label=Star&amp;labelColor=08080A&amp;color=FACC15" alt="Star OssVault on GitHub" />
+  </a>
+  <a href="https://www.producthunt.com/posts/ossvault">
+    <img src="https://img.shields.io/badge/Product_Hunt-Live-FACC15?style=for-the-badge&amp;logo=producthunt&amp;logoColor=08080A&amp;labelColor=08080A" alt="OssVault on Product Hunt" />
+  </a>
+</p>
+
+<sub>Stop renting. Start owning. — <a href="https://ossvault.xyz">ossvault.xyz</a></sub>
+
+</div>
