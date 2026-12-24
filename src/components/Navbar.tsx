@@ -1141,6 +1141,11 @@ export function Navbar({
                   href: "/games",
                 },
                 {
+                  label: "GSoC 2027 guide",
+                  note: "Dates · 17 tools · proposal tips",
+                  href: "/gsoc",
+                },
+                {
                   label: "Free AI tools",
                   note: "Local LLMs · coding agents",
                   href: "/ai-tools",

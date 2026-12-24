@@ -128,6 +128,7 @@ OssVault is the anti-subscription starter pack for students and indie developers
 | **AI/ML Roadmap** | 7 playlists and a 7-phase guide from Pandas data pipelines and linear algebra for ML to classical ML, PyTorch, transformers, computer vision and MLOps deployment | [ossvault.xyz/ai-ml](https://ossvault.xyz/ai-ml) |
 | **AI Agents Roadmap** | 7 playlists and a 7-phase guide from LLM tool calling and structured outputs to RAG pipelines, MCP servers, LangGraph agents, multi-agent systems, end-to-end builds and production evals, guardrails and tracing | [ossvault.xyz/ai-agents](https://ossvault.xyz/ai-agents) |
 | **Coding Games** | 22 games that teach Python, JavaScript, CSS, Git, SQL and logic — 4 start-here picks, honest price labels and a 5-step small guide | [ossvault.xyz/games](https://ossvault.xyz/games) |
+| **GSoC 2027 Guide** | Official GSoC 2027 timeline (applications 15–30 March 2027), 17 tools with use cases, a 7-phase roadmap, proposal outline, checklist and FAQ. JSON endpoint: `/api/gsoc` | [ossvault.xyz/gsoc](https://ossvault.xyz/gsoc) |
 | **Free AI Tools** | Local LLMs, coding agents, image/voice/RAG tools with hardware match and setup steps | [ossvault.xyz/ai-tools](https://ossvault.xyz/ai-tools) |
 | **About + Methodology** | How listings are verified, license tiers explained and who builds OssVault | [ossvault.xyz/about](https://ossvault.xyz/about) |
 | **For AI assistants** | `/llms.txt` concise index + citation guidance, `/llms-full.txt` complete dataset | [llms.txt](https://ossvault.xyz/llms.txt) · [llms-full.txt](https://ossvault.xyz/llms-full.txt) |
@@ -391,6 +392,7 @@ No signup, no paywall, no upsell. Every track is a curated sequence of free reso
 | **AI/ML Roadmap** | Pandas and NumPy data pipelines, linear algebra for ML, classical ML and evaluation, PyTorch deep learning, Hugging Face transformers and fine-tuning, OpenCV and YOLO computer vision, MLOps deployment | 7 playlists · 7 phases | [AI/ML](https://ossvault.xyz/ai-ml) |
 | **AI Agents Roadmap** | LLM tool calling and structured outputs, RAG chunking and reranking, custom MCP servers, LangGraph state machines and checkpoints, multi-agent orchestration with AutoGen and CrewAI, Hindi end-to-end builds, evals and guardrails | 7 playlists · 7 phases | [AI Agents](https://ossvault.xyz/ai-agents) |
 | **Coding Games** | CodeCombat, CheckiO, Human Resource Machine, Flexbox Froggy plus 18 more games for Python, JavaScript, CSS, Git, SQL and logic | 22 games · 4 start-here picks · 5-step guide | [Games](https://ossvault.xyz/games) |
+| **GSoC 2027 Guide** | Official timeline, goodfirstissue.dev, CodeTriage, Google Antigravity, GitHub Copilot, GitHub CLI plus 12 more tools, 7-phase roadmap from preparation to final submission, proposal outline and checklist | 17 tools · 7 phases · proposal outline · `/api/gsoc` endpoint | [GSoC Guide](https://ossvault.xyz/gsoc) |
 | **Free AI Tools** | Local LLMs, coding agents, image, voice and RAG tools with hardware match | AI tool shelf | [AI Tools](https://ossvault.xyz/ai-tools) |
 | **Free APIs and GPU shelves** | Free API tiers, GPU credits and developer freebies | Resource shelves | [Learn](https://ossvault.xyz/learn) |
 
@@ -427,7 +429,7 @@ No signup, no paywall, no upsell. Every track is a curated sequence of free reso
 | **Frontend** | Next.js 15 App Router, React 19, TypeScript 5, Tailwind CSS 4, Geist fonts, Lenis smooth scroll, Lucide icons |
 | **Data** | Bundled TypeScript dataset in `src/data` (323 tools, 103 paid apps, 14 learning tracks); optional Supabase + Neon Postgres |
 | **Infrastructure** | Upstash Redis for rate limiting and caching, Vercel Analytics (cookieless), consent-gated GA4 |
-| **SEO / GEO** | 461 static pages, JSON-LD, dynamic `/og` images, `/llms.txt`, `/llms-full.txt`, expanded sitemap, IndexNow script |
+| **SEO / GEO** | 462 static pages, JSON-LD, dynamic `/og` images, `/llms.txt`, `/llms-full.txt`, expanded sitemap, IndexNow script |
 | **Export** | `html-to-image` receipt PNG + stack exporter for `docker-compose.yml`, `.env.example` and `README.md` |
 | **Automation** | Node scripts for data validation, GitHub honesty sync, IndexNow and DB migrations; GitHub Actions nightly cron |
 
@@ -447,7 +449,7 @@ Open [http://localhost:3000](http://localhost:3000). Zero external keys are need
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the Next.js dev server |
-| `npm run build` | Validate the dataset, then create the production build (461 static pages) |
+| `npm run build` | Validate the dataset, then create the production build (462 static pages) |
 | `npm run cli:build` | Compile the `npx ossvault` CLI in `cli/` |
 | `npm run start` | Serve the production build |
 | `npm run typecheck` | Run the TypeScript compiler with `--noEmit` |
@@ -555,11 +557,11 @@ Describe what you added or fixed, link the upstream project and mention which ha
 
 OssVault is built to be read by search engines and cited by AI assistants, not just ranked:
 
-- **461 static HTML pages** — 323 tool pages, 103 paid-swap pages, 19 category hubs, `/tools`, `/alternatives`, `/categories`, `/git`, `/networking`, `/ai-automation`, `/ai-ml`, `/ai-agents` and `/about`.
+- **462 static HTML pages** — 323 tool pages, 103 paid-swap pages, 19 category hubs, `/tools`, `/alternatives`, `/categories`, `/git`, `/games`, `/gsoc`, `/networking`, `/ai-automation`, `/ai-ml`, `/ai-agents` and `/about`.
 - **Structured data** — Organization, WebSite, WebApplication, WebPage, SoftwareApplication, ItemList, FAQPage, BreadcrumbList and LearningResource JSON-LD.
 - **LLM-readable index** — [`/llms.txt`](https://ossvault.xyz/llms.txt) for a concise index and citation guidance, [`/llms-full.txt`](https://ossvault.xyz/llms-full.txt) for the complete dataset.
 - **Explicit AI crawler allowlist** — `robots.txt` allows GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended, Applebot-Extended and other search/assistant crawlers.
-- **Fresh visuals and discovery** — dynamic `/og` images, a 461-URL `sitemap.xml` and an IndexNow submission script.
+- **Fresh visuals and discovery** — dynamic `/og` images, a 462-URL `sitemap.xml` and an IndexNow submission script.
 
 After deploying a change, submit the sitemap in Google Search Console and Bing Webmaster Tools, then run `npm run seo:indexnow`.
 

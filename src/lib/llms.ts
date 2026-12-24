@@ -57,6 +57,7 @@ function buildCoreSections(): string[] {
     `- ${mdLink("Backend development roadmap", absoluteUrl("/backend"))}: 7 free playlists from first principles to production.`,
     `- ${mdLink("UI/UX design roadmap", absoluteUrl("/ui-ux"))}: 9 free playlists from design theory to portfolio.`,
     `- ${mdLink("Git & GitHub guide", absoluteUrl("/git"))}: 7 zero-overlap playlists, 5-phase roadmap, daily-driver Git commands cheat sheet, 2 free certificates and free references.`,
+    `- ${mdLink("GSoC 2027 full guide", absoluteUrl("/gsoc"))}: Official Google Summer of Code 2027 timeline (applications 15–30 March 2027), 17 tools such as goodfirstissue.dev, CodeTriage, Google Antigravity, GitHub Copilot and GitHub CLI, a 7-phase roadmap, proposal outline and checklist. JSON endpoint: ${absoluteUrl("/api/gsoc")}.`,
     `- ${mdLink("Networking roadmap", absoluteUrl("/networking"))}: 7 step-by-step playlists and a 6-phase guide from packets, OSI/TCP-IP and subnetting to CCNA 200-301 labs and Wireshark packet analysis.`,
     `- ${mdLink("AI automation roadmap", absoluteUrl("/ai-automation"))}: 7 playlists and a 7-phase guide from triggers, webhooks and Make.com/n8n workflows to MCP tool connections, LangGraph agents and production agentic architecture.`,
     `- ${mdLink("AI/ML roadmap", absoluteUrl("/ai-ml"))}: 7 playlists and a 7-phase guide from Pandas data pipelines and linear algebra for ML to classical ML, PyTorch, Hugging Face transformers and fine-tuning, computer vision and MLOps deployment.`,
