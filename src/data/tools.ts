@@ -8,6 +8,7 @@ import { OSS_EXPANSION_TOOLS } from "./oss-expansion";
 import { DAILY_LIFE_OSS_TOOLS } from "./oss-daily-life";
 import { VIRAL_TRENDING_TOOLS } from "./oss-viral";
 import { LATEST_DROPS_TOOLS } from "./oss-latest";
+import { TRENDING_NOW_TOOLS } from "./oss-trending";
 import { PAID_SAAS_TOOLS } from "./paid-saas";
 import type { OssTool, PaidSaasTool, ToolCategory } from "@/types/tool";
 
@@ -25,6 +26,7 @@ const RAW_OSS_TOOLS: OssTool[] = [
   ...DAILY_LIFE_OSS_TOOLS,
   ...VIRAL_TRENDING_TOOLS,
   ...LATEST_DROPS_TOOLS,
+  ...TRENDING_NOW_TOOLS,
 ];
 
 export const ALL_OSS_TOOLS: OssTool[] = RAW_OSS_TOOLS.filter(

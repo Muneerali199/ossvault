@@ -19,9 +19,12 @@ npx ossvault check
 | Command | What it does |
 | --- | --- |
 | `npx ossvault check` | Detect total/free RAM, CPU cores, OS and Docker. Show tools that fit your laptop. |
+| `npx ossvault list` | Browse all open-source tools A-Z in a searchable picker; pick one to see details. Docker tools can generate stack files; desktop/CLI apps show their install command directly. Also accepts a search term, e.g. `list ai`. |
+| `npx ossvault up` | Start the last generated stack. Creates `.env` if missing, opens Docker Desktop on macOS if needed, and waits until containers are healthy (prints logs if one fails). |
+| `npx ossvault down` | Stop the running stack. |
 | `npx ossvault swap <paid-tool>` | Show free open-source swaps with license, RAM need, stars and install command. |
-| `npx ossvault init` | Interactive checklist of paid apps. Writes `docker-compose.yml`, `.env.example` and `README.md` in the current folder. |
-| `npx ossvault pull <slugs...>` | Generate stack files for exact tool slugs (for example from the website export modal). |
+| `npx ossvault init` | Interactive checklist of paid apps. Writes `docker-compose.yml`, `.env.example` and `README.md` for Docker swaps; native-only picks just show install commands. |
+| `npx ossvault pull <slugs...>` | Generate stack files for Docker tool slugs; desktop/CLI-only slugs print native install commands without touching stack files. |
 | `npx ossvault stack <preset>` | Generate a pre-wired preset and start it with `docker compose up -d`. |
 | `npx ossvault stack --list` | List all presets. |
 
@@ -29,6 +32,10 @@ npx ossvault check
 
 ```bash
 npx ossvault check
+npx ossvault list
+npx ossvault list ai
+npx ossvault up
+npx ossvault down
 npx ossvault swap cursor
 npx ossvault swap postman
 npx ossvault init
@@ -58,7 +65,7 @@ npx ossvault init --paid cursor-pro,postman,linear --force
 | `--up` | Start containers after `pull` or `init`. |
 | `--no-up` | Generate files only (`stack`). |
 | `--paid <slugs>` | Non-interactive `init` with comma-separated paid app slugs. |
-| `--json` | `check`: print machine-readable JSON. |
+| `--json` | `check`/`list`: print machine-readable JSON. |
 | `-h, --help` | Show help. |
 | `-v, --version` | Show version. |
 
@@ -75,7 +82,9 @@ OSSVAULT_API_URL=http://localhost:3000 npx ossvault check
 ## Safety
 
 - The CLI never edits files silently. It asks before it overwrites an existing
-  `docker-compose.yml`, `.env.example` or `README.md`.
+  `docker-compose.yml`, `.env.example` or `README.md`, and keeps a `.bak`
+  backup of each overwritten file.
+- Native desktop/CLI-only tools never write or overwrite Docker stack files.
 - `stack` starts containers by default. Use `--no-up` to only write files.
 - Read `.env.example` and replace placeholder secrets before you expose a self-hosted
   service to the internet.

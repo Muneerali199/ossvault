@@ -5,11 +5,11 @@
 <h1>OssVault</h1>
 
 <p><strong>Stop renting your developer stack. Start owning it.</strong><br />
-A free, license-aware, hardware-matched directory of <strong>323 open-source tools</strong> that replace <strong>103 paid SaaS apps</strong>.</p>
+A free, license-aware, hardware-matched directory of <strong>340 open-source tools</strong> that replace <strong>103 paid SaaS apps</strong>.</p>
 
 <p>
   <a href="https://ossvault.xyz"><img src="https://img.shields.io/badge/LIVE-ossvault.xyz-FACC15?style=for-the-badge&amp;labelColor=08080A" alt="Live site" /></a>
-  <a href="https://ossvault.xyz/tools"><img src="https://img.shields.io/badge/TOOLS-323-FACC15?style=for-the-badge&amp;labelColor=08080A" alt="323 tools" /></a>
+  <a href="https://ossvault.xyz/tools"><img src="https://img.shields.io/badge/TOOLS-340-FACC15?style=for-the-badge&amp;labelColor=08080A" alt="340 tools" /></a>
   <a href="https://ossvault.xyz/alternatives"><img src="https://img.shields.io/badge/PAID_SWAPS-103-FACC15?style=for-the-badge&amp;labelColor=08080A" alt="103 paid swaps" /></a>
   <a href="https://ossvault.xyz/categories"><img src="https://img.shields.io/badge/CATEGORIES-19-FACC15?style=for-the-badge&amp;labelColor=08080A" alt="19 categories" /></a>
 </p>
@@ -39,17 +39,17 @@ A free, license-aware, hardware-matched directory of <strong>323 open-source too
 
 ## What is OssVault?
 
-OssVault is the anti-subscription starter pack for students and indie developers. It maps **103 paid SaaS apps** to **323 verified open-source replacements** and tells you the truth before you install anything:
+OssVault is the anti-subscription starter pack for students and indie developers. It maps **103 paid SaaS apps** to **340 verified open-source replacements** and tells you the truth before you install anything:
 
 - **License honesty first** — every tool is labeled **True OSS**, **Copyleft**, or **Source-available**. No open-washing.
-- **Hardware match** — minimum RAM, GPU need, Apple Silicon support and tested devices. **311 tools fit an 8GB RAM laptop with no GPU.**
+- **Hardware match** — minimum RAM, GPU need, Apple Silicon support and tested devices. **328 tools fit an 8GB RAM laptop with no GPU.**
 - **Setup that actually works** — install command, plain-English steps and **71 ready Docker Compose snippets**.
 - **Money math** — paid cost in INR and USD, estimated monthly/yearly savings and honest self-host cost notes.
 - **Built to be cited** — static pages, JSON-LD, dynamic OG images, `/llms.txt` and `/llms-full.txt` for AI search.
 
 | Tools | Paid apps swapped | Categories | Docker snippets | 8GB-ready | True OSS | China OSS gems |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **323** | **103** | **19** | **71** | **311** | **174** | **25** |
+| **340** | **103** | **19** | **71** | **328** | **189** | **25** |
 
 ---
 
@@ -72,7 +72,7 @@ OssVault is the anti-subscription starter pack for students and indie developers
     <td width="50%" align="center" valign="top">
       <a href="https://ossvault.xyz/#oss-directory"><img src="launch/product-hunt/03-directory.png" alt="OssVault open-source tools directory" width="100%" /></a>
       <br />
-      <sub><strong>03 / The Vault</strong> — 323 tools, license tiers and 8GB RAM filtering</sub>
+      <sub><strong>03 / The Vault</strong> — 340 tools, license tiers and 8GB RAM filtering</sub>
     </td>
     <td width="50%" align="center" valign="top">
       <a href="https://ossvault.xyz/learn"><img src="launch/product-hunt/04-learn.png" alt="OssVault Learn — free courses and roadmaps" width="100%" /></a>
@@ -117,7 +117,7 @@ OssVault is the anti-subscription starter pack for students and indie developers
 | Door | What you will find | Open |
 | --- | --- | --- |
 | **Home + Stack Builder** | Pick paid apps, swap in open-source tools, check laptop RAM, estimate savings and export `docker-compose.yml`, `.env.example` and `README.md` | [ossvault.xyz](https://ossvault.xyz) |
-| **All 323 tools** | Crawlable directory grouped by category with license tier, RAM, GitHub stats, setup steps and Docker snippets | [ossvault.xyz/tools](https://ossvault.xyz/tools) |
+| **All 340 tools** | Crawlable directory grouped by category with license tier, RAM, GitHub stats, setup steps and Docker snippets | [ossvault.xyz/tools](https://ossvault.xyz/tools) |
 | **103 paid-app swaps** | Every paid app mapped to its free open-source replacements, ranked with yearly savings | [ossvault.xyz/alternatives](https://ossvault.xyz/alternatives) |
 | **19 category hubs** | "Best open-source X tools" landing pages for AI, developer tools, databases, design, video, productivity and more | [ossvault.xyz/categories](https://ossvault.xyz/categories) |
 | **OssVault Learn** | 14 learning tracks, 207 free courses, roadmaps and free AI/API/GPU shelves | [ossvault.xyz/learn](https://ossvault.xyz/learn) |
@@ -429,9 +429,9 @@ No signup, no paywall, no upsell. Every track is a curated sequence of free reso
 | Layer | Stack |
 | --- | --- |
 | **Frontend** | Next.js 15 App Router, React 19, TypeScript 5, Tailwind CSS 4, Geist fonts, Lenis smooth scroll, Lucide icons |
-| **Data** | Bundled TypeScript dataset in `src/data` (323 tools, 103 paid apps, 14 learning tracks); optional Supabase + Neon Postgres |
+| **Data** | Bundled TypeScript dataset in `src/data` (340 tools, 103 paid apps, 14 learning tracks); optional Supabase + Neon Postgres |
 | **Infrastructure** | Upstash Redis for rate limiting and caching, Vercel Analytics (cookieless), consent-gated GA4 |
-| **SEO / GEO** | 462 static pages, JSON-LD, dynamic `/og` images, `/llms.txt`, `/llms-full.txt`, expanded sitemap, IndexNow script |
+| **SEO / GEO** | 479 static pages, JSON-LD, dynamic `/og` images, `/llms.txt`, `/llms-full.txt`, expanded sitemap, IndexNow script |
 | **Export** | `html-to-image` receipt PNG + stack exporter for `docker-compose.yml`, `.env.example` and `README.md` |
 | **Automation** | Node scripts for data validation, GitHub honesty sync, IndexNow and DB migrations; GitHub Actions nightly cron |
 
@@ -451,7 +451,7 @@ Open [http://localhost:3000](http://localhost:3000). Zero external keys are need
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the Next.js dev server |
-| `npm run build` | Validate the dataset, then create the production build (462 static pages) |
+| `npm run build` | Validate the dataset, then create the production build (479 static pages) |
 | `npm run cli:build` | Compile the `npx ossvault` CLI in `cli/` |
 | `npm run start` | Serve the production build |
 | `npm run typecheck` | Run the TypeScript compiler with `--noEmit` |
@@ -487,7 +487,7 @@ ossvault/
 ├── src/
 │   ├── app/
 │   │   ├── page.tsx              # Stack builder + interactive directory
-│   │   ├── tools/                # /tools + 323 /tools/[slug] pages
+│   │   ├── tools/                # /tools + 340 /tools/[slug] pages
 │   │   ├── alternatives/         # /alternatives + 103 paid-swap pages
 │   │   ├── categories/           # /categories + 19 category hubs
 │   │   ├── learn/                # 14 tracks, 207 free courses
@@ -499,7 +499,7 @@ ossvault/
 │   │   ├── unsubscribe/          # Signed one-click unsubscribe route
 │   │   └── api/                  # Auth, projects, health and /api/cli/catalog endpoints
 │   ├── components/               # Stack builder, tool cards, catalog UI
-│   ├── data/                     # 323 tools + 103 paid apps + roadmaps
+│   ├── data/                     # 340 tools + 103 paid apps + roadmaps
 │   └── lib/                      # Catalog, SEO/JSON-LD, llms, utils
 ├── cli/                          # npx ossvault CLI (TypeScript, @clack/prompts)
 ├── scripts/                      # validate-data, sync-github, indexnow, db-migrate
@@ -559,11 +559,11 @@ Describe what you added or fixed, link the upstream project and mention which ha
 
 OssVault is built to be read by search engines and cited by AI assistants, not just ranked:
 
-- **462 static HTML pages** — 323 tool pages, 103 paid-swap pages, 19 category hubs, `/tools`, `/alternatives`, `/categories`, `/git`, `/games`, `/gsoc`, `/networking`, `/ai-automation`, `/ai-ml`, `/ai-agents` and `/about`.
+- **479 static HTML pages** — 340 tool pages, 103 paid-swap pages, 19 category hubs, `/tools`, `/alternatives`, `/categories`, `/git`, `/games`, `/gsoc`, `/networking`, `/ai-automation`, `/ai-ml`, `/ai-agents` and `/about`.
 - **Structured data** — Organization, WebSite, WebApplication, WebPage, SoftwareApplication, ItemList, FAQPage, BreadcrumbList and LearningResource JSON-LD.
 - **LLM-readable index** — [`/llms.txt`](https://ossvault.xyz/llms.txt) for a concise index and citation guidance, [`/llms-full.txt`](https://ossvault.xyz/llms-full.txt) for the complete dataset.
 - **Explicit AI crawler allowlist** — `robots.txt` allows GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended, Applebot-Extended and other search/assistant crawlers.
-- **Fresh visuals and discovery** — dynamic `/og` images, a 462-URL `sitemap.xml` and an IndexNow submission script.
+- **Fresh visuals and discovery** — dynamic `/og` images, a 479-URL `sitemap.xml` and an IndexNow submission script.
 
 After deploying a change, submit the sitemap in Google Search Console and Bing Webmaster Tools, then run `npm run seo:indexnow`.
 

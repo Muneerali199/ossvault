@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
 import pc from "picocolors";
-import { runCheck, runInit, runPull, runStack, runSwap, type Flags } from "./commands.js";
+import { runCheck, runDown, runInit, runList, runPull, runStack, runSwap, runUp, type Flags } from "./commands.js";
 import { apiBaseUrl } from "./catalog.js";
 import { errorMessage, errorText, heading, label } from "./format.js";
 
@@ -22,6 +22,9 @@ function printHelp(): void {
       "Usage",
       [
         "npx ossvault check                  Detect RAM, CPU, OS and Docker; show tools that fit",
+        "npx ossvault list                   Browse all open-source tools A-Z (searchable, selectable)",
+        "npx ossvault up                     Start the last generated stack (starts Docker Desktop if needed)",
+        "npx ossvault down                   Stop the running stack",
         "npx ossvault swap <paid-tool>       Free open-source swaps for a paid app (example: swap cursor)",
         "npx ossvault init                   Interactive stack builder -> docker-compose.yml + .env.example",
         "npx ossvault pull <slugs...>        Generate stack files for exact tool slugs",
@@ -38,7 +41,7 @@ function printHelp(): void {
         "--up               Start containers after generating (pull/init)",
         "--no-up            Generate files only (stack)",
         "--paid <slugs>     init non-interactive paid app slugs, comma separated",
-        "--json             check: print machine-readable JSON",
+        "--json             check/list: print machine-readable JSON",
         "-h, --help         Show this help",
         "-v, --version      Show the version",
       ],
@@ -47,6 +50,8 @@ function printHelp(): void {
       "Examples",
       [
         "npx ossvault check",
+        "npx ossvault list",
+        "npx ossvault list ai",
         "npx ossvault swap cursor",
         "npx ossvault init",
         "npx ossvault pull continue-dev hoppscotch glitchtip",
@@ -130,6 +135,19 @@ async function main(): Promise<void> {
   switch (parsed.command) {
     case "check":
       await runCheck(parsed.flags);
+      break;
+    case "up":
+    case "start":
+      await runUp();
+      break;
+    case "down":
+    case "stop":
+      await runDown();
+      break;
+    case "list":
+    case "ls":
+    case "browse":
+      await runList(parsed.positionals, parsed.flags);
       break;
     case "swap":
       await runSwap(parsed.positionals, parsed.flags);

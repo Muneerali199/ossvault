@@ -32,7 +32,7 @@ export interface NavResourceItem {
 }
 
 export const NAV_COUNTS = {
-  tools: 323,
+  tools: 340,
   paidTools: 103,
   chinaGems: 25,
   freeCourses: 207,
@@ -136,7 +136,7 @@ export const NAV_TOOLS: Record<string, NavToolSummary> = {
   },
   "tabby": {
     "slug": "tabby",
-    "name": "Tabby",
+    "name": "TabbyML",
     "tagline": "Self-hosted AI coding assistant with VS Code & JetBrains plugins.",
     "licenseType": "Apache-2.0",
     "websiteUrl": "https://tabby.tabbyml.com"

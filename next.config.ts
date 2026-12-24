@@ -10,6 +10,18 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "ossvault.info" }],
+        destination: "https://ossvault.xyz/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.ossvault.info" }],
+        destination: "https://ossvault.xyz/:path*",
+        permanent: true,
+      },
       { source: "/github", destination: "/git", permanent: true },
       { source: "/git-github", destination: "/git", permanent: true },
       { source: "/computer-networking", destination: "/networking", permanent: true },

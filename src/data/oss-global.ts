@@ -75,12 +75,50 @@ export const GLOBAL_OSS_TOOLS: OssTool[] = [
     image: hoppscotch/hoppscotch:latest
     container_name: zb-hoppscotch
     restart: unless-stopped
+    depends_on:
+      hoppscotch-db:
+        condition: service_healthy
+      hoppscotch-migrate:
+        condition: service_completed_successfully
     ports:
       - "3005:3000"
       - "3170:3170"
     environment:
-      - ENABLE_SUBPATH_BASED_ACCESS=true
-      - VITE_BASE_URL=http://localhost:3005`,
+      - DATABASE_URL=postgresql://postgres:testpass@hoppscotch-db:5432/hoppscotch?connect_timeout=300
+      - DATA_ENCRYPTION_KEY=0123456789abcdef0123456789abcdef
+      - WHITELISTED_ORIGINS=http://localhost:3005,http://localhost:3170,app://localhost_3200,app://hoppscotch
+      - VITE_BASE_URL=http://localhost:3005
+      - VITE_SHORTCODE_BASE_URL=http://localhost:3005
+      - VITE_ADMIN_URL=http://localhost:3005
+      - VITE_BACKEND_GQL_URL=http://localhost:3170/graphql
+      - VITE_BACKEND_WS_URL=ws://localhost:3170/graphql
+      - VITE_BACKEND_API_URL=http://localhost:3170/v1
+      - ENABLE_SUBPATH_BASED_ACCESS=false
+  hoppscotch-migrate:
+    image: hoppscotch/hoppscotch:latest
+    container_name: zb-hoppscotch-migrate
+    restart: "no"
+    depends_on:
+      hoppscotch-db:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql://postgres:testpass@hoppscotch-db:5432/hoppscotch?connect_timeout=300
+    command: ["sh", "-c", "pnpm exec prisma migrate deploy"]
+  hoppscotch-db:
+    image: postgres:15
+    container_name: zb-hoppscotch-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=testpass
+      - POSTGRES_DB=hoppscotch
+    volumes:
+      - hoppscotch_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d hoppscotch"]
+      interval: 5s
+      timeout: 5s
+      retries: 10`,
     dockerEnvExample: `HOPPSCOTCH_URL=http://localhost:3005`,
   },
   {

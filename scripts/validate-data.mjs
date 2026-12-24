@@ -132,6 +132,18 @@ for (const t of tools) {
   } else seenSlugs.set(t.slug, t.file);
 }
 
+// 2b. Unique display names (case-insensitive)
+const seenNames = new Map();
+for (const t of tools) {
+  const key = (t.name || "").trim().toLowerCase();
+  if (!key) continue;
+  if (seenNames.has(key)) {
+    errors.push(
+      `duplicate name "${t.name}": ${seenNames.get(key)} and ${t.slug}`
+    );
+  } else seenNames.set(key, t.slug);
+}
+
 // 3. Docker snippet checks
 const containers = new Map();
 const serviceNames = new Map();

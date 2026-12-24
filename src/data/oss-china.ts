@@ -920,7 +920,7 @@ export const CHINA_OSS_TOOLS: OssTool[] = [
   },
   {
     slug: "tabby-terminal",
-    name: "Tabby",
+    name: "Tabby Terminal",
     tagline: "Hackable cross-platform SSH, SFTP, serial & split-pane terminal emulator.",
     category: "DevTools",
     replacesSlugs: ["postman"],

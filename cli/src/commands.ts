@@ -1,10 +1,17 @@
-import { existsSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
+import { homedir } from "node:os";
 import { join } from "node:path";
 import * as p from "@clack/prompts";
 import pc from "picocolors";
 import { loadCatalog, type CatalogSource } from "./catalog.js";
 import { generateStackBundle } from "./compose.js";
-import { composeUp } from "./docker.js";
+import { composeDown, composeStatus, composeUp } from "./docker.js";
 import {
   code,
   errorMessage,
@@ -48,6 +55,36 @@ function humanNormalize(value: string): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
+}
+
+const STATE_DIR = join(homedir(), ".ossvault");
+const LAST_STACK_FILE = join(STATE_DIR, "last-stack");
+
+function rememberStackDir(dir: string): void {
+  try {
+    mkdirSync(STATE_DIR, { recursive: true });
+    writeFileSync(LAST_STACK_FILE, dir, "utf8");
+  } catch {
+    // Best effort only.
+  }
+}
+
+function lastStackDir(): string | undefined {
+  try {
+    const dir = readFileSync(LAST_STACK_FILE, "utf8").trim();
+    if (dir && existsSync(join(dir, "docker-compose.yml"))) return dir;
+  } catch {
+    // Fall through to the default stack folder.
+  }
+  const fallback = join(homedir(), "ossvault-stacks");
+  return existsSync(join(fallback, "docker-compose.yml")) ? fallback : undefined;
+}
+
+function resolveStackDir(): string | undefined {
+  if (existsSync(join(process.cwd(), "docker-compose.yml"))) {
+    return process.cwd();
+  }
+  return lastStackDir();
 }
 
 function loadOptions(flags: Flags) {
@@ -172,6 +209,9 @@ async function writeStackFiles(
         )}. Re-run with --force to overwrite them.`
       );
     }
+    console.log(
+      `  ${label(`Existing files will be saved as .bak before overwriting in ${dir}.`)}`
+    );
     const overwrite = await p.confirm({
       message: `Overwrite existing ${existing.join(", ")}?`,
       initialValue: false,
@@ -182,10 +222,41 @@ async function writeStackFiles(
     }
   }
 
+  const backups: string[] = [];
   for (const entry of entries) {
-    writeFileSync(join(dir, entry.name), entry.content, "utf8");
+    const target = join(dir, entry.name);
+    if (existsSync(target)) {
+      const backup = `${target}.bak`;
+      copyFileSync(target, backup);
+      backups.push(entry.name);
+    }
+    writeFileSync(target, entry.content, "utf8");
   }
+  if (backups.length > 0) {
+    console.log(
+      `  ${successText("Backed up")} ${backups
+        .map((name) => `${name}.bak`)
+        .join(", ")}`
+    );
+  }
+  rememberStackDir(dir);
   return true;
+}
+
+function printNativeInstall(tools: CliTool[]): void {
+  console.log("");
+  console.log(heading("Native install — no Docker needed"));
+  for (const tool of tools) {
+    console.log(`  ${pc.bold(tool.name)} ${code(tool.slug)}`);
+    console.log(`    ${code(tool.installCommand)}`);
+  }
+  console.log("");
+  console.log(
+    `  ${label("These are desktop/CLI apps, so no stack files were written or overwritten.")}`
+  );
+  console.log(
+    `  ${label("Details:")} ${code(`ossvault list ${tools[0]?.slug ?? ""}`)}`
+  );
 }
 
 function printBundleSummary(
@@ -223,11 +294,43 @@ function printBundleSummary(
   }
 }
 
-function printManualStart(): void {
+function printManualStart(bundle?: ReturnType<typeof generateStackBundle>): void {
   console.log("");
   console.log(`  Next steps:`);
-  console.log(`    ${code("cp .env.example .env")}`);
-  console.log(`    ${code("docker compose up -d")}`);
+  if (bundle && bundle.includedCount === 0) {
+    console.log(
+      `    Open ${code("README.md")} and run the native install commands (this stack has no Docker services).`
+    );
+    return;
+  }
+  console.log(`    ${code("ossvault up")}   (starts Docker Desktop if needed)`);
+}
+
+function printToolDetails(tool: CliTool, catalog: CliCatalog): void {
+  console.log(heading(`${tool.name} (${tool.slug})`));
+  console.log(`  ${tool.tagline}`);
+  console.log(
+    `  ${tool.licenseType} · ${hardwareLine(tool)} · ${formatStars(
+      tool.githubStars
+    )} stars`
+  );
+  console.log(`  Category: ${tool.category}`);
+  console.log(`  Replaces: ${tool.replacesDisplay}`);
+  console.log(`  Install:  ${code(tool.installCommand)}`);
+  console.log(`  Repo:     ${tool.githubUrl}`);
+  console.log(`  License:  ${tool.licenseNote}`);
+  if (tool.dockerServiceSnippet) {
+    console.log(
+      `  Docker:   available via ${code(
+        `npx ossvault pull ${tool.slug}`
+      )} (port ${tool.dockerPort ?? "see README"})`
+    );
+  } else {
+    console.log("  Docker:   none - run the native install command above.");
+  }
+  console.log(
+    `  Web:      ${catalog.site}/tools/${tool.slug}`
+  );
 }
 
 async function resolveToolsForPaidSelection(
@@ -431,26 +534,7 @@ export async function runSwap(
 
   const tool = findTool(catalog, query);
   if (tool) {
-    console.log(heading(`${tool.name} (${tool.slug})`));
-    console.log(`  ${tool.tagline}`);
-    console.log(
-      `  ${tool.licenseType} · ${hardwareLine(tool)} · ${formatStars(
-        tool.githubStars
-      )} stars`
-    );
-    console.log(`  Replaces: ${tool.replacesDisplay}`);
-    console.log(`  Install:  ${code(tool.installCommand)}`);
-    console.log(`  Repo:     ${tool.githubUrl}`);
-    console.log(`  License:  ${tool.licenseNote}`);
-    if (tool.dockerServiceSnippet) {
-      console.log(
-        `  Docker:   available via ${code(
-          `npx ossvault pull ${tool.slug}`
-        )} (port ${tool.dockerPort ?? "see README"})`
-      );
-    } else {
-      console.log("  Docker:   none - run the native install command above.");
-    }
+    printToolDetails(tool, catalog);
     return;
   }
 
@@ -553,6 +637,11 @@ export async function runInit(flags: Flags): Promise<void> {
   console.log("");
 
   const bundle = generateStackBundle(tools, { site: catalog.site });
+  if (bundle.includedCount === 0) {
+    printNativeInstall(tools);
+    if (interactive) p.outro("Done. Run the native install command above.");
+    return;
+  }
   const wrote = await writeStackFiles(process.cwd(), bundle, {
     force: hasFlag(flags, "force"),
   });
@@ -578,7 +667,7 @@ export async function runInit(flags: Flags): Promise<void> {
       console.log("");
       console.log(heading("Docker is not ready"));
       console.log(`  ${dockerText(docker)}`);
-      printManualStart();
+      printManualStart(bundle);
       return;
     }
     console.log("");
@@ -586,13 +675,13 @@ export async function runInit(flags: Flags): Promise<void> {
     const code = await composeUp(process.cwd());
     if (code !== 0) {
       console.log(errorText(`docker compose exited with code ${code}.`));
-      printManualStart();
+      printManualStart(bundle);
       process.exitCode = 1;
       return;
     }
     console.log(successText("Stack started. Run `docker compose ps` to check services."));
   } else {
-    printManualStart();
+    printManualStart(bundle);
   }
 
   if (interactive) p.outro("Done. Kill the SaaS tax.");
@@ -639,10 +728,14 @@ export async function runPull(
     );
   }
 
-  console.log(heading("Building stack from selected tools"));
+  console.log(heading("Selected tools"));
   console.log(`  ${tools.map((t) => `${t.name} (${t.slug})`).join(", ")}`);
 
   const bundle = generateStackBundle(tools, { site: catalog.site });
+  if (bundle.includedCount === 0) {
+    printNativeInstall(tools);
+    return;
+  }
   const wrote = await writeStackFiles(process.cwd(), bundle, {
     force: hasFlag(flags, "force"),
   });
@@ -656,7 +749,7 @@ export async function runPull(
       console.log("");
       console.log(heading("Docker is not ready"));
       console.log(`  ${dockerText(docker)}`);
-      printManualStart();
+      printManualStart(bundle);
       return;
     }
     console.log("");
@@ -664,13 +757,13 @@ export async function runPull(
     const code = await composeUp(process.cwd());
     if (code !== 0) {
       console.log(errorText(`docker compose exited with code ${code}.`));
-      printManualStart();
+      printManualStart(bundle);
       process.exitCode = 1;
       return;
     }
     console.log(successText("Stack started. Run `docker compose ps` to check services."));
   } else {
-    printManualStart();
+    printManualStart(bundle);
   }
 }
 
@@ -749,6 +842,10 @@ export async function runStack(
   }
 
   const bundle = generateStackBundle(tools, { site: catalog.site });
+  if (bundle.includedCount === 0) {
+    printNativeInstall(tools);
+    return;
+  }
   if (preset.maxRamGb && bundle.totalRamGb > preset.maxRamGb) {
     console.log(
       `  ${pc.yellow(
@@ -765,7 +862,7 @@ export async function runStack(
   printBundleSummary(bundle, tools, process.cwd());
 
   if (hasFlag(flags, "no-up")) {
-    printManualStart();
+    printManualStart(bundle);
     return;
   }
 
@@ -774,7 +871,7 @@ export async function runStack(
     console.log("");
     console.log(heading("Docker is not ready"));
     console.log(`  ${dockerText(docker)}`);
-    printManualStart();
+    printManualStart(bundle);
     return;
   }
 
@@ -783,11 +880,358 @@ export async function runStack(
   const exitCode = await composeUp(process.cwd());
   if (exitCode !== 0) {
     console.log(errorText(`docker compose exited with code ${exitCode}.`));
-    printManualStart();
+    printManualStart(bundle);
     process.exitCode = 1;
     return;
   }
   console.log(successText("Stack started. Run `docker compose ps` to check services."));
+}
+
+
+
+/* ------------------------------ up / down ------------------------------ */
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function ensureDockerRunning(): Promise<DockerInfo> {
+  let docker = await detectDocker();
+  if (!docker.installed || docker.running) return docker;
+  if (process.platform !== "darwin") return docker;
+
+  console.log(`  ${label("Docker Desktop band hai - start kar rahe hain...")}`);
+  try {
+    const { execFile } = await import("node:child_process");
+    const { promisify } = await import("node:util");
+    await promisify(execFile)("open", ["-a", "Docker"], { timeout: 5000 });
+  } catch {
+    return docker;
+  }
+  for (let attempt = 0; attempt < 45; attempt += 1) {
+    await sleep(2000);
+    docker = await detectDocker();
+    if (docker.running) return docker;
+  }
+  return docker;
+}
+
+function composePorts(composeFile: string): number[] {
+  try {
+    const raw = readFileSync(composeFile, "utf8");
+    const ports = new Set<number>();
+    for (const match of raw.matchAll(/^[ \t]*-[ \t]*["']?(\d{2,5}):\d+/gm)) {
+      ports.add(Number(match[1]));
+    }
+    return [...ports];
+  } catch {
+    return [];
+  }
+}
+
+
+async function waitForStack(dir: string): Promise<boolean> {
+  const deadline = Date.now() + 60000;
+  let lastRows: Awaited<ReturnType<typeof composeStatus>> = [];
+  while (Date.now() < deadline) {
+    await sleep(2000);
+    const rows = await composeStatus(dir);
+    if (rows.length === 0) continue;
+    lastRows = rows;
+    const failed = rows.find(
+      (row) =>
+        (row.State === "exited" || row.State === "dead") &&
+        (row.ExitCode ?? 0) !== 0
+    );
+    if (failed) {
+      console.log(errorText(`${failed.Service} failed to start.`));
+      const docker = await detectDocker();
+      if (docker.running) {
+        const { execFile } = await import("node:child_process");
+        const { promisify } = await import("node:util");
+        try {
+          const { stdout, stderr } = await promisify(execFile)(
+            "docker",
+            ["compose", "logs", "--tail", "25", failed.Service],
+            { cwd: dir, timeout: 10000, windowsHide: true }
+          );
+          console.log(label((stdout + stderr).trim()));
+        } catch {
+          // Logs are best effort.
+        }
+      }
+      return false;
+    }
+    if (rows.some((row) => row.State === "restarting")) continue;
+    const allSettled = rows.every((row) => {
+      if (row.State === "exited") return (row.ExitCode ?? 0) === 0;
+      if (row.State !== "running") return false;
+      if (row.Health === "unhealthy") return false;
+      if (row.Health === "starting") return false;
+      return true;
+    });
+    if (allSettled) return true;
+  }
+  const stuck = lastRows
+    .filter((row) => row.State !== "running" && row.State !== "exited")
+    .map((row) => row.Service);
+  if (stuck.length > 0) {
+    console.log(errorText(`Services still not ready: ${stuck.join(", ")}`));
+  }
+  return false;
+}
+
+export async function runUp(): Promise<void> {
+  const dir = resolveStackDir();
+  if (!dir) {
+    throw new Error(
+      "No docker-compose.yml found here. Run ossvault init or ossvault pull first."
+    );
+  }
+  rememberStackDir(dir);
+  const composeFile = join(dir, "docker-compose.yml");
+  const ports = composePorts(composeFile);
+  if (ports.length === 0) {
+    console.log(heading("This stack has no Docker services"));
+    console.log(`  ${label(`Open ${dir}/README.md for native install commands.`)}`);
+    return;
+  }
+
+  const envExample = join(dir, ".env.example");
+  const envFile = join(dir, ".env");
+  if (existsSync(envExample) && !existsSync(envFile)) {
+    writeFileSync(envFile, readFileSync(envExample, "utf8"), "utf8");
+    console.log(`  ${successText("Created")} .env from .env.example`);
+  }
+
+  console.log(heading("Starting stack"));
+  console.log(`  ${label("Folder")} ${dir}`);
+  const docker = await ensureDockerRunning();
+  if (!docker.installed || !docker.compose || !docker.running) {
+    console.log("");
+    console.log(heading("Docker is not ready"));
+    console.log(`  ${dockerText(docker)}`);
+    console.log(`  ${label("Start Docker Desktop, then run ossvault up again.")}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  const exitCode = await composeUp(dir);
+  if (exitCode !== 0) {
+    console.log(errorText(`docker compose exited with code ${exitCode}.`));
+    process.exitCode = 1;
+    return;
+  }
+
+  const ready = await waitForStack(dir);
+  if (!ready) {
+    console.log(`  ${label("Check logs:")} ${code(`cd ${dir} && docker compose logs`)}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  console.log(successText("Stack started."));
+  for (const port of ports) {
+    console.log(`  ${code(`http://localhost:${port}`)}`);
+  }
+  console.log(`  ${label("Stop:")} ${code("ossvault down")}`);
+}
+
+export async function runDown(): Promise<void> {
+  const dir = resolveStackDir();
+  if (!dir) {
+    throw new Error(
+      "No docker-compose.yml found here. Run ossvault init or ossvault pull first."
+    );
+  }
+  const docker = await detectDocker();
+  if (!docker.installed || !docker.compose || !docker.running) {
+    console.log(heading("Docker is not ready"));
+    console.log(`  ${dockerText(docker)}`);
+    process.exitCode = 1;
+    return;
+  }
+  console.log(heading("Stopping stack"));
+  console.log(`  ${label("Folder")} ${dir}`);
+  const exitCode = await composeDown(dir);
+  if (exitCode !== 0) {
+    console.log(errorText(`docker compose exited with code ${exitCode}.`));
+    process.exitCode = 1;
+    return;
+  }
+  console.log(successText("Stack stopped."));
+}
+
+/* -------------------------------- list -------------------------------- */
+
+function searchText(tool: CliTool): string {
+  return [
+    tool.name,
+    tool.slug,
+    tool.category,
+    tool.tagline,
+    tool.replacesDisplay,
+    tool.licenseType,
+  ]
+    .join(" ")
+    .toLowerCase();
+}
+
+export async function runList(
+  positionals: string[],
+  flags: Flags
+): Promise<void> {
+  const { catalog, source } = await loadCatalogFor(flags);
+  const query = positionals.join(" ").trim().toLowerCase();
+  const tokens = humanNormalize(query).split(" ").filter(Boolean);
+  const allTools = [...catalog.tools].sort((a, b) =>
+    a.name.localeCompare(b.name, undefined, { sensitivity: "base" }) ||
+    a.slug.localeCompare(b.slug)
+  );
+  const tools = tokens.length
+    ? allTools.filter((tool) => {
+        const haystack = searchText(tool);
+        return tokens.every((token) => haystack.includes(token));
+      })
+    : allTools;
+
+  if (hasFlag(flags, "json")) {
+    console.log(
+      JSON.stringify(
+        {
+          source,
+          count: tools.length,
+          tools: tools.map((tool) => ({
+            slug: tool.slug,
+            name: tool.name,
+            category: tool.category,
+            licenseType: tool.licenseType,
+            minRamGb: tool.minRamGb,
+            gpuRequired: tool.gpuRequired,
+            githubStars: tool.githubStars,
+            tagline: tool.tagline,
+            installCommand: tool.installCommand,
+            githubUrl: tool.githubUrl,
+            websiteUrl: tool.websiteUrl,
+          })),
+        },
+        null,
+        2
+      )
+    );
+    return;
+  }
+
+  if (tools.length === 0) {
+    throw new Error(
+      `No tools match "${query}". Run npx ossvault list to see all tools.`
+    );
+  }
+
+  const interactive = Boolean(process.stdin.isTTY && process.stdout.isTTY);
+  if (!interactive) {
+    console.log(heading(`All open-source tools (${tools.length}, alphabetical)`));
+    for (const tool of tools) {
+      console.log(
+        `  ${code(tool.slug.padEnd(28))} ${pc.bold(tool.name)} · ${label(
+          tool.category
+        )}`
+      );
+    }
+    return;
+  }
+
+  p.intro(heading("OssVault tools"));
+  console.log(
+    `  ${label(
+      `${tools.length} open-source tools, A-Z. Type to search, arrows to move, enter to select.`
+    )}`
+  );
+  console.log("");
+
+  const selected = await p.autocomplete<string>({
+    message: "Select an open-source tool:",
+    placeholder: "Type a name, slug or category...",
+    maxItems: 12,
+    options: tools.map((tool) => ({
+      value: tool.slug,
+      label: tool.name,
+      hint: `${tool.slug} · ${tool.category} · ${tool.licenseType}`,
+    })),
+    filter: (search, option) => {
+      const needles = humanNormalize(search).split(" ").filter(Boolean);
+      if (needles.length === 0) return true;
+      const tool = tools.find((item) => item.slug === option.value);
+      const haystack = tool ? searchText(tool) : `${option.label} ${option.hint ?? ""}`.toLowerCase();
+      return needles.every((needle) => haystack.includes(needle));
+    },
+  });
+
+  if (p.isCancel(selected)) {
+    p.cancel("Cancelled. Nothing selected.");
+    return;
+  }
+
+  const tool = tools.find((item) => item.slug === selected);
+  if (!tool) {
+    throw new Error(`Tool "${String(selected)}" disappeared from the catalog.`);
+  }
+
+  console.log("");
+  printToolDetails(tool, catalog);
+  console.log("");
+
+  if (!tool.dockerServiceSnippet) {
+    console.log(
+      `  ${label("This is a native app — install it directly with the command above. No stack files were written.")}`
+    );
+    p.outro(`Selected ${tool.name}.`);
+    return;
+  }
+
+  const makeStack = await p.confirm({
+    message: `Generate stack files with ${tool.name} in the current folder?`,
+    initialValue: false,
+  });
+  if (p.isCancel(makeStack)) {
+    p.cancel("Cancelled. No files were written.");
+    return;
+  }
+  if (!makeStack) {
+    p.outro(`Selected ${tool.name}. Run npx ossvault pull ${tool.slug} anytime.`);
+    return;
+  }
+
+  const bundle = generateStackBundle([tool], { site: catalog.site });
+  const wrote = await writeStackFiles(process.cwd(), bundle, {
+    force: hasFlag(flags, "force"),
+  });
+  if (!wrote) return;
+
+  printBundleSummary(bundle, [tool], process.cwd());
+
+  if (hasFlag(flags, "up")) {
+    const docker = await detectDocker();
+    if (!docker.installed || !docker.compose || !docker.running) {
+      console.log("");
+      console.log(heading("Docker is not ready"));
+      console.log(`  ${dockerText(docker)}`);
+      printManualStart(bundle);
+      return;
+    }
+    console.log("");
+    console.log(heading("Starting stack"));
+    const exitCode = await composeUp(process.cwd());
+    if (exitCode !== 0) {
+      console.log(errorText(`docker compose exited with code ${exitCode}.`));
+      printManualStart(bundle);
+      process.exitCode = 1;
+      return;
+    }
+    console.log(successText("Stack started. Run `docker compose ps` to check services."));
+  } else {
+    printManualStart(bundle);
+  }
 }
 
 export { errorMessage };

@@ -266,7 +266,7 @@ export const AI_FREE_TOOLS: OssTool[] = [
   },
   {
     slug: "tabby",
-    name: "Tabby",
+    name: "TabbyML",
     tagline: "Self-hosted AI coding assistant with VS Code & JetBrains plugins.",
     category: "Agents & Code",
     replacesSlugs: ["cursor-pro", "github-copilot"],
