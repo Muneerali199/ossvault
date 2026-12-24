@@ -19,6 +19,7 @@ A free, license-aware, hardware-matched directory of <strong>323 open-source too
   <a href="https://ossvault.xyz/llms.txt"><img src="https://img.shields.io/badge/AI_READY-llms.txt-4ADE80?style=for-the-badge&amp;labelColor=08080A" alt="llms.txt" /></a>
   <a href="https://github.com/Muneerali199/ossvault/stargazers"><img src="https://img.shields.io/github/stars/Muneerali199/ossvault?style=for-the-badge&amp;logo=github&amp;labelColor=08080A&amp;color=FACC15" alt="GitHub stars" /></a>
   <a href="https://www.producthunt.com/posts/ossvault"><img src="https://img.shields.io/badge/PRODUCT_HUNT-LIVE-FACC15?style=for-the-badge&amp;logo=producthunt&amp;logoColor=08080A&amp;labelColor=08080A" alt="Product Hunt" /></a>
+  <a href="https://www.npmjs.com/package/ossvault"><img src="https://img.shields.io/npm/v/ossvault?style=for-the-badge&amp;logo=npm&amp;labelColor=08080A&amp;color=CB3837" alt="npm ossvault" /></a>
 </p>
 
 <p>
@@ -28,6 +29,7 @@ A free, license-aware, hardware-matched directory of <strong>323 open-source too
   <a href="https://ossvault.xyz/categories">Categories</a> ·
   <a href="https://ossvault.xyz/learn">Free courses</a> ·
   <a href="https://ossvault.xyz/llms.txt">llms.txt</a> ·
+  <a href="https://www.npmjs.com/package/ossvault">npx ossvault</a> ·
   <a href="https://github.com/Muneerali199/ossvault">Source</a>
 </p>
 
@@ -182,7 +184,7 @@ These are the seven swaps loaded in the homepage receipt by default. Together th
 
 ## Terminal CLI (npx ossvault)
 
-Use the same catalog from your terminal. No browser needed.
+Use the same catalog from your terminal. No browser needed. Published on npm: [ossvault](https://www.npmjs.com/package/ossvault).
 
 ```bash
 npx ossvault check

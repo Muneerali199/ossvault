@@ -24,7 +24,7 @@
   "homepage": "https://ossvault.xyz",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Muneerali199/ossvault.git",
+    "url": "git+https://github.com/Muneerali199/ossvault.git",
     "directory": "cli"
   },
   "scripts": {

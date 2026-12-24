@@ -1,5 +1,7 @@
 # ossvault CLI
 
+[![npm version](https://img.shields.io/npm/v/ossvault.svg)](https://www.npmjs.com/package/ossvault)
+
 Kill the SaaS tax from your terminal.
 
 The CLI reads the live OssVault catalog from
