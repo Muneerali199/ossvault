@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/categories`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/learn`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${BASE}/games`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/frontend`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/backend`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/networking`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },

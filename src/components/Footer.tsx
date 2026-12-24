@@ -292,6 +292,9 @@ export function Footer() {
                 <LinkAnchor href="/learn">Free courses</LinkAnchor>
               </li>
               <li>
+                <LinkAnchor href="/games">Learn coding with games</LinkAnchor>
+              </li>
+              <li>
                 <LinkAnchor href="/frontend">Frontend roadmap</LinkAnchor>
               </li>
               <li>

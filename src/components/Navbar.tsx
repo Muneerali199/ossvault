@@ -1136,6 +1136,11 @@ export function Navbar({
                   href: "/learn",
                 },
                 {
+                  label: "Coding games",
+                  note: "Learn by playing · 22 games · guide",
+                  href: "/games",
+                },
+                {
                   label: "Free AI tools",
                   note: "Local LLMs · coding agents",
                   href: "/ai-tools",
