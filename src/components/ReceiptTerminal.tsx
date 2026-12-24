@@ -4,9 +4,11 @@ import { useRef, useState } from "react";
 import {
   Camera,
   Check,
+  Copy,
   Download,
   FileCode2,
   RefreshCw,
+  Terminal,
   Trash2,
   X,
 } from "lucide-react";
@@ -51,9 +53,27 @@ export function ReceiptTerminal({
   const [pngState, setPngState] = useState<
     "idle" | "busy" | "copied" | "downloaded" | "error"
   >("idle");
+  const [cliCopied, setCliCopied] = useState(false);
 
   const hasSelection = items.length > 0 || extraTools.length > 0;
   const totalCount = items.length + extraTools.length;
+  const cliSlugs = [
+    ...new Set([
+      ...items.map((item) => item.swap.slug),
+      ...extraTools.map((tool) => tool.slug),
+    ]),
+  ];
+  const cliCommand = `npx ossvault pull ${cliSlugs.join(" ")}`;
+
+  const handleCopyCli = async () => {
+    try {
+      await navigator.clipboard.writeText(cliCommand);
+      setCliCopied(true);
+      setTimeout(() => setCliCopied(false), 1600);
+    } catch {
+      // ignore
+    }
+  };
 
   const handleCopyPng = async () => {
     const node = receiptCaptureRef.current;
@@ -305,6 +325,29 @@ export function ReceiptTerminal({
           OssVault · Free tools, zero monthly bills
         </div>
       </div>
+
+      {/* CLI command */}
+      {hasSelection && (
+        <div className="mt-3 flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0c0c0f] px-3 py-2.5">
+          <Terminal className="h-3.5 w-3.5 shrink-0 text-[#FACC15]" />
+          <code className="min-w-0 flex-1 truncate font-mono text-[10px] text-[#E5E5E5] sm:text-[11px]">
+            {cliCommand}
+          </code>
+          <button
+            type="button"
+            onClick={handleCopyCli}
+            aria-label="Copy npx ossvault command"
+            className="flex shrink-0 items-center gap-1 rounded-lg border border-white/[0.1] bg-white/[0.03] px-2 py-1 text-[10px] text-white transition-colors hover:bg-white/[0.07]"
+          >
+            {cliCopied ? (
+              <Check className="h-3 w-3 text-[#4ADE80]" />
+            ) : (
+              <Copy className="h-3 w-3" />
+            )}
+            {cliCopied ? "Copied" : "Copy"}
+          </button>
+        </div>
+      )}
 
       {/* Actions */}
       <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">

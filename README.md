@@ -95,6 +95,7 @@ OssVault is the anti-subscription starter pack for students and indie developers
 - [Explore the Vault](#explore-the-vault)
 - [Tool Categories](#tool-categories)
 - [Student Starter Stack](#student-starter-stack)
+- [Terminal CLI](#terminal-cli-npx-ossvault)
 - [Paid Apps to Free Swaps](#paid-apps-to-free-swaps)
 - [Most-Starred Tools in the Vault](#most-starred-tools-in-the-vault)
 - [Free Learning Resources](#free-learning-resources)
@@ -174,6 +175,39 @@ These are the seven swaps loaded in the homepage receipt by default. Together th
 | **Total** | **₹10,200/mo** | **7 open-source swaps** | — | — | **₹1,22,400/yr saved** |
 
 > License strings come straight from the bundled dataset. Self-hosting removes software fees, not electricity or VPS costs.
+
+---
+
+## Terminal CLI (npx ossvault)
+
+Use the same catalog from your terminal. No browser needed.
+
+```bash
+npx ossvault check
+npx ossvault swap cursor
+npx ossvault init
+npx ossvault pull continue-dev hoppscotch glitchtip
+npx ossvault stack ai-8gb
+```
+
+| Command | What it does |
+| --- | --- |
+| `npx ossvault check` | Detects total/free RAM, CPU cores, OS and Docker. Shows tools that fit your laptop. |
+| `npx ossvault swap <paid-tool>` | Shows free swaps with license, RAM need, stars and a one-line install command. |
+| `npx ossvault init` | Interactive paid-app checklist. Writes `docker-compose.yml`, `.env.example` and `README.md` in the current folder. |
+| `npx ossvault pull <slugs...>` | Generates stack files for exact tool slugs. The website receipt shows the same command. |
+| `npx ossvault stack <preset>` | Generates and starts a pre-wired preset (`ai-8gb`, `fullstack`, `automation`, `selfhost-core`, `student-8gb`). |
+
+The CLI reads live data from `/api/cli/catalog`, so new catalog tools reach users without a new npm release. Source code lives in [`cli/`](cli/README.md).
+
+To publish a new CLI version from this repo:
+
+```bash
+cd cli
+npm install
+npm run build
+npm publish --access public
+```
 
 ---
 
@@ -411,7 +445,8 @@ Open [http://localhost:3000](http://localhost:3000). Zero external keys are need
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the Next.js dev server |
-| `npm run build` | Validate the dataset, then create the production build (458 static pages) |
+| `npm run build` | Validate the dataset, then create the production build (460 static pages) |
+| `npm run cli:build` | Compile the `npx ossvault` CLI in `cli/` |
 | `npm run start` | Serve the production build |
 | `npm run typecheck` | Run the TypeScript compiler with `--noEmit` |
 | `npm run validate:data` | Data quality gate: duplicate slugs, missing fields, Docker snippet/service/port checks |
@@ -456,10 +491,11 @@ ossvault/
 │   │   ├── llms.txt/ llms-full.txt/
 │   │   ├── robots.ts sitemap.ts
 │   │   ├── unsubscribe/          # Signed one-click unsubscribe route
-│   │   └── api/                  # Auth, projects and health endpoints
+│   │   └── api/                  # Auth, projects, health and /api/cli/catalog endpoints
 │   ├── components/               # Stack builder, tool cards, catalog UI
 │   ├── data/                     # 323 tools + 103 paid apps + roadmaps
 │   └── lib/                      # Catalog, SEO/JSON-LD, llms, utils
+├── cli/                          # npx ossvault CLI (TypeScript, @clack/prompts)
 ├── scripts/                      # validate-data, sync-github, indexnow, db-migrate
 ├── docs/assets/                  # README banner
 ├── launch/product-hunt/          # Launch screenshots + kit

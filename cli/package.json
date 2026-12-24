@@ -1,0 +1,43 @@
+{
+  "name": "ossvault",
+  "version": "1.0.0",
+  "description": "Kill the SaaS tax from your terminal. Detect your RAM, swap paid apps for open-source tools, and generate ready-to-run Docker stacks.",
+  "type": "module",
+  "bin": {
+    "ossvault": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ossvault",
+    "open-source",
+    "self-hosted",
+    "docker-compose",
+    "saas-alternatives",
+    "cli"
+  ],
+  "license": "MIT",
+  "homepage": "https://ossvault.xyz",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Muneerali199/ossvault.git",
+    "directory": "cli"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.17",
+    "typescript": "^5.8.3"
+  }
+}

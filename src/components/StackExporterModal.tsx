@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Check, Copy, Download, FileCode2, Info, X } from "lucide-react";
+import { Check, Copy, Download, FileCode2, Info, Terminal, X } from "lucide-react";
 import type { OssTool } from "@/types/tool";
 import { downloadTextFile, generateStackBundle } from "@/lib/exporter";
 import { cn, formatInr } from "@/lib/utils";
@@ -24,6 +24,8 @@ export function StackExporterModal({
 }: StackExporterModalProps) {
   const [tab, setTab] = useState<Tab>("compose");
   const [copied, setCopied] = useState(false);
+  const [cliCopied, setCliCopied] = useState(false);
+  const cliCommand = `npx ossvault pull ${tools.map((t) => t.slug).join(" ")}`;
 
   const bundle = useMemo(
     () => generateStackBundle(tools, annualSavingsInr),
@@ -85,6 +87,17 @@ export function StackExporterModal({
       () => downloadTextFile("README.md", bundle.readme, "text/markdown"),
       400
     );
+  };
+
+  const handleCopyCli = async () => {
+    try {
+      await navigator.clipboard.writeText(cliCommand);
+      setCliCopied(true);
+      trackEvent("cli_command_copy", { tool_count: tools.length });
+      setTimeout(() => setCliCopied(false), 1600);
+    } catch {
+      // ignore
+    }
   };
 
   return (
@@ -186,6 +199,31 @@ export function StackExporterModal({
           >
             <code>{activeContent}</code>
           </pre>
+
+          <div className="flex flex-col gap-2 border-t border-white/[0.07] bg-white/[0.02] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6">
+            <span className="flex shrink-0 items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-[#FACC15] uppercase">
+              <Terminal className="h-3.5 w-3.5" />
+              Run via CLI
+            </span>
+            <div className="flex min-w-0 items-center gap-2">
+              <code className="min-w-0 flex-1 truncate rounded-lg border border-white/[0.08] bg-[#08080A] px-2.5 py-1.5 font-mono text-[10px] text-[#E5E5E5] sm:text-[11px]">
+                {cliCommand}
+              </code>
+              <button
+                type="button"
+                onClick={handleCopyCli}
+                aria-label="Copy npx ossvault command"
+                className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/[0.1] bg-white/[0.03] px-2.5 text-[11px] text-white transition-colors hover:bg-white/[0.07]"
+              >
+                {cliCopied ? (
+                  <Check className="h-3 w-3 text-[#4ADE80]" />
+                ) : (
+                  <Copy className="h-3 w-3" />
+                )}
+                {cliCopied ? "Copied" : "Copy"}
+              </button>
+            </div>
+          </div>
 
           <div className="flex flex-col gap-3 border-t border-white/[0.07] bg-white/[0.02] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6">
             <span className="text-xs text-[#8F8F98]">
