@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import type { HardwareProfile, OssTool } from "@/types/tool";
+import { ToolLocalActions } from "@/components/ToolLocalActions";
 import {
   cn,
   formatCommitAge,
@@ -271,6 +272,14 @@ export function ToolDrawer({
               </code>
             </pre>
           </section>
+
+          {/* 1-click local run */}
+          <ToolLocalActions
+            slug={tool.slug}
+            name={tool.name}
+            hasDocker={Boolean(tool.dockerServiceSnippet)}
+            variant="drawer"
+          />
 
           {/* Setup steps */}
           <section>

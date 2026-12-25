@@ -12,7 +12,7 @@ export const AI_INFRA_OSS_TOOLS: OssTool[] = [
     name: "OpenHands",
     tagline: "Autonomous open-source software engineering agent that edits, tests & ships PRs.",
     category: "Agents & Code",
-    replacesSlugs: ["cursor-pro"],
+    replacesSlugs: ["cursor-pro", "devin-team"],
     replacesDisplay: "Devin ($500/mo) / Codex",
     estimatedSavingsInr: 4200,
     githubUrl: "https://github.com/All-Hands-AI/OpenHands",

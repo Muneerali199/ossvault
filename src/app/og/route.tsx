@@ -17,7 +17,7 @@ export function GET(request: Request) {
     "Kill the Student SaaS Tax with Open Source";
   const subtitle =
     clean(searchParams.get("subtitle"), 150) ||
-    "340 verified open-source tools, 103 paid SaaS swaps, 8GB RAM checks and Docker Compose snippets.";
+    "408 verified open-source tools, 112 paid SaaS swaps, 8GB RAM checks and Docker Compose snippets.";
   const tag = clean(searchParams.get("tag"), 40) || "ossvault.xyz";
 
   return new ImageResponse(
@@ -129,7 +129,7 @@ export function GET(request: Request) {
             ossvault.xyz
           </div>
           <div style={{ display: "flex" }}>
-            340 tools · 103 paid swaps · 19 categories
+            408 tools · 112 paid swaps · 19 categories
           </div>
         </div>
       </div>

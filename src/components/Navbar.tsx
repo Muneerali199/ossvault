@@ -29,6 +29,7 @@ import { trackEvent } from "@/lib/analytics";
 import { GITHUB_URL, SHOW_GITHUB } from "@/lib/site-flags";
 import { useLenisScroll } from "./LenisProvider";
 import { Logo } from "./Logo";
+import { LocalEngineBadge } from "./LocalEngineBadge";
 
 interface NavbarProps {
   home?: boolean;
@@ -993,6 +994,7 @@ export function Navbar({
 
         {/* Actions */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <LocalEngineBadge />
           {onHardwareChange && hardwareProfile && (
             <div
               role="group"

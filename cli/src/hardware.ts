@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import os from "node:os";
 import { execFile, execFileSync } from "node:child_process";
 import { promisify } from "node:util";
+import { dockerEnv } from "./docker-env.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -96,6 +97,7 @@ async function run(
     const { stdout } = await execFileAsync(command, args, {
       timeout: 5000,
       windowsHide: true,
+      env: dockerEnv(),
     });
     return { ok: true, stdout: stdout.trim() };
   } catch {

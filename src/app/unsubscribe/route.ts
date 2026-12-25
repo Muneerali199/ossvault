@@ -88,7 +88,7 @@ function renderPage(title: string, heading: string, body: string) {
     <h1 style="margin:22px 0 12px;font-size:26px;line-height:1.2;font-weight:800;color:#ffffff;">${escapeHtml(heading)}</h1>
     ${body}
     <a href="https://ossvault.xyz" style="display:inline-block;margin-top:24px;background:#ffd60a;color:#0a0a0b;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px;font-size:14px;">Back to OssVault</a>
-    <p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:#71717a;">OssVault · 340 free open-source tools · Made in India</p>
+    <p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:#71717a;">OssVault · 408 free open-source tools · Made in India</p>
   </main>
 </body>
 </html>`;

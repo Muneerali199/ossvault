@@ -74,7 +74,7 @@ export const APPS_MEDIA_OSS_TOOLS: OssTool[] = [
     name: "Metabase",
     tagline: "Self-service SQL & visual BI charts for Postgres, MySQL, ClickHouse & DuckDB.",
     category: "Analytics",
-    replacesSlugs: ["tableau-ai", "power-bi"],
+    replacesSlugs: ["tableau-ai", "power-bi", "looker"],
     replacesDisplay: "Tableau / Looker",
     estimatedSavingsInr: 3000,
     githubUrl: "https://github.com/metabase/metabase",

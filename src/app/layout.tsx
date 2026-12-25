@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { LenisProvider } from "@/components/LenisProvider";
 import { AuthProvider } from "@/components/AuthProvider";
+import { LocalEngineProvider } from "@/components/LocalEngineProvider";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Analytics } from "@/components/Analytics";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
@@ -63,7 +64,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "OssVault — Kill the Student SaaS Tax",
     description:
-      "Stop paying ₹4,000–₹10,000/mo for developer SaaS. Discover 340 verified open-source swaps for dev, AI, automation & daily life — matched to your laptop RAM.",
+      "Stop paying ₹4,000–₹10,000/mo for developer SaaS. Discover 408 verified open-source swaps for dev, AI, automation & daily life — matched to your laptop RAM.",
     type: "website",
     siteName: "OssVault",
     locale: "en_US",
@@ -75,7 +76,7 @@ export const metadata: Metadata = {
     creator: "@Muneerali199",
     title: "OssVault — Kill the Student SaaS Tax",
     description:
-      "340 verified open-source tools, 71 Docker snippets, hardware match and 1-click stack export. Free forever.",
+      "408 verified open-source tools, 104 Docker snippets, hardware match and 1-click stack export. Free forever.",
   },
 };
 
@@ -106,10 +107,12 @@ export default function RootLayout({
         <JsonLd data={buildSiteGraphJsonLd()} />
         <LenisProvider>
           <AuthProvider>
-            {children}
-            <CookieConsent />
-            <Analytics />
-            <VercelAnalytics />
+            <LocalEngineProvider>
+              {children}
+              <CookieConsent />
+              <Analytics />
+              <VercelAnalytics />
+            </LocalEngineProvider>
           </AuthProvider>
         </LenisProvider>
       </body>

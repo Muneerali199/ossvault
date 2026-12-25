@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, Copy, Plus } from "lucide-react";
 import type { HardwareProfile, OssTool } from "@/types/tool";
 import { cn, getHardwareStatus, getLicenseMeta } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import { ToolLocalActions } from "@/components/ToolLocalActions";
 
 interface ToolCardProps {
   tool: OssTool;
@@ -153,6 +154,13 @@ export function ToolCard({
             : `Needs ${tool.gpuRequired ? "GPU" : `${tool.minRamGb}GB+`}`}
         </span>
       </div>
+
+      <ToolLocalActions
+        slug={tool.slug}
+        name={tool.name}
+        hasDocker={Boolean(tool.dockerServiceSnippet)}
+        variant="card"
+      />
 
       <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-3">
         <code className="truncate font-mono text-[11px] text-[#8F8F98] transition-colors group-hover:text-[#D4D4D8]">

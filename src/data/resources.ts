@@ -1425,6 +1425,8 @@ export const ROADMAPS = [
   { label: "Frontend", url: "/frontend" },
   { label: "Backend", url: "/backend" },
   { label: "Networking", url: "/networking" },
+  { label: "System Design", url: "/system-design" },
+  { label: "Product Manager", url: "/product-manager" },
   { label: "AI Automation", url: "/ai-automation" },
   { label: "AI / ML", url: "/ai-ml" },
   { label: "AI Agents", url: "/ai-agents" },
@@ -1436,7 +1438,6 @@ export const ROADMAPS = [
   { label: "Android", url: "https://roadmap.sh/android" },
   { label: "Python", url: "https://roadmap.sh/python" },
   { label: "DSA", url: "https://roadmap.sh/datastructures-and-algorithms" },
-  { label: "System Design", url: "https://roadmap.sh/system-design" },
   { label: "Git & GitHub", url: "/git" },
 ];
 

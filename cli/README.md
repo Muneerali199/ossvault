@@ -27,6 +27,7 @@ npx ossvault check
 | `npx ossvault pull <slugs...>` | Generate stack files for Docker tool slugs; desktop/CLI-only slugs print native install commands without touching stack files. |
 | `npx ossvault stack <preset>` | Generate a pre-wired preset and start it with `docker compose up -d`. |
 | `npx ossvault stack --list` | List all presets. |
+| `npx ossvault serve` | Start the Local Engine on `http://localhost:4545` for **Run on Localhost** on ossvault.xyz. Prints a pairing link and token; keep the terminal open while you use the site. |
 
 ### Examples
 
@@ -43,7 +44,43 @@ npx ossvault pull continue-dev hoppscotch glitchtip
 npx ossvault stack ai-8gb
 npx ossvault stack fullstack --no-up
 npx ossvault init --paid cursor-pro,postman,linear --force
+npx ossvault serve
 ```
+
+### Local Engine (Run on Localhost)
+
+Run open-source tools from ossvault.xyz with one click on your own laptop:
+
+```bash
+npx ossvault serve
+```
+
+- Starts a private bridge on `http://localhost:4545` (binds to `127.0.0.1` only).
+- Opens the pairing link in your browser, or paste the printed token into the
+  **Local Engine** badge on ossvault.xyz. All open ossvault.xyz tabs pair
+  automatically for that browser session.
+- Docker-ready tools show **Run on Localhost**: it validates the catalog
+  snippet, picks free ports, starts the container, streams progress, and opens
+  the app. **Stop** removes that container.
+- Browser-native tools (Excalidraw, draw.io, PairDrop) show **Open in Browser**
+  and do not need Docker or the local engine.
+- Requests are validated (`127.0.0.1` only, allowed origins, pairing token,
+  catalog-only snippets; host mounts, privileged mode and Docker socket mounts
+  are blocked). The engine stops with `Ctrl+C`; running apps keep running until
+  you stop them from the site or with `npx ossvault down`.
+- Docker calls use a clean OssVault config with an anonymous local credential
+  helper, so pulls do not trigger macOS Keychain / Docker Desktop password
+  popups.
+- Needs Node.js 18+. Docker Desktop is only needed for Docker tools.
+- In Chrome/Edge, the first connection from `https://ossvault.xyz` to
+  `http://localhost:4545` may ask for local network access. Click **Allow** (site
+  controls icon in the address bar) once, then retry if needed. This is a browser
+  permission for the HTTPS site to reach your loopback engine — the engine itself
+  is never exposed to the internet.
+
+> The website connects to the default port `4545`. Use `--port` with `--site`
+> only for local development, e.g.
+> `npx ossvault serve --site http://localhost:3000 --no-open`.
 
 ### Presets
 
@@ -66,6 +103,9 @@ npx ossvault init --paid cursor-pro,postman,linear --force
 | `--no-up` | Generate files only (`stack`). |
 | `--paid <slugs>` | Non-interactive `init` with comma-separated paid app slugs. |
 | `--json` | `check`/`list`: print machine-readable JSON. |
+| `--port <port>` | `serve`: Local Engine port (default `4545`; the site expects `4545`). |
+| `--site <url>` | `serve`: pairing site (`https://ossvault.xyz` or `http://localhost:3000`). |
+| `--no-open` | `serve`: do not open the pairing page automatically. |
 | `-h, --help` | Show help. |
 | `-v, --version` | Show version. |
 

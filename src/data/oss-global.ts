@@ -735,7 +735,7 @@ export const GLOBAL_OSS_TOOLS: OssTool[] = [
     name: "Meilisearch",
     tagline: "Sub-50ms typo-tolerant search engine written in Rust.",
     category: "Database",
-    replacesSlugs: ["firebase-auth0"],
+    replacesSlugs: ["firebase-auth0", "algolia"],
     replacesDisplay: "Algolia",
     estimatedSavingsInr: 1800,
     githubUrl: "https://github.com/meilisearch/meilisearch",

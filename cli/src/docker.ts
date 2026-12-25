@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { dockerEnv } from "./docker-env.js";
 
 function runCompose(args: string[], cwd: string): Promise<number> {
   return new Promise((resolve) => {
@@ -13,6 +14,7 @@ function runCompose(args: string[], cwd: string): Promise<number> {
       cwd,
       stdio: "inherit",
       windowsHide: true,
+      env: dockerEnv(),
     });
     child.on("error", () => finish(1));
     child.on("close", (code) => finish(code ?? 1));
@@ -42,7 +44,7 @@ export async function composeStatus(cwd: string): Promise<ComposeContainer[]> {
     const { stdout } = await promisify(execFile)(
       "docker",
       ["compose", "ps", "-a", "--format", "json"],
-      { cwd, timeout: 10000, windowsHide: true }
+      { cwd, timeout: 10000, windowsHide: true, env: dockerEnv() }
     );
     const rows: ComposeContainer[] = [];
     for (const line of stdout.split("\n")) {

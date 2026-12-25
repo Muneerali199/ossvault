@@ -32,12 +32,12 @@ export interface NavResourceItem {
 }
 
 export const NAV_COUNTS = {
-  tools: 340,
-  paidTools: 103,
+  tools: 408,
+  paidTools: 112,
   chinaGems: 25,
   freeCourses: 207,
   tracks: 14,
-  roadmaps: 16,
+  roadmaps: 17,
   freeApis: 28,
   freeGpu: 9,
 };
@@ -517,6 +517,14 @@ export const NAV_ROADMAPS: Array<{ label: string; url: string }> = [
     "url": "/networking"
   },
   {
+    "label": "System Design",
+    "url": "/system-design"
+  },
+  {
+    "label": "Product Manager",
+    "url": "/product-manager"
+  },
+  {
     "label": "AI Automation",
     "url": "/ai-automation"
   },
@@ -559,10 +567,6 @@ export const NAV_ROADMAPS: Array<{ label: string; url: string }> = [
   {
     "label": "DSA",
     "url": "https://roadmap.sh/datastructures-and-algorithms"
-  },
-  {
-    "label": "System Design",
-    "url": "https://roadmap.sh/system-design"
   },
   {
     "label": "Git & GitHub",

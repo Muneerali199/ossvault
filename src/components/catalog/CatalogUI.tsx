@@ -14,6 +14,7 @@ import {
   toolHardwareSummary,
 } from "@/lib/catalog";
 import { formatInr, formatStars } from "@/lib/utils";
+import { ToolLocalActions } from "@/components/ToolLocalActions";
 
 export function Breadcrumbs({
   items,
@@ -178,6 +179,13 @@ export function ToolListCard({
           </dd>
         </div>
       </dl>
+
+      <ToolLocalActions
+        slug={tool.slug}
+        name={tool.name}
+        hasDocker={Boolean(tool.dockerServiceSnippet)}
+        variant="list"
+      />
 
       <div className="mt-4 flex items-center justify-between gap-3 pt-1">
         <span className="font-mono text-[11px] text-[#4ADE80]">

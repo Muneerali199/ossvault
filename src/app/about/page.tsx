@@ -32,7 +32,7 @@ import {
 
 const TITLE = "About OssVault — Methodology, Verification & Muneer Ali";
 const DESCRIPTION =
-  "OssVault is a free, independent directory of 340 open-source tools created by Muneer Ali. Learn how every listing is checked: license tier, GitHub activity, RAM and GPU needs, paid-app mapping and editorial independence.";
+  "OssVault is a free, independent directory of 408 open-source tools created by Muneer Ali. Learn how every listing is checked: license tier, GitHub activity, RAM and GPU needs, paid-app mapping and editorial independence.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE,
@@ -47,7 +47,7 @@ export const metadata: Metadata = buildPageMetadata({
   ],
   imageTitle: "About OssVault",
   imageSubtitle:
-    "License-aware, hardware-matched and independent. How 340 open-source tools are verified and mapped to paid SaaS alternatives.",
+    "License-aware, hardware-matched and independent. How 408 open-source tools are verified and mapped to paid SaaS alternatives.",
   imageTag: "About",
 });
 

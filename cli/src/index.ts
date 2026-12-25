@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import pc from "picocolors";
 import { runCheck, runDown, runInit, runList, runPull, runStack, runSwap, runUp, type Flags } from "./commands.js";
+import { runServe } from "./serve.js";
 import { apiBaseUrl } from "./catalog.js";
 import { errorMessage, errorText, heading, label } from "./format.js";
 
@@ -30,6 +31,7 @@ function printHelp(): void {
         "npx ossvault pull <slugs...>        Generate stack files for exact tool slugs",
         "npx ossvault stack <preset>         Generate and start a pre-wired preset (default: start containers)",
         "npx ossvault stack --list           Show available presets",
+        "npx ossvault serve                  Start the Local Engine for 1-click Run on Localhost",
       ],
     ],
     [
@@ -42,6 +44,9 @@ function printHelp(): void {
         "--no-up            Generate files only (stack)",
         "--paid <slugs>     init non-interactive paid app slugs, comma separated",
         "--json             check/list: print machine-readable JSON",
+        "--port <port>      serve: Local Engine port (default 4545)",
+        "--site <url>       serve: pairing site, https://ossvault.xyz or http://localhost:3000",
+        "--no-open          serve: do not open the pairing page automatically",
         "-h, --help         Show this help",
         "-v, --version      Show the version",
       ],
@@ -58,6 +63,7 @@ function printHelp(): void {
         "npx ossvault stack ai-8gb",
         "npx ossvault stack fullstack --no-up",
         "npx ossvault init --paid cursor-pro,postman,linear --force",
+        "npx ossvault serve",
       ],
     ],
   ];
@@ -80,7 +86,7 @@ function parseArgs(argv: string[]): {
 } {
   const flags: Flags = {};
   const positionals: string[] = [];
-  const valueFlags = new Set(["paid"]);
+  const valueFlags = new Set(["paid", "port", "site"]);
   let command: string | undefined;
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -160,6 +166,9 @@ async function main(): Promise<void> {
       break;
     case "stack":
       await runStack(parsed.positionals, parsed.flags);
+      break;
+    case "serve":
+      await runServe(parsed.flags);
       break;
     default:
       throw new Error(
