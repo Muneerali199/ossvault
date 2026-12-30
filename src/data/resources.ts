@@ -1426,6 +1426,7 @@ export const ROADMAPS = [
   { label: "Backend", url: "/backend" },
   { label: "Networking", url: "/networking" },
   { label: "System Design", url: "/system-design" },
+  { label: "OOP & LLD", url: "/oops" },
   { label: "Product Manager", url: "/product-manager" },
   { label: "AI Automation", url: "/ai-automation" },
   { label: "AI / ML", url: "/ai-ml" },

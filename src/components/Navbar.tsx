@@ -1148,6 +1148,11 @@ export function Navbar({
                   href: "/gsoc",
                 },
                 {
+                  label: "OOP roadmap & guide",
+                  note: "7 playlists · SOLID · LLD",
+                  href: "/oops",
+                },
+                {
                   label: "Free AI tools",
                   note: "Local LLMs · coding agents",
                   href: "/ai-tools",
